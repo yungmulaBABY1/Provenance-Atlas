@@ -1,0 +1,5 @@
+Command: ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12","-m","atlas","replay","tests/atlas/receipts/shen-aug10-legacy-raw/manifest.json","tests/atlas/receipts/shen-aug10-legacy-raw/records.jsonl","--level","strict"]
+Expected exit: 2
+Actual exit: 2
+
+ERROR: REPLAY_MISMATCH (strict): environment: python, unicode

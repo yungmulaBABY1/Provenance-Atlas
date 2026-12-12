@@ -1,0 +1,7 @@
+Command: ["/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11","-m","atlas.retrieval","check","tests/atlas/retrieval/baumeister-batch2/set.json","tests/atlas/retrieval/oster-batch1/set.json","tests/atlas/retrieval/probe-relevance-2026-11-05/set.json"]
+Expected exit: 0
+Actual exit: 0
+
+checked tests/atlas/retrieval/baumeister-batch2/set.json
+checked tests/atlas/retrieval/oster-batch1/set.json
+checked tests/atlas/retrieval/probe-relevance-2026-11-05/set.json

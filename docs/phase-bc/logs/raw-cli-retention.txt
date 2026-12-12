@@ -1,0 +1,5 @@
+Command: ["/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11","-m","atlas","import","tests/atlas/shen-aug10-legacy-raw.json","--out","/tmp/bc1-verification-pw39nn75/raw","--ledger","/tmp/bc1-verification-pw39nn75/ledger.sqlite"]
+Expected exit: 1
+Actual exit: 1
+
+{"checker":"FAIL","notices":[],"records":6,"scientific_validation":"NOT_PERFORMED","sha256":"b0d336e6627f46762cb7896f7bf57f4c34d5c2bb7860027515748cdb4feeabc3","syntax":"FAIL"}

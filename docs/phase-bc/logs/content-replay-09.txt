@@ -1,0 +1,5 @@
+Command: ["/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11","-m","atlas.question","replay","tests/atlas/question/power-posing/receipt/manifest.json","tests/atlas/question/power-posing/receipt/records.jsonl","--level","content"]
+Expected exit: 0
+Actual exit: 0
+
+{"environment_delta": {"python": {"recorded": "3.13.18", "replayed": "3.11.18"}, "unicode": {"recorded": "15.1.0", "replayed": "14.0.0"}}, "level": "content", "replay": "PASS", "scope": "deterministic question-bundle replay from pinned receipts"}
