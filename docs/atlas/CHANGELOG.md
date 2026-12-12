@@ -1,5 +1,20 @@
 # Atlas adapter changelog
 
+## Unreleased — BC-1: original Shen raw history (no runtime change)
+
+- Add `shen-aug10-legacy-raw` context/receipt beside the existing quarantined
+  August 16 import. Preserve raw output/native zeros; attach no reviews (U1).
+- Six bundle records; four added after shared Work/SourceVersion deduplication.
+  Keep shared payloads and all old records/receipts/checksums unchanged.
+- Modern grammar diagnostics stay explicit: no parsed findings, 11 scorecard
+  rows, 35 issues, structural PASS/content FAIL. Producing compliance remains
+  UNDETERMINED; scientific validation NOT_PERFORMED.
+- Document unknown provenance, inherited Work wording and post-append I/O limits.
+- 13 new tests (378 total, one private-input skip); Python 3.11 content replay
+  of all 14 current bundles; recording-environment strict replay and expected
+  cross-environment strict mismatch. No new parser/schema/store/UI or PR #20 merge.
+- Review logs, criterion map and proposed project-state update: `docs/phase-bc/`.
+
 ## Unreleased — Oster set, kept bodies, relevance probe (`atlas.retrieval`)
 
 - **Second set** `tests/atlas/retrieval/oster-batch1/`: Batch 1's eleven
