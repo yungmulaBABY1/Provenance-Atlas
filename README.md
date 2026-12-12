@@ -90,10 +90,16 @@ python -m atlas.retrieval check tests/atlas/retrieval/*/set.json
 python -m atlas.view check-all
 ```
 
-Expected: checker regression `PASS`, 365 tests `OK` (one skipped: it needs
+Expected: checker regression `PASS`, 378 tests `OK` (one skipped: it needs
 the private source PDF), every content replay passes, the locked-query records are
 current, and the view is current. `historical-*` receipts were produced by earlier code and are not
 replayable. CI runs the same steps (`.github/workflows/atlas-adapter.yml`).
+
+The BC-1 [Shen history receipt](docs/phase-bc/shen-aug10-raw.txt) retains the
+original August 10 output despite incompatibility with the modern grammar. Its
+[acceptance results](docs/phase-bc/NI_ACCEPTANCE_RESULTS.txt) distinguish raw
+preservation, grammar, producing-instrument compliance, replay and scientific
+validity; the import performs no scientific validation.
 
 ## Layout
 
