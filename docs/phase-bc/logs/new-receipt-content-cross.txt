@@ -1,0 +1,5 @@
+Command: ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12","-m","atlas","replay","tests/atlas/receipts/shen-aug10-legacy-raw/manifest.json","tests/atlas/receipts/shen-aug10-legacy-raw/records.jsonl","--level","content"]
+Expected exit: 0
+Actual exit: 0
+
+{"environment_delta":{"python":{"recorded":"3.11.18","replayed":"3.12.16"},"unicode":{"recorded":"14.0.0","replayed":"15.0.0"}},"level":"content","replay":"PASS","scope":"deterministic import replay; historical model run not reproduced"}

@@ -1,0 +1,2677 @@
+{
+  "baseline": "11edede42be410e45cf033166c554670596b35b7",
+  "permitted_integration_documentation": [
+    "README.md",
+    "docs/atlas/CHANGELOG.md"
+  ],
+  "unchanged_paths": [
+    {
+      "path": ".github/workflows/atlas-adapter.yml",
+      "git_blob": "53fdd9148f32306d0cca9cac6f8c9c8b6e6dd8ed"
+    },
+    {
+      "path": ".github/workflows/retrieval-live-replay.yml",
+      "git_blob": "649bf91075bba10b4813d90d663964f5db24d2ef"
+    },
+    {
+      "path": ".gitignore",
+      "git_blob": "29544f706522281b054f748a364d8a639df77cb1"
+    },
+    {
+      "path": "FAILURES.md",
+      "git_blob": "0fe4ec74b9ecd08f207b631e8e91c056e8837238"
+    },
+    {
+      "path": "MIGRATION.md",
+      "git_blob": "15b8775feab1e2997994fe257cb1855e1fb3be09"
+    },
+    {
+      "path": "START_HERE.txt",
+      "git_blob": "9488cc0d7a532a8489be82690d3a0e02c7334682"
+    },
+    {
+      "path": "atlas/__init__.py",
+      "git_blob": "09c6d896edd0366fd637996faba177afccfc4f8d"
+    },
+    {
+      "path": "atlas/__main__.py",
+      "git_blob": "23bdc3725c85b5c683686ceda6b2188b75e7942e"
+    },
+    {
+      "path": "atlas/adapter.py",
+      "git_blob": "aa54968efa64f71d1d97622622f2fc23ae6ff9e1"
+    },
+    {
+      "path": "atlas/baseline.json",
+      "git_blob": "ef9cf3bbc7a20b4217fbeab3020f32ccc7ec496c"
+    },
+    {
+      "path": "atlas/baseline/files/compliance/PACKET.md",
+      "git_blob": "20efb70541478956a5c7830f352b70028604d793"
+    },
+    {
+      "path": "atlas/baseline/files/examples/research/shen/04_citation_network.txt",
+      "git_blob": "fd66ba6d56f5b4a7a090327ea2364b6267e3a0d4"
+    },
+    {
+      "path": "atlas/baseline/files/examples/research/shen/05_counter_audit_v3_all_prosecutors.txt",
+      "git_blob": "1131675d40a0238e80294bd4d4399d0f1ae3ee2b"
+    },
+    {
+      "path": "atlas/baseline/files/prompts/research-analysis/2-citation-network.txt",
+      "git_blob": "7ac79f0da337c4d52e39e1490088d06c82a9d42b"
+    },
+    {
+      "path": "atlas/baseline/files/prompts/research-analysis/check-citation-network-output.py",
+      "git_blob": "a3da0827067a2f8b47b9039db15d56f74fabd751"
+    },
+    {
+      "path": "atlas/baseline/files/reference/shared-primitives.txt",
+      "git_blob": "cdf2d18b3b3e343be29e6aa9b7387d237448563a"
+    },
+    {
+      "path": "atlas/baseline/files/tests/cases/citation-network-checker/complete-clean-control.md",
+      "git_blob": "e347192eef6d24e65efac58f6bd02089eca78ebe"
+    },
+    {
+      "path": "atlas/baseline/files/tests/cases/citation-network-checker/locked-source-review-control.md",
+      "git_blob": "e40f451b8bef484f8e2d0019fba41609587fa705"
+    },
+    {
+      "path": "atlas/baseline/files/tests/cases/citation-network-checker/shen-revised-known-bad.txt",
+      "git_blob": "b2c829e9013155d0889f65ea2472d4b1d45f1da2"
+    },
+    {
+      "path": "atlas/baseline/files/tests/cases/citation-network-checker/shen-v1-whitelist-clean.txt",
+      "git_blob": "fd66ba6d56f5b4a7a090327ea2364b6267e3a0d4"
+    },
+    {
+      "path": "atlas/challenge/__init__.py",
+      "git_blob": "bcc35d7994e3044c8b628a73190d1bf2a8f7c795"
+    },
+    {
+      "path": "atlas/challenge/__main__.py",
+      "git_blob": "cd3977d25b03f75c055ac517fc7ebf57e68cf51f"
+    },
+    {
+      "path": "atlas/challenge/build.py",
+      "git_blob": "ef06fdea3dff656723e55da1e90c01c53ce759fe"
+    },
+    {
+      "path": "atlas/claims/__init__.py",
+      "git_blob": "aca9b385c4675a5584360cb56f2e5b97134691c3"
+    },
+    {
+      "path": "atlas/claims/__main__.py",
+      "git_blob": "fc4ab4e6a92ab9a5d7dc520e1887ab83a52eac34"
+    },
+    {
+      "path": "atlas/claims/link.py",
+      "git_blob": "c01958edb3abbf5b34a2d764a5f0b1014fa85a9f"
+    },
+    {
+      "path": "atlas/claims/standalone.py",
+      "git_blob": "7c593ab88a77ca4e56ba68e5712271914db9692a"
+    },
+    {
+      "path": "atlas/contract.py",
+      "git_blob": "6ceb73cdc028bf586f16e1e467e2f4ba279dba76"
+    },
+    {
+      "path": "atlas/extraction/__init__.py",
+      "git_blob": "bef0028de0c66438731edec80c1cb37bbe114edf"
+    },
+    {
+      "path": "atlas/extraction/__main__.py",
+      "git_blob": "ef5caa9b3fc404b449afab969f368d9275a7cfc9"
+    },
+    {
+      "path": "atlas/extraction/anchors.py",
+      "git_blob": "190e8ab05b14d22b004c7d298932dfdf624591e0"
+    },
+    {
+      "path": "atlas/extraction/build.py",
+      "git_blob": "60bcfda6fec3b87651c67253803d81b07b0fe99c"
+    },
+    {
+      "path": "atlas/extraction/local.py",
+      "git_blob": "5e7f6f25cdf19a4f87da7b700ffec07f31135604"
+    },
+    {
+      "path": "atlas/extraction/output.py",
+      "git_blob": "c51cf427ac61d09b11370a1fc5b7c2b0032d4ace"
+    },
+    {
+      "path": "atlas/extraction/stats.py",
+      "git_blob": "b7a1cfd4de69ad2e124b1a2a55eb90d5b9ef8cbe"
+    },
+    {
+      "path": "atlas/integrity.py",
+      "git_blob": "6fee205a00049f53da138aa3a0ff3669c89521b9"
+    },
+    {
+      "path": "atlas/ledger.py",
+      "git_blob": "71a6a50044cd5acac4b00fedb9a9b3398f503b39"
+    },
+    {
+      "path": "atlas/maplink/__init__.py",
+      "git_blob": "1eb8d6873e88e49ec8af35e0e69403bc0db961db"
+    },
+    {
+      "path": "atlas/maplink/__main__.py",
+      "git_blob": "860c72db2c7a429b526dcd4da560007e4d1305ae"
+    },
+    {
+      "path": "atlas/maplink/build.py",
+      "git_blob": "fa68d0ff8b774a921722cc1e6174405e5cc1c81e"
+    },
+    {
+      "path": "atlas/native.py",
+      "git_blob": "0143a150c867dd14fca4751869872b9cb013b5cc"
+    },
+    {
+      "path": "atlas/question/__init__.py",
+      "git_blob": "b93eebd5d1feac83f3fec20e0b073aea2d57375d"
+    },
+    {
+      "path": "atlas/question/__main__.py",
+      "git_blob": "0cddd2fcf5af954787e276c490314350ac021bf3"
+    },
+    {
+      "path": "atlas/question/build.py",
+      "git_blob": "9147b1c5f9f4e5aec682568fa69ab2b46a5dd1b6"
+    },
+    {
+      "path": "atlas/replay.py",
+      "git_blob": "1e3fa3196301401f5bda36bd8734e9b275a2bdd9"
+    },
+    {
+      "path": "atlas/retrieval/__init__.py",
+      "git_blob": "13304afcce70c5685181345995b6b0c335617611"
+    },
+    {
+      "path": "atlas/retrieval/__main__.py",
+      "git_blob": "3bdc0a2d170c57aed6849d31001f9775dd8cf587"
+    },
+    {
+      "path": "atlas/retrieval/core.py",
+      "git_blob": "fefe722e052475a3d42df9bbab808cc06ce2a448"
+    },
+    {
+      "path": "atlas/retrieval/drift.py",
+      "git_blob": "881761cffabbafe40548324da76971c61c6fc1ba"
+    },
+    {
+      "path": "atlas/retrieval/live.py",
+      "git_blob": "40f9b5639b7e3ce78e05dec656f49fd41e90fc5b"
+    },
+    {
+      "path": "atlas/retrieval/reconstruct.py",
+      "git_blob": "a6079f5654f16073185798e160195e96622823e0"
+    },
+    {
+      "path": "atlas/retrieval/saved.py",
+      "git_blob": "e9dd5cd2b01d608381d8b2fb825f3396ce472c3b"
+    },
+    {
+      "path": "atlas/retrieval/sets.py",
+      "git_blob": "59e21bfe250b5867fec22ad7a636b04de64263f7"
+    },
+    {
+      "path": "atlas/reviews.py",
+      "git_blob": "554376bf95d8be6a08fdf5091062c538f868eefc"
+    },
+    {
+      "path": "atlas/sources.py",
+      "git_blob": "b2db487e7d65780948f4cd1b765e0a4c4b23e33e"
+    },
+    {
+      "path": "atlas/view/__init__.py",
+      "git_blob": "36aa91ee0974e8d9569b305e340673eaa0a2a509"
+    },
+    {
+      "path": "atlas/view/__main__.py",
+      "git_blob": "0bbcb2cc3d26d42062b5807a08d7aebf5824cb4e"
+    },
+    {
+      "path": "atlas/view/audit.py",
+      "git_blob": "7f55fea68fd6c9648a8c1320a726c29523eccd42"
+    },
+    {
+      "path": "atlas/view/labels.py",
+      "git_blob": "677f6e98c4002ca2080f738ab76f3eea54b7646d"
+    },
+    {
+      "path": "atlas/view/model.py",
+      "git_blob": "4dc344a0dff8ae31dd0443db901909f32941a7a5"
+    },
+    {
+      "path": "atlas/view/pages.py",
+      "git_blob": "c9126dd8465cebddc8611e53edda6b1fdd0bad57"
+    },
+    {
+      "path": "atlas/view/question.py",
+      "git_blob": "85d34e6c5c9603983235798616c91226f68fb9b5"
+    },
+    {
+      "path": "atlas/view/render.py",
+      "git_blob": "fd3fc56c37e1ea1211dcae41432bb91b55869f4e"
+    },
+    {
+      "path": "compliance/PACKET-large.md",
+      "git_blob": "a8198e1ecc8aa19027193dc60f6b5b0c673ff6ab"
+    },
+    {
+      "path": "compliance/PACKET-medium.md",
+      "git_blob": "2d90599ccd302d52965cac0c2cd90850bf607569"
+    },
+    {
+      "path": "compliance/PACKET.md",
+      "git_blob": "20efb70541478956a5c7830f352b70028604d793"
+    },
+    {
+      "path": "compliance/README.md",
+      "git_blob": "4ff9c93876efe7b174018e084c1950ab90a0c2cd"
+    },
+    {
+      "path": "compliance/checker-regression-report.txt",
+      "git_blob": "e8a970737877efcd42dba4eaeff81e90d554e0e0"
+    },
+    {
+      "path": "compliance/checker-report-large.txt",
+      "git_blob": "c51eec6a6be756208c21d08d04c645cb213ad18d"
+    },
+    {
+      "path": "compliance/checker-report-medium.md",
+      "git_blob": "7293c12600f64584c99faefdb1a0f35e99231a6a"
+    },
+    {
+      "path": "compliance/checker-report.txt",
+      "git_blob": "98cfbd66d5306f0b8c08c96fd62f810d69e2d62f"
+    },
+    {
+      "path": "compliance/citation-network-checker-positive-report.txt",
+      "git_blob": "e0c6e82a4193fe49780aaec574dd6d9ade8c53de"
+    },
+    {
+      "path": "compliance/citation-network-checker-regression-report.txt",
+      "git_blob": "a342f2268f6dbf0f47340b2fc3222d03ff9a9eda"
+    },
+    {
+      "path": "compliance/citation-network-exection-compliance.md",
+      "git_blob": "24ec5776cfa645e4ebdcd14f9f94ff9a39b8a4e3"
+    },
+    {
+      "path": "compliance/manual-review-large.md",
+      "git_blob": "7fec7578bbc0829b1e99fe8fe174164773e7452e"
+    },
+    {
+      "path": "compliance/manual-review-medium.md",
+      "git_blob": "4a3a0a228a6adf13f7fc5dff81fa5643c81da65c"
+    },
+    {
+      "path": "compliance/manual-review.md",
+      "git_blob": "c7ea3241c9e83366fd8b0e6c7593b44a87984eab"
+    },
+    {
+      "path": "compliance/media-review.txt",
+      "git_blob": "47c121af5477753b8ce6d881230d004081abe10f"
+    },
+    {
+      "path": "compliance/power-posing-regression-oracle.md",
+      "git_blob": "d3aa69d73b5bc57a20721b05a1754f04a3837d95"
+    },
+    {
+      "path": "compliance/research-review.md",
+      "git_blob": "2249d22125e86ede9b97c09ee1abc98696434707"
+    },
+    {
+      "path": "compliance/run-output-large.txt",
+      "git_blob": "3869a1bfbb81902e8da75dea940c941c14998898"
+    },
+    {
+      "path": "compliance/run-output-medium.md",
+      "git_blob": "39718ce2ce4d697400c12e79bc71ca5e3157acf6"
+    },
+    {
+      "path": "compliance/run-output.md",
+      "git_blob": "f59dfb78f25e1c18208076352888247de7214af7"
+    },
+    {
+      "path": "compliance/shen-revised-output-checker-report.txt",
+      "git_blob": "b3d9e6d6d7b06b8ae342d1c376d266a09ac86fa6"
+    },
+    {
+      "path": "docs/atlas/README.md",
+      "git_blob": "7c06d8f2ae1cd865862e64ff509ad9b85d51f6c1"
+    },
+    {
+      "path": "docs/atlas/REVIEW_HANDOFF.txt",
+      "git_blob": "33168bed32be4df8e1e8b4f03d6b047dd3fcacb3"
+    },
+    {
+      "path": "docs/atlas/REVIEW_RECORD.md",
+      "git_blob": "a2e61e50e3f5545d53c9fd6c28e90e81cfa02083"
+    },
+    {
+      "path": "docs/atlas/challenge-packets/ajr2001-review-items.txt",
+      "git_blob": "a751845a259b96d746a821e4025d2258f0373818"
+    },
+    {
+      "path": "docs/atlas/challenge.md",
+      "git_blob": "db2746f194d851498701ea2caee38fe9d358fc56"
+    },
+    {
+      "path": "docs/atlas/claims.md",
+      "git_blob": "218e5ff03a26e1d1f65f21fdfbd668a84fd6ea46"
+    },
+    {
+      "path": "docs/atlas/contracts/native-contract-excerpts.md",
+      "git_blob": "24896a690e87e01c34895a7f9bd59e3f7609f913"
+    },
+    {
+      "path": "docs/atlas/contracts/prompt-contracts.md",
+      "git_blob": "817aff2e757ce535698b4ebaa413673b8f60aa51"
+    },
+    {
+      "path": "docs/atlas/extraction.md",
+      "git_blob": "3c63edfa6e3b2824f064df9cc1ad5eeaaea1472c"
+    },
+    {
+      "path": "docs/atlas/maplink.md",
+      "git_blob": "11975226f8c6e0eebe2f03f0058f784332539612"
+    },
+    {
+      "path": "docs/atlas/question.md",
+      "git_blob": "0252f50af573e166eb5c5b1d34043988d6db9af0"
+    },
+    {
+      "path": "docs/atlas/retrieval.md",
+      "git_blob": "c7299684913d01b3a015f722267d8933f5103c5c"
+    },
+    {
+      "path": "docs/atlas/view.md",
+      "git_blob": "9fbad9292dd0da7170f92be1ba7d6715fd6ed6ec"
+    },
+    {
+      "path": "docs/atlas/views/ajr2001/index.html",
+      "git_blob": "0d89ad57504727cdff33e4bdb135327c83cc5425"
+    },
+    {
+      "path": "docs/atlas/views/ajr2001/report.txt",
+      "git_blob": "ee3f1847ed024c91dc64feb71cfa6766ee3774a4"
+    },
+    {
+      "path": "docs/atlas/views/ajr2001/view.json",
+      "git_blob": "d65039ac0bf1f500d044294247977e1b425d6791"
+    },
+    {
+      "path": "docs/atlas/views/power-posing/index.html",
+      "git_blob": "05e02055c0400fa96b39fc0e05d1fdb6919bfa8b"
+    },
+    {
+      "path": "docs/atlas/views/power-posing/report.txt",
+      "git_blob": "0d2a5dbf4bfe8d47f224cd1be05a155104f0ca59"
+    },
+    {
+      "path": "docs/atlas/views/power-posing/view.json",
+      "git_blob": "392f2df84b2ddb205fe7228902ea0f773b24332b"
+    },
+    {
+      "path": "docs/atlas/views/s2-run1/index.html",
+      "git_blob": "2b71659d31c09771c267e6b937d8eba07bdd5626"
+    },
+    {
+      "path": "docs/atlas/views/s2-run1/report.txt",
+      "git_blob": "65aeff161c192dc6d92e05ddd4c9a065f06b9e8c"
+    },
+    {
+      "path": "docs/atlas/views/s2-run1/view.json",
+      "git_blob": "f38bd8323434a996f104727dbe24fbe83422fee6"
+    },
+    {
+      "path": "docs/atlas/views/views.json",
+      "git_blob": "93c35c034b1eea4ecc12c850d2a28e5ef3e1c7eb"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/00_run_metadata_and_preregistration.txt",
+      "git_blob": "1e7d8e8d9b17d8452edf93c5517c983b368e2604"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/00a_preregistration_LOCKED.txt",
+      "git_blob": "9146b5fa1fbde1513d3ed0c8e4d808f74663f3b7"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/01_claim_extraction.md",
+      "git_blob": "f4b0bdb5090452ef9427df1fc4b6c13863f0e31d"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/02a_internal_validity.md",
+      "git_blob": "05599d8ce1f83bd95c6fc91127c4b15b0c18dcd7"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/02b_construct_validity.md",
+      "git_blob": "976553a5189732ef003dc2776187f9c16b1cd2a7"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/02c_citation_network_NOT_RUN.txt",
+      "git_blob": "bf9cf4357e59b7610494b9989634a93fd20246d0"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/03_counter_audit.md",
+      "git_blob": "5579f731cb8fbada418e8814185629302280fb9b"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/05_final_assessment.md",
+      "git_blob": "b6b88d931f71dcbda482e84ade9b5aa2840c0969"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/ABSTRACTS_STRIPPED.json",
+      "git_blob": "c0e42709230297ba2808fee2cf680dc3b179fead"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/ABSTRACTS_STRIPPED.txt",
+      "git_blob": "b502226f94eee166d911a1acc9d0f454ecdaa697"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/ATLAS_INTEGRATION.md",
+      "git_blob": "fb2fc0426af37e0668d8b6b110c9df7331219484"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/SOURCES_MANIFEST.json",
+      "git_blob": "78ad60e0c71a2d21080c000d44b97999b67da2ba"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/SOURCES_MANIFEST.txt",
+      "git_blob": "bff22c4b65c5bc4e77cd8a1e1c1ea25c56960778"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/atlas_probe/anchor_probe.py",
+      "git_blob": "e88dab66fc67e319df152456a296138e93864a22"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/atlas_probe/anchor_probe_01.json",
+      "git_blob": "68859910715b626923f510a2a2ffbcb82d38c342"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/atlas_probe/stats_check_probe.json",
+      "git_blob": "869a76230675426cb943a02255aae1dc2f766a4c"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/checks_post.log",
+      "git_blob": "54041098a86f98e1f6bd742440bac4433aa1290c"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/checks_post_citation_network.log",
+      "git_blob": "294533fde485204219a1cda33e2ffdb3ec514e59"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/checks_pre_baseline.log",
+      "git_blob": "91230d78090c01d613e56af18b9ac78489821cc8"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/02c_citation_network.md",
+      "git_blob": "0c23beed0c914bea21b09c3094b33e976561f601"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/README.md",
+      "git_blob": "94680fe55bdaeb6886a922e7fdf6d25a68d94cb9"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/atlas-context.json",
+      "git_blob": "f766c9abcf2bcfc66e0727cc35dfb03c18031a85"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/atlas-receipt/SHA256SUMS",
+      "git_blob": "7d40762275e83ec40cea81d887368b426b30b7d9"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/atlas-receipt/manifest.json",
+      "git_blob": "4ff0b7514dec6d32d498e92128c5c705ef177cf8"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/atlas-receipt/records.jsonl",
+      "git_blob": "c8c43425fb68df8bdc430beb1770257576673358"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/atlas_claims.log",
+      "git_blob": "7b9692ecbf7b022571f994ab1b64beb1b7c83457"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/atlas_claims_show.txt",
+      "git_blob": "e372e975ee8be6bbb909333f0e6ea3da2918b88d"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/atlas_extraction_NOT_RUN.txt",
+      "git_blob": "2c0e7b92caab500dbf9fc6453a74334368298a13"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/atlas_import.log",
+      "git_blob": "47d4ca4e84218f093ec6f041b45f99abc6dfe874"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/atlas_replay.log",
+      "git_blob": "92c020efffcfaa522cce9a09ea4613106a691056"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/checker/checker_attempts.log",
+      "git_blob": "d7d4587689ab16f26dc8e69de6be11c01723f01e"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/checker/native_parse.log",
+      "git_blob": "311a8734d4db078d6590131bf21231bf5c4bcecc"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/claims-context.json",
+      "git_blob": "c8e5d19f732445063eda567836b7a9511aed2c22"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/claims-receipt/manifest.json",
+      "git_blob": "3b4bc81e09ac8dcaa56166ce00abb47f7a79cd75"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/claims-receipt/records.jsonl",
+      "git_blob": "58c24f6dbc0d1c4d8d4fddcd1a389186c3b1be01"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/generator/tables.json",
+      "git_blob": "dca31e3d5ebdf4de7bfdfcc9727e09fee6384c01"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/generator/template_part1.md",
+      "git_blob": "fb398dcf518463d77e33516dc64f694421ded722"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/generator/template_part2.md",
+      "git_blob": "227a8ad711b55184a399584d1be218e04b99fa24"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/generator/template_part3.md",
+      "git_blob": "3a9f87520d8067cb2f2d930d30147255e7bbdf1c"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/lock/locked_sources.json",
+      "git_blob": "b9440de4a8db608b3ffb55fb2f560cfb2e05fbd8"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/lock/section_E_lock_time.txt",
+      "git_blob": "46f4ea559a053b171a74b6abaf94071e26882e7a"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/lock/section_E_preregistration.md",
+      "git_blob": "537d45200475e6d081794e027017fce738b180d3"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/lock/section_E_preregistration.sha256",
+      "git_blob": "4bdfb4904dcaadccafaf5757a94b43ba1fcc868e"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/graph.json",
+      "git_blob": "9b0d12c3940c4b7381b0d81674ffb0769dbb9e78"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/graph_derived.json",
+      "git_blob": "6d82d07e353a8317311a27afc9603d478f16f38d"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/lock_abstracts.json",
+      "git_blob": "f62cd8a404d08a0ca4b84067f710453aaead1544"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/ajr2001_work.json",
+      "git_blob": "20bdacefc762a4d6493e4d2c0912e749fdfbc33c"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/ajr2012reply_work.json",
+      "git_blob": "7da20e6cae872be09a601fb54055344fc2cb3f84"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/albouy2012_work.json",
+      "git_blob": "826ee7f283c31bd02e9300bfe1b06e4772e19d34"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/albouy_citers_by_year.json",
+      "git_blob": "bd97f0fe292b9e410c3f8d1d08a89fe6bdba37cb"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/baseline_fr_2001plus.json",
+      "git_blob": "eccc37bc8e3de3de5e6ee30abc2d62806c573c1e"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/baseline_fr_2001plus_rr.json",
+      "git_blob": "61331f97661eea6ff3f51d83811de18aa07220c8"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/citers_also_albouy_by_year.json",
+      "git_blob": "26f7760e84a64720bddd7953cf9067af18513da2"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/citers_by_year.json",
+      "git_blob": "d27e0cf3fea13c86b9d64d94b3cc7bf6b3a493d3"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/citers_groupby_authorships_author_id.json",
+      "git_blob": "b03fa8fe930ff6e4e2f6b770f1a5be7ca9d7b177"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/citers_groupby_authorships_institutions_id.json",
+      "git_blob": "e761448a8270f6d089a2dd54c115609c1a236b36"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/citers_groupby_primary_location_source_id.json",
+      "git_blob": "f911678639cad4bcf2f851f739f2d80a50ab2c68"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_ajr2001.json",
+      "git_blob": "de8aa6ab27d30a5c9448862f554d6b54e10fc361"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_albouy2012.json",
+      "git_blob": "ed32aea417dac6322b7596e0ce8a4ffb7a1ab5ab"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_glaeser2004.json",
+      "git_blob": "868d4e57b93671f1424a806d8271fffa0fbba747"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_reply2012.json",
+      "git_blob": "dd823593b11b1751a7294f1bb65d70548783bee3"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_rodrik2004.json",
+      "git_blob": "fa836fa1900545fd5de28b9b2b7da41d2bd572e3"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top01.json",
+      "git_blob": "dd823593b11b1751a7294f1bb65d70548783bee3"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top02.json",
+      "git_blob": "fa836fa1900545fd5de28b9b2b7da41d2bd572e3"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top03.json",
+      "git_blob": "868d4e57b93671f1424a806d8271fffa0fbba747"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top04.json",
+      "git_blob": "d94da8029fb6713dc9a39c7abf3878e0822744f7"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top05.json",
+      "git_blob": "7decce60fd0d5664454958de02a58db1e8023f72"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top06.json",
+      "git_blob": "848e23030b1315f5a8a38939d462fbb8823e1f47"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top07.json",
+      "git_blob": "7dbed36fe7d374cd72126933d9dddf1dd39f0853"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top08.json",
+      "git_blob": "de7b06e9deecb28c53b4391b59238d7af894f611"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top09.json",
+      "git_blob": "65c54f990305cd4aeec0d337ccc956f4b3da885f"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top10.json",
+      "git_blob": "a24808f1c6f8fb9ae71cf519ca76c52453fdc01f"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top11.json",
+      "git_blob": "69aa6c0fb4681aafc2db2d942e6eb16f5174fc09"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top12.json",
+      "git_blob": "073c8624a991cabb209eb4bdf02b1a88231c3193"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top13.json",
+      "git_blob": "f047dfc869b9636e804ad2a1c1e3f3f6235653e9"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top14.json",
+      "git_blob": "1b084538f88446bc90e3679d84f43f847e92aa40"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top15.json",
+      "git_blob": "a2791b4a48353713ef819599dee60790df47273b"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top16.json",
+      "git_blob": "be7fd12dc257f386200ea4724139c3d7c9d0bb61"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top17.json",
+      "git_blob": "8976d9af9a4f588e2435ebf315423a8df03e3164"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top18.json",
+      "git_blob": "246e974fade29e7c47f01473f2ad0801d0eb36fa"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top19.json",
+      "git_blob": "838a8d863d4b46509ed0004c49b6faf5f618602b"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top20.json",
+      "git_blob": "292b63bdc85e61e97a2339cc913785d4ab67c6e9"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top21.json",
+      "git_blob": "a6bda4b962330bb5b1ceda082102132b5bc647a5"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top22.json",
+      "git_blob": "2915f0090f564afa6e2ab61c871abaf116b3e010"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top23.json",
+      "git_blob": "9090750c17504b6d8c254aa9b4e322d80e127492"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top25.json",
+      "git_blob": "579404cc1b7522dce7f83f6f4e6bc600aa66f9c7"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top26.json",
+      "git_blob": "9ce5dd5d0fa5e16e35152cf99df4a4d6d979fe5d"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top27.json",
+      "git_blob": "19f803a2026a52f2a78efa2ee28255a7ad7d181c"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top28.json",
+      "git_blob": "36b223441f8153b572298f741d902d3e676bb735"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top29.json",
+      "git_blob": "51cea3b6119cee3baed1e307b1b260a02a1c0df2"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top30.json",
+      "git_blob": "8fe3486330db6cbbd9ca53bf9ec7bf76d54b13b2"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top31.json",
+      "git_blob": "6ab05ed4a9bb74735d54b43b771c95b148f2af2e"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top32.json",
+      "git_blob": "da7f62add2986a00e0ac9ddbf94f715b7f9a1f09"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top33.json",
+      "git_blob": "0b0ce8d19f3b4ff891019c59328807fe1b37b66e"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top34.json",
+      "git_blob": "a8ba7804ee80f9d468b3899b311ad1e8213abbb1"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top35.json",
+      "git_blob": "44907b89a6cf8c41ba375c764ae57c504099850f"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top36.json",
+      "git_blob": "bbe785bcf09cddc13444f747e269230f7959c682"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top37.json",
+      "git_blob": "506e233af8c46257ea47ae068273306315daea6c"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top38.json",
+      "git_blob": "6542525aa0a00243d3e6cf0f4fb0f6a98bcede7e"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top39.json",
+      "git_blob": "1d805ac896bf64007647887460f32e2017fdd4e4"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top40.json",
+      "git_blob": "0a23a759508fb352e6fc4ff100a7ba07b42bb5a4"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top41.json",
+      "git_blob": "c7849ffa533079ad70ac2e929a80c44ec67b4e82"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top42.json",
+      "git_blob": "6a95d74044f0805869310a369bb8651fbc13926e"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top43.json",
+      "git_blob": "7b4f0e25cdc30592f64fd56c39309ec2cd7b3f26"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top44.json",
+      "git_blob": "f476c970b856252bc9de1b31b3e2c5111a0fa056"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top45.json",
+      "git_blob": "637cfea5aa5297be0932c7467b566eb3c9b1c5bb"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top46.json",
+      "git_blob": "ddde7de60669784b20635cd1c9e3ee66624c13b4"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top47.json",
+      "git_blob": "d9ed767615b9a0b8dc71ffc7aca2881f0693a3a1"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top48.json",
+      "git_blob": "61172ee18e2afa6617c43db86b843f3c5e8e2eb4"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top49.json",
+      "git_blob": "04cc0be3cdbc1dda9d89cd7dc7ac6f42df1fa716"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/crossref_top50.json",
+      "git_blob": "ad1049c33785379085dcc3f78ec7b53fa1a30595"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/lock_F1.json",
+      "git_blob": "daa35a57d5b55d172018c20ccbbedd304e225f6a"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/lock_F2.json",
+      "git_blob": "96ebcbf2d8350ad2cf7fb4f0b59f93d755efa1e0"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/lock_F3.json",
+      "git_blob": "8e4ac0d639d9e9871c0c633d2a2b11db12524454"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/lock_F4.json",
+      "git_blob": "64304d4e59600b85f7ee7ae6ca3568e6305c8418"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/lock_F6.json",
+      "git_blob": "ec0c0b6cb9a14f254953c08712b9bc67c618bd03"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/lockabs_F1a.json",
+      "git_blob": "88847eee0082c66581f390aa70459d76130f314d"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/lockabs_F1b.json",
+      "git_blob": "7cb76147c2a4cac335f71b1a38ab482abd3582a4"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/lockabs_F2a.json",
+      "git_blob": "697844e3ab92897f13117f22296ce2f9b9ca75be"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/lockabs_F2b.json",
+      "git_blob": "c55a83f1b595cfeb1001b0ddfa5ad9754fd55889"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/lockabs_F3a.json",
+      "git_blob": "875ce6c2877b194a3c6c61ab210a589043046c2c"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/lockabs_F3b.json",
+      "git_blob": "37d2cfb7baf324473c9413f4ac26f8c60d70da0f"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/lockabs_F4a.json",
+      "git_blob": "1d6bb75e549ecc6fee0ee6ade970134d43a37f78"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/lockabs_F4b.json",
+      "git_blob": "34e53ab2b859069aa320363b62f70320d7de0339"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/lockabs_F6a.json",
+      "git_blob": "98a621fb77dab0892dcebb81a5bb503eb6fda63c"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/lockabs_F6b.json",
+      "git_blob": "85f759e3482cdb37ec77c7f059b5ebde2e51b2d6"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/recent25_abstracts.json",
+      "git_blob": "61fc735a2a2d6a779d0531177bc616c43b6e8bd7"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/recent5y_top25.json",
+      "git_blob": "3920e2ab37bca4e85f04179412d70d10f58cca8c"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/recent_all_HB.json",
+      "git_blob": "70a6b7159c82d14387b1f224f7901c62399279ea"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/recent_all_RO.json",
+      "git_blob": "dafe7b5c5f15f76368b9b18466ba583dfced0382"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/recent_cocite_AL.json",
+      "git_blob": "19c83c64e937e271078e6d6726cf45d20613ca8d"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/recent_cocite_EL.json",
+      "git_blob": "097c0537fa38fb06664f0f233387f5e2b35c6544"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/recent_cocite_F2a.json",
+      "git_blob": "8bec4ea26c326ce4695c027bfc22e5c992595c88"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/recent_cocite_F4a.json",
+      "git_blob": "5a09c423c7003b61ed5460d28808fda23e476ffe"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/recent_cocite_F4b.json",
+      "git_blob": "39b903896c0a64ac7a82b1063874ff9a871374fe"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/recent_cocite_F6a.json",
+      "git_blob": "c451f1b51faf27205fe609b3be097eb0d164f9ea"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/recent_cocite_F6b.json",
+      "git_blob": "c5e19537077be52ac0ed01e1fe393b131e6e8a3b"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/recent_cocite_GL.json",
+      "git_blob": "5a975de8648af8217a8e0a5605c5a2732639065f"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/recent_cocite_HB.json",
+      "git_blob": "80bd1531e483f317171c57d5a055d780f8cc9ef5"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/recent_cocite_HJ.json",
+      "git_blob": "44581a08ce90f46800f962cfde700054759a70d7"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/recent_cocite_RO.json",
+      "git_blob": "54c8339c856e1de50bb79cacb1e7df63b8d782bc"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/recent_cocite_RV.json",
+      "git_blob": "554a4c94e091381f0d566db4c5203760ed0fd882"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/recent_cocite_SA.json",
+      "git_blob": "bc847f12bd67fc1e073b9b73d7bb325642a882e9"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/reply2012_citers_by_year.json",
+      "git_blob": "30ab2019b776c17fe58be1773235e8b966aac0de"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/reply_and_ajr_both.json",
+      "git_blob": "a674c498b140adf32ce5f5ad6f8da998b2e997f2"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/s2_ajr2001.json",
+      "git_blob": "d771e47bd132a9316d815a8e86ffdf36c8f44b6d"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/s2_refs_T01_W3124131699.json",
+      "git_blob": "2279463c5a98f3adaa83c75f9c6925c1e8a097c6"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/search_ajr_why.json",
+      "git_blob": "840240e6894c312faba4e844c642b8fc1b3f67f9"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/search_albouy.json",
+      "git_blob": "a285c319e8eb9879ee0c50b58f2b81e9f8f58efb"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/search_fr1999.json",
+      "git_blob": "062a223c5de2cd66ac55efe86b9a80616fae7a65"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/search_hall_jones.json",
+      "git_blob": "ab3dd29dd8d2d4b20be76728d7ea96afe41ff605"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/search_reversal.json",
+      "git_blob": "7b56df91a7dec22fc0e29b21840c20e200fe7c6e"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/search_rr2000.json",
+      "git_blob": "1a1990da71060858f32623aa890938dd3bc7c6b5"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/search_sachs.json",
+      "git_blob": "0333c3bed8cab3b859ff128947c54dd939e8d12f"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/top50_abstracts.json",
+      "git_blob": "275671f035356443376ef1083c1252d39cc8f3d9"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/top50_citers.json",
+      "git_blob": "0d7e216d0f8eb399f8e4ee70bf193e7a7784dabe"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/union_citers_2005plus.json",
+      "git_blob": "872edce24b4b6ec49c084ff9e90b811790851155"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/union_citers_2005plus_glaeser.json",
+      "git_blob": "3ec6466cece33d1786eab6521826ca2dadc7d5d0"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/union_citers_2013plus.json",
+      "git_blob": "fdc5d6d86b0bbaf35936435007aad40418306443"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/union_citers_2013plus_albouy.json",
+      "git_blob": "3c5764af0408515bf20b0a8383081647c842f5af"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/union_citers_all.json",
+      "git_blob": "be79c2211fe58e5fbcd3ee3002bf9388644a9079"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/union_citers_glaeser.json",
+      "git_blob": "3fc547172c9ce6143ccfd82e69588028fda26fe7"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/union_citers_sachs.json",
+      "git_blob": "d27dc51666a0b1fd8721d2295edf6b59d1519077"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/work_W2011474190.json",
+      "git_blob": "903016bd40accdda41428998b79753a84b4918d0"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/work_W2588728401.json",
+      "git_blob": "ae4526e130d80029527c0411cf195b199f1b2e7f"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/raw-api/work_W3121212119.json",
+      "git_blob": "c52c24b4586ab28f356fddde47a7afe72c230a3b"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/recent25_coded_inputs.json",
+      "git_blob": "66fb51907e4bb6d50161670ff3aa3118dca0b24d"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/recent_cocite_counts.json",
+      "git_blob": "a0d919c0f831bba57660ff0429956dbbe8ff0d12"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/refcount_compare.json",
+      "git_blob": "c7da10c9eece5e3daefbe335fb4e7b57fac6e6c6"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/metadata/top50_coded_inputs.json",
+      "git_blob": "2b8bccac9545fa62c8a0216b1917ae5913794a49"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/retrieval/fulltext_hashes_not_committed.sha256",
+      "git_blob": "2a31714a49b6d07ff9c121ea5caac7b0f4cf8e4f"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/retrieval/retrieval_log.jsonl",
+      "git_blob": "842d85c9720101a85add8fec553e2fb5df71b8c6"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/scripts/build_atlas_context.py",
+      "git_blob": "6df0169319e4f8f3f927306da35e4e97e39cbb6b"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/scripts/excerpts.py",
+      "git_blob": "fa2196956a7d270de124d3cc3a008197ba85b4cf"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/scripts/fetch.py",
+      "git_blob": "104d99b723202951591e180e8b4d3441a7ceb3b8"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/scripts/gen_tables.py",
+      "git_blob": "deed72699e5ec672bf8d533b87485db30994f204"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/scripts/graph.py",
+      "git_blob": "d559fe16bbed2d71b96314b8ca25d6a1a717ada5"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/scripts/lockquery.py",
+      "git_blob": "9c4b8a02b593025572b9d7ef6a4f8de1c7721393"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/scripts/s2ctx.py",
+      "git_blob": "721da8c0349c862b267d60567cfe6c10a41b6a61"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/scripts/sectionA.py",
+      "git_blob": "22c662c71fe712d42d54f6eeec98d64e336df24c"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/sources/AJR2001-excerpts.txt",
+      "git_blob": "728c163f9bbe34f7792f31050bf14c866b63b0f2"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/sources/DML2018-excerpts.txt",
+      "git_blob": "03b9f3968d785d7792ae5b266a87efcebbd9755c"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/sources/EL2003-excerpts.txt",
+      "git_blob": "a612e4bbadc447da7f0cf14fa8890b877d4ff3d4"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/sources/GLAESER2004-excerpts.txt",
+      "git_blob": "bb8d72d8bc57284afeaf6212651dd7c203e0f5fd"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/sources/HB2004-excerpts.txt",
+      "git_blob": "95749b16cc42f2335bcd4d68f16a467590dfacfc"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/sources/HW2008-excerpts.txt",
+      "git_blob": "af763cd83651ebd3bcab7975de329e5a4e261ed7"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/sources/NOBELPOP-excerpts.txt",
+      "git_blob": "de87ac54ede4566a8f68d1f33e2fa8d2e97f0dd4"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/sources/NOBELSCI-excerpts.txt",
+      "git_blob": "bd08719563efaadb556d71c38fae255be401fcb2"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/sources/RODRIK2004-excerpts.txt",
+      "git_blob": "6e237237cfc143ce98fe4863fd345deb73186780"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/sources/SACHS2003-excerpts.txt",
+      "git_blob": "b6a2319041214e70cf247ecca3935d73e7aa85c0"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/citation-network/sources/excerpts_manifest.json",
+      "git_blob": "07667872014a3ecda9bd50698308b1b01455fd9d"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/findings.json",
+      "git_blob": "c72639ef84ed4889a45344b00217859400532117"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/proposed-revisions-after-citation-network.json",
+      "git_blob": "cabfcd05c8717fb237285f54fe540fe347f17a2c"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/proposed-revisions-after-citation-network.md",
+      "git_blob": "b1d85b9831de36476059233e9e78452f406ecf4f"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/replication/discrepancy_check.json",
+      "git_blob": "937e52b01f65afaef95fd829e180f075f0df9f93"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/replication/discrepancy_check.log",
+      "git_blob": "f24e3f9f10575266912cb927004e236be22ac993"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/replication/discrepancy_check.py",
+      "git_blob": "d50aca614b147f1a241916c0e63a55035a4833d9"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/replication/replicate.log",
+      "git_blob": "24ec69ec862d89e489d92c2c85fb8e2e53d6117b"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/replication/replicate.py",
+      "git_blob": "6080a6ae617775d039050739fdb618a3626f6245"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/replication/results.json",
+      "git_blob": "f7fa35526332a6163b552c472ce8a048484ec776"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/replication/tableA2_vs_posted.json",
+      "git_blob": "22a07870d09f74529385074656194204e5f59417"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/replication/tableA2_vs_posted.log",
+      "git_blob": "008d71e8b9a8666f17e30de2cd925d7806721270"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/replication/tableA2_vs_posted.py",
+      "git_blob": "adea93087e9f519e2ea9604bb0abaa20818749fb"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/sources/reception/openalex_ajr2001.json",
+      "git_blob": "44cdf998981ce967be818e6d0b653f95e6a275c0"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/sources/reception/openalex_ajr2012reply.json",
+      "git_blob": "6e02c2a0a289537429fb91db1ed56fa46a0b3f1e"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/sources/reception/openalex_albouy2012.json",
+      "git_blob": "5f58fe07ed261a5bd8934dfc35eb96e5d6a65af9"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/sources/reception/openalex_citing_colonial_origins.json",
+      "git_blob": "20e3689bc17445bdd38895677415a29916717009"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/sources/reception/openalex_citing_settler_mortality.json",
+      "git_blob": "3e475d56598892eeb279d0d71eb96b38e9797741"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/tools/quotecheck.py",
+      "git_blob": "ee7b70f51e066dd6bfdffea29a033be4e3479f38"
+    },
+    {
+      "path": "examples/research/acemoglu-colonial-origins/tools/strip_abstracts.py",
+      "git_blob": "f26cb957e07d1c5eddef975daad3792c6c4229a5"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/00_run_metadata_and_preregistration.txt",
+      "git_blob": "1f6cb897d40056355a1d544e6fc11b7d0836bbda"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/00a_preregistration_LOCKED.txt",
+      "git_blob": "ac7fedb68376373e60ada8357137f48956f91a57"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/01_claim_extraction.md",
+      "git_blob": "9e364769392b875b1bc1cfc3a10d9bb4738b6185"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/02a_internal_validity.md",
+      "git_blob": "5f3cac3c39811ac2965f3ab326a828f032162dae"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/02b_construct_validity.md",
+      "git_blob": "c74525c533def3c734277af13841b8a32cf5ed22"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/03_counter_audit.md",
+      "git_blob": "8ad6ba4166bbb938c3d4740442a6d508b7c28b81"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/05_final_assessment.md",
+      "git_blob": "a1d832fb2611c94a3a556b0b01541af82c45f44f"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/RUN_REPORT.txt",
+      "git_blob": "efc69a5e3629e6ac020701bdfeda3d0952d8f5aa"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/SHA256SUMS",
+      "git_blob": "0af37145b8c5076f87755eca129203746dcbf0cf"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/SOURCES_MANIFEST.json",
+      "git_blob": "952dc2fec31fe422dbe4a080737653c7dc5e9da7"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/02c_citation_network_v2cand3.md",
+      "git_blob": "05d880a38e0df672c4351418faf3d566ca553f64"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/build_numbers.json",
+      "git_blob": "c218b824703c5d633367a0a048814a2172f078b3"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/checker/CHECKER_RUNS.md",
+      "git_blob": "25378dbf2d8d5c58a8835987cf329a183a08a801"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/checker/gates_final.txt",
+      "git_blob": "7352ae518be4b8a03a7edac7dba016d519ffe6d1"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/checker/gates_try1.txt",
+      "git_blob": "04074d42d4eb5252107f78ef14aa0d657d124b3c"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/checker/gates_try2.txt",
+      "git_blob": "29071e7d930d9cee3f271520f337045894c7381f"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/checker/gates_try3.txt",
+      "git_blob": "7352ae518be4b8a03a7edac7dba016d519ffe6d1"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/checker/v1_final.txt",
+      "git_blob": "68297ede3aa27a13b90503d768f5e714f7319987"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/checker/v1_try1.txt",
+      "git_blob": "00bffb01ec3469373853440f5ff161d6ab676c71"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/checker/v1_try2.txt",
+      "git_blob": "68297ede3aa27a13b90503d768f5e714f7319987"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/checker/v1_try3.txt",
+      "git_blob": "68297ede3aa27a13b90503d768f5e714f7319987"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/ctx_ids.json",
+      "git_blob": "6bb688ed98549003c24a6c534bb87dcb3c61b322"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/ledger_rows.json",
+      "git_blob": "60da8820d51922236f1f04144c3d00cd042f7646"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/lock/ADJUDICATION-1_lock.txt",
+      "git_blob": "2fe9b7416daf12313e07c7ab5144f058cd09004f"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/lock/ADJUDICATION-1_search_record.md",
+      "git_blob": "05bc489d4796d3b21fe85b55a53910da92f4bd3a"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/lock/SAMPLES_draw.txt",
+      "git_blob": "3bbf83a772132a7ae887bd198f70fe2f24a53b10"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/lock/SAMPLES_lock.txt",
+      "git_blob": "218f4940b70eac0e2166c86e0492680f33640bf4"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/lock/section_E_lock.txt",
+      "git_blob": "cca41dcf9a47f2f7cbe363aafc3bf11ee686ac13"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/lock/section_E_preregistration.md",
+      "git_blob": "cdf083bbc0f4ef49e628e0421a9b67b408dde14f"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/raw/adj1_Q1.json",
+      "git_blob": "9a1f322e2c72e6e41dbee1b0bad1cc7c3e7b43ce"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/raw/adj1_Q2.json",
+      "git_blob": "3f7e5e84fd669ea1d3dd7a8df14474b433314487"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/raw/adj1_Q3.json",
+      "git_blob": "5f32653636cbb70e4b0da447cfca829794a0bea0"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/raw/adj1_Q4.json",
+      "git_blob": "dc58f99ad57853c8cde53c11c86fbd8483b9f9ea"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/raw/adj1_Q5.json",
+      "git_blob": "bd168f9072648296bc7899be3778a2bc7313d4b4"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/raw/adj1_Q6.json",
+      "git_blob": "6aa069da0edfbd78ed1bde5d33ccb969b7d4ecc4"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/raw/adj1_Q7.json",
+      "git_blob": "7eab8da2b0fc773e1b21168f9d280f7087b2ba17"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/raw/adj1_exec_time.txt",
+      "git_blob": "9c8e447f25510b416a9fe46746d8d80b946df7cf"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/raw/graph_edges.json",
+      "git_blob": "c0972db01547cc9ae78ebc19f5cb195ddff37ba8"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/raw/recent1_top25.json",
+      "git_blob": "a8ccb8fe8673051d7022cb4086b4b60a45443613"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/raw/reception1_top50.json",
+      "git_blob": "5444683c47e07e3083af58f5177a052fb7440f72"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/raw/reception_exec_time.txt",
+      "git_blob": "566aa0c17f8a4d12ba35241104b859faa55aafcd"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/raw/secE_F1.json",
+      "git_blob": "2eaa3355876b243384359d7d68e7a461f8017de0"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/raw/secE_F2.json",
+      "git_blob": "dbbdb307c6b70e5d1495c2c9677851be864b46ef"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/raw/secE_F3.json",
+      "git_blob": "1a7a4b93ed5d1e3dee19270a20f04aa3f5c387da"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/raw/secE_F4.json",
+      "git_blob": "236515942dc4ff8ffc57a7fbb82b3674312788c3"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/raw/secE_F5.json",
+      "git_blob": "75fdf621536024d061c1d56f1a35b75212d2b76c"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/raw/target_reflist_titles.json",
+      "git_blob": "e4b3a19e987bf84f1f6d36f63c64b9a587a5274e"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/raw/target_refs.json",
+      "git_blob": "1e3cd8bf557263281f333dcd7beb0ba1d282ae81"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/raw/target_work.json",
+      "git_blob": "183deaad1b3f4488d3a8bccc62c33577041aae84"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/scripts/build_2c.py",
+      "git_blob": "021c399b342da3068e64d99c427b633a3ebe303e"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/scripts/build_ledger.py",
+      "git_blob": "c823c3f5833bd20c982ca5d762876a80863e5ece"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/scripts/doc_template.py",
+      "git_blob": "84ccd2636b8dfa8554b2a40673ec68468cbcdee3"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/scripts/fetch.py",
+      "git_blob": "9dbe240f6ef4aa0caa56700b182a7d88dc889cd0"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/scripts/graph.py",
+      "git_blob": "b3d888451b496f69dd5cfda9f1806badbea1b0b8"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/scripts/run_adj.py",
+      "git_blob": "ccab515f068ac3db67fa40599b2d019f1ee7451b"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/scripts/run_rest.py",
+      "git_blob": "d263e84e6c1dc2f5f2a00032b060ec6e1217537f"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/citation-network-v2cand3/scripts/s2.sh",
+      "git_blob": "cfba8f1c00af462a4b6d9dba859dcd46d4074f76"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/logs/retrieval_log.jsonl",
+      "git_blob": "dee31b33c3c224c7c5ef9123aab95cd54b56bacc"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/logs/worklog.jsonl",
+      "git_blob": "4ab54fbd14b3f0e5eb16f519f2ecf589b0f2af51"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/raw/crossref_target.json",
+      "git_blob": "b8f31a784abd280ac89894740ecdc61f4cefcd43"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/raw/crossref_updates.json",
+      "git_blob": "cac011aec2dad22011c27517e43c0c5140ba6574"
+    },
+    {
+      "path": "examples/research/baumeister-ego-depletion/replication/NOT_ASSESSABLE.txt",
+      "git_blob": "c0a4b4f9df03760ee8d31a7b0dec5ed776132054"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/00_run_metadata_and_preregistration.txt",
+      "git_blob": "857c428a483876dd9fa6ce401a8a1170a7f26ff8"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/00a_preregistration_LOCKED.txt",
+      "git_blob": "c4ac27ad927b3bb6831045fd9a1cf877476d9d70"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/01_claim_extraction.md",
+      "git_blob": "bebb8d80dc64b658a22592d5ee68b7ec4307ddc0"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/02a_internal_validity.md",
+      "git_blob": "56c29b9fa4e15ff119a60667a54aaea23425e99d"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/02b_construct_validity.md",
+      "git_blob": "91eef869787ad5aabbc3350dea461ca74a3583ea"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/03_counter_audit.md",
+      "git_blob": "389fa38ebbc665f21bb4018ba68d644a6ee1499b"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/05_final_assessment.md",
+      "git_blob": "f8d8f2bc9bca34a86f8c82f96adf1dd33fc1009e"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/RUN_REPORT.txt",
+      "git_blob": "aa014b88ca21d390c8c124fae4980d222b317b7a"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/SHA256SUMS",
+      "git_blob": "6cd6128e6cce2c37a205ce3b2277c8c64f4625b0"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/SOURCES_MANIFEST.json",
+      "git_blob": "fc3c95506c3e996cbee72f21a8be155cc0f567aa"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/02c_citation_network_v2cand3.md",
+      "git_blob": "b7ac3678d7312c1e5fbc224cb1eb91f18df61ca2"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/build_numbers.json",
+      "git_blob": "7931d280b3ac297c12a183549431eb5b82b77eac"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/checker/CHECKER_RUNS.md",
+      "git_blob": "f2cba83f14f47a60db1e037ff6ebc8c18cc11374"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/checker/gates_final.txt",
+      "git_blob": "fe02a3bedfcdf97bcee3036e6c2e01e50c06c6fb"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/checker/gates_try1.txt",
+      "git_blob": "fe02a3bedfcdf97bcee3036e6c2e01e50c06c6fb"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/checker/gates_try2.txt",
+      "git_blob": "fe02a3bedfcdf97bcee3036e6c2e01e50c06c6fb"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/checker/gates_try3.txt",
+      "git_blob": "fe02a3bedfcdf97bcee3036e6c2e01e50c06c6fb"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/checker/gates_try4.txt",
+      "git_blob": "fe02a3bedfcdf97bcee3036e6c2e01e50c06c6fb"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/checker/v1_final.txt",
+      "git_blob": "762cfbb477e6b1570ef6e0d862efb80ee6d4f686"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/checker/v1_try1.txt",
+      "git_blob": "5beb522e990cac25f854e06d4e26eae8b89d619d"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/checker/v1_try2.txt",
+      "git_blob": "f19ac6b85dad65625a226ce73633c326c4922a86"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/checker/v1_try3.txt",
+      "git_blob": "f19ac6b85dad65625a226ce73633c326c4922a86"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/checker/v1_try4.txt",
+      "git_blob": "762cfbb477e6b1570ef6e0d862efb80ee6d4f686"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/ledger_rows.json",
+      "git_blob": "10f74eb731e4519b5c03985079141fcafa5cd234"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/lock/ADJUDICATION-1_lock.txt",
+      "git_blob": "d40da702d9b7204532797314b6513b8eead65ac5"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/lock/ADJUDICATION-1_search_record.md",
+      "git_blob": "1176b150e7070c4dc7251bdc95e4550ebf6c1fc3"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/lock/SAMPLES_draw.txt",
+      "git_blob": "561ea07f8ad17c1c07171a7047837268edc65ba0"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/lock/SAMPLES_lock.txt",
+      "git_blob": "ef0ed8f4bebbfd21da9717bc75ccf9b7000d92f4"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/lock/section_E_lock.txt",
+      "git_blob": "721812494f4979c3fef8af074f8e8fd4d6d79821"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/lock/section_E_preregistration.md",
+      "git_blob": "c7cac0b5c4abd2e6738176e7ceb22f5922b38c26"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/raw/adj1_Q1.json",
+      "git_blob": "3783e5bcb35c114436e1ba23d17efeacde7e0c1e"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/raw/adj1_Q2.json",
+      "git_blob": "250a7c0186523a6dcdb667d99d43be40e333972d"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/raw/adj1_Q3.json",
+      "git_blob": "0a2bf1cfaffe0e0969accc6a6581ba9f51ec53a8"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/raw/adj1_Q4.json",
+      "git_blob": "4947c0657bf096f2cbc9f34adf976beb3145e63f"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/raw/adj1_Q5.json",
+      "git_blob": "c3ea59e61df04ab723f3cf538c743531d3906fcd"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/raw/adj1_exec_time.txt",
+      "git_blob": "164ec95d85d12ac25a2eccf43ad40057f51fae00"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/raw/graph_edges.json",
+      "git_blob": "63b435985cb2a520d3cb2ae0ad98bf20e16b6420"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/raw/recent1_exec_time.txt",
+      "git_blob": "62ef0167ef5368b939ecd0ccfc5b8cee90ca4dcd"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/raw/recent1_top25.json",
+      "git_blob": "b0cb002e801c5f3d37139309a7b00edbd9981895"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/raw/reception1_exec_time.txt",
+      "git_blob": "12a1d530577f968d6941fbc5663f0c21c28a5207"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/raw/reception1_top50.json",
+      "git_blob": "bdd09b36a93e40920f4de46e3b039b63fdd8d6d1"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/raw/secE_F1.json",
+      "git_blob": "043c54dc06182a7d225c9777748bbd4b8417c3c5"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/raw/secE_F2.json",
+      "git_blob": "f748bac304dbba679c081c3a234baecb3c28c38b"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/raw/secE_F3.json",
+      "git_blob": "f50e19f0249f1575f8843eb8ccd86a10cbb1e67d"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/raw/secE_F4.json",
+      "git_blob": "dc3203672ec3fd08e1f6b29e7421facd47399f6a"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/raw/target_dupes_search.json",
+      "git_blob": "530466f31fabbae9e2edbde29eff919d3dbe8417"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/raw/target_work.json",
+      "git_blob": "a001dfe1b0d2d06b1a4712cd9541d98e6cae8726"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/scripts/build_2c.py",
+      "git_blob": "4a1bb14b90594f3e3396299f74831441f71faeb8"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/scripts/build_ledger.py",
+      "git_blob": "8eb2eafcb8e363c1cf8f72565f072d5abc31aee1"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/scripts/doc_template.py",
+      "git_blob": "7b4f1f7ff6e89d29ca1f67bcccf3a91e7ffa5206"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/scripts/fetch.py",
+      "git_blob": "a0b995a9e8fdfed10d01584be1cc6657d33352e1"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/citation-network-v2cand3/scripts/graph.py",
+      "git_blob": "3bcf26a308f8962eafceccda1267538d994eb901"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/logs/retrieval_log.jsonl",
+      "git_blob": "9518a14c7d2d396f6a0046fb9ba90b7bbf9412fd"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/logs/worklog.jsonl",
+      "git_blob": "019545765c57f37cbcd474f8d290ab78bc8064cd"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/raw/crossref_target.json",
+      "git_blob": "4c1eb7cd5ce992e255b594bb7b08520847b560bf"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/raw/crossref_updates.json",
+      "git_blob": "2edd8f392d3e8b4af606110699cfe394c43b2caa"
+    },
+    {
+      "path": "examples/research/oster-hepatitis-b/replication/NOT_ASSESSABLE.txt",
+      "git_blob": "1674434c95c8b56f1b1415257b048015233b6afa"
+    },
+    {
+      "path": "examples/research/shen/00_run_metadata_and_preregistration.txt",
+      "git_blob": "a67584d6472ae2696a9dec47026dfd8aa1d12fef"
+    },
+    {
+      "path": "examples/research/shen/01_claim_extraction.txt",
+      "git_blob": "5710d2b821db1312016254b84977dc84ff6f5569"
+    },
+    {
+      "path": "examples/research/shen/01_claim_extraction_with_leads.txt",
+      "git_blob": "9364e59551e3cb0f942558fff3237eb29af4219c"
+    },
+    {
+      "path": "examples/research/shen/02_construct_validity.txt",
+      "git_blob": "eba1ef7cd006e7c59254a24d0df9202b35e81c31"
+    },
+    {
+      "path": "examples/research/shen/02_construct_validity_with_leads.txt",
+      "git_blob": "7cfd461dd2382801ac89747d358691711149345d"
+    },
+    {
+      "path": "examples/research/shen/03_internal_validity.txt",
+      "git_blob": "5e9e974b3b5277ff19f00a8e6a8cbd599ada5796"
+    },
+    {
+      "path": "examples/research/shen/04_citation_network.txt",
+      "git_blob": "fd66ba6d56f5b4a7a090327ea2364b6267e3a0d4"
+    },
+    {
+      "path": "examples/research/shen/05_counter_audit.txt",
+      "git_blob": "5ef3b7870a3274549ded1fba7dc9aabfc6220a51"
+    },
+    {
+      "path": "examples/research/shen/05_counter_audit_repaired_with_leads.txt",
+      "git_blob": "870d8b90a6cd10ff73eec55f71fe73c7f717729c"
+    },
+    {
+      "path": "examples/research/shen/05_counter_audit_v3_all_prosecutors.txt",
+      "git_blob": "1131675d40a0238e80294bd4d4399d0f1ae3ee2b"
+    },
+    {
+      "path": "examples/research/shen/05_counter_audit_with_leads.txt",
+      "git_blob": "4d17d6382c2259a45382ea2db0f16a38e5663bfb"
+    },
+    {
+      "path": "examples/research/shen/06_handoffs_and_final_assessment.txt",
+      "git_blob": "7d3de48473d2fea663b1587a231328ab3d4ca54f"
+    },
+    {
+      "path": "examples/research/shen/06_leads_comparison.txt",
+      "git_blob": "982412a3d25edd4de9988d3acd106417f7e0120d"
+    },
+    {
+      "path": "prompts/0-field-diagnostic.txt",
+      "git_blob": "dde93e1eed113874439d908ec7129c412c829ed9"
+    },
+    {
+      "path": "prompts/1-claim-extraction.txt",
+      "git_blob": "894579a79e67508bdc4026b77c0a104681f903ad"
+    },
+    {
+      "path": "prompts/5-voice-restoration.txt",
+      "git_blob": "09af8b2ba7277bd47ec9c8174ff642ada98a2e82"
+    },
+    {
+      "path": "prompts/media-analysis/2-coverage-network.txt",
+      "git_blob": "21f52b360cc26053a25cd7ab373389fd0459e377"
+    },
+    {
+      "path": "prompts/media-analysis/2-framing-construction.txt",
+      "git_blob": "49c8914fef426d46bfe37f0215abf4a7d858f89b"
+    },
+    {
+      "path": "prompts/research-analysis/2-citation-network.txt",
+      "git_blob": "7ac79f0da337c4d52e39e1490088d06c82a9d42b"
+    },
+    {
+      "path": "prompts/research-analysis/2-construct-validity.txt",
+      "git_blob": "7f3db5ed66db3cb4c5ca84f9e71760d134ced9c8"
+    },
+    {
+      "path": "prompts/research-analysis/2-internal-validity.txt",
+      "git_blob": "ff54b2a6e88d25cfef37c4626aee256d2d2442e8"
+    },
+    {
+      "path": "prompts/research-analysis/3-counter-audit.txt",
+      "git_blob": "74357f08562a47fa8fdbbde4325657ad3c9cd871"
+    },
+    {
+      "path": "prompts/research-analysis/check-citation-network-output.py",
+      "git_blob": "a3da0827067a2f8b47b9039db15d56f74fabd751"
+    },
+    {
+      "path": "reference/architecture-note.md",
+      "git_blob": "44670cdf7d20478437e90e1185b45cbfce52a055"
+    },
+    {
+      "path": "reference/methodology.md",
+      "git_blob": "21020ca270011803941ea8cf71541ad05dfc6421"
+    },
+    {
+      "path": "reference/narrative-flags-module.txt",
+      "git_blob": "37d5591c41258d6924fcbdd3e881e74921935f8d"
+    },
+    {
+      "path": "reference/philosophy.md",
+      "git_blob": "9f3c703b57c2b881346fd7e82145aef38b11d8f8"
+    },
+    {
+      "path": "reference/shared-primitives.txt",
+      "git_blob": "cdf2d18b3b3e343be29e6aa9b7387d237448563a"
+    },
+    {
+      "path": "reference/usage-modes-and-motivations.md",
+      "git_blob": "0db024bf42a7d6b385f6f0e7157e62f20ccf3b4b"
+    },
+    {
+      "path": "tests/atlas/EXPECTED.txt",
+      "git_blob": "2f7c341a75273ef097269f4578c78352f10fe93c"
+    },
+    {
+      "path": "tests/atlas/case12-healthy.json",
+      "git_blob": "bb657d44747bc1e695daadd0c1c8bf9d9c5f573f"
+    },
+    {
+      "path": "tests/atlas/case13-closed.json",
+      "git_blob": "4427c9f545a90195674479eea2e0856377ba0163"
+    },
+    {
+      "path": "tests/atlas/challenge/ajr2001/challenges/item-1-chatgpt-codex.json",
+      "git_blob": "079af40014ace15e7885bf5762edf474cd622962"
+    },
+    {
+      "path": "tests/atlas/challenge/ajr2001/challenges/item-1-chatgpt-gpt6.json",
+      "git_blob": "cf6e4a9cf9bafca7aee5c7186d00fc058eb243b0"
+    },
+    {
+      "path": "tests/atlas/challenge/ajr2001/challenges/item-2-chatgpt-codex.json",
+      "git_blob": "97cb3d542e90d1977bd889029cf5454354ccbd92"
+    },
+    {
+      "path": "tests/atlas/challenge/ajr2001/challenges/item-2-chatgpt-gpt6.json",
+      "git_blob": "999b01b51e6111c57a4fee9b559224465b0a34dd"
+    },
+    {
+      "path": "tests/atlas/challenge/ajr2001/challenges/item-3-chatgpt-codex.json",
+      "git_blob": "a7e90a6779f5601117d160eaaa9089b18849903a"
+    },
+    {
+      "path": "tests/atlas/challenge/ajr2001/challenges/item-3-chatgpt-gpt6.json",
+      "git_blob": "d0411722761e01685a945f974b00ef7ee4af63be"
+    },
+    {
+      "path": "tests/atlas/challenge/ajr2001/challenges/source/chatgpt-codex-answer-2026-11-04.txt",
+      "git_blob": "b53b7eace4632f2edc3ed978a796f9614180aa8a"
+    },
+    {
+      "path": "tests/atlas/challenge/ajr2001/challenges/source/chatgpt-gpt6-answer-2026-11-04.txt",
+      "git_blob": "e383673af3d7cf4227f7a849c663217b02dd7309"
+    },
+    {
+      "path": "tests/atlas/challenge/ajr2001/challenges/transcribe_chatgpt_codex.py",
+      "git_blob": "951549b049dfe01c5c551ac109e6d499a4125b09"
+    },
+    {
+      "path": "tests/atlas/challenge/ajr2001/challenges/transcribe_chatgpt_gpt6.py",
+      "git_blob": "6a5dd5c27d324163d71ee88799b90da7e62bdb48"
+    },
+    {
+      "path": "tests/atlas/challenge/ajr2001/context.json",
+      "git_blob": "eb647acf9ef830d74f9c6030d19211ef85ad11bf"
+    },
+    {
+      "path": "tests/atlas/challenge/ajr2001/receipt/manifest.json",
+      "git_blob": "20b43a1297743907a11e61f8c5a8adbca0c261f7"
+    },
+    {
+      "path": "tests/atlas/challenge/ajr2001/receipt/records.jsonl",
+      "git_blob": "75cc09f1766bb3246c1430ca0cf8f7b2cb84339e"
+    },
+    {
+      "path": "tests/atlas/claims/power-posing-reviewed.json",
+      "git_blob": "241f2a25dd0807cb1d8f94b04efc78be8035c1a2"
+    },
+    {
+      "path": "tests/atlas/claims/receipts/power-posing-reviewed/manifest.json",
+      "git_blob": "d413d9dd335b3a4e6a89ffad36e448cb4c93dd5c"
+    },
+    {
+      "path": "tests/atlas/claims/receipts/power-posing-reviewed/records.jsonl",
+      "git_blob": "3b34f9da69f5c645749277e6ee8f44b37df4ed06"
+    },
+    {
+      "path": "tests/atlas/extraction/s2-run1/A2.3-excerpt.txt",
+      "git_blob": "fcd2b611d74b24669a9efc59c8737f8acb059e85"
+    },
+    {
+      "path": "tests/atlas/extraction/s2-run1/anchor-verification.json",
+      "git_blob": "71e4da92bd57bfa0e13b41193031c15e4d5c08fb"
+    },
+    {
+      "path": "tests/atlas/extraction/s2-run1/context.json",
+      "git_blob": "7c4b8d3e8a34633fd022b6a4251201c1305cc33f"
+    },
+    {
+      "path": "tests/atlas/extraction/s2-run1/output-redacted.md",
+      "git_blob": "f08ae241f690ad66ad23a5519acdd14663e3b93e"
+    },
+    {
+      "path": "tests/atlas/extraction/s2-run1/receipt/manifest.json",
+      "git_blob": "46fc209e30e182cc6afbdb55917bdf8e625d505a"
+    },
+    {
+      "path": "tests/atlas/extraction/s2-run1/receipt/records.jsonl",
+      "git_blob": "9052b29ca86b3bf5fcc10d07aba2ec9d61cd7bfd"
+    },
+    {
+      "path": "tests/atlas/extraction/s2-run1/run-prompt.txt",
+      "git_blob": "1853a29553668f0960c574eb785223e4982bde39"
+    },
+    {
+      "path": "tests/atlas/maplink/ajr2001/context.json",
+      "git_blob": "23bb3c93ab6a1820fb5eb54460eb6363f8370d87"
+    },
+    {
+      "path": "tests/atlas/maplink/ajr2001/receipt/manifest.json",
+      "git_blob": "5baf5f5e756ac51b7a8986b1e3f11dfb140ec6b1"
+    },
+    {
+      "path": "tests/atlas/maplink/ajr2001/receipt/records.jsonl",
+      "git_blob": "66bf5bdd55acfad88dc20dbffab1dc94d60ed171"
+    },
+    {
+      "path": "tests/atlas/power-control.json",
+      "git_blob": "fe7666fa2c21db122ea878a9cc40abd73520ee80"
+    },
+    {
+      "path": "tests/atlas/power-sources-reviewed.json",
+      "git_blob": "72ad676d7f599bd3842a6cf5f263a65424cd60c5"
+    },
+    {
+      "path": "tests/atlas/power-sources.json",
+      "git_blob": "d66b2ba5d9585e231ddc15e4363d8da21cb4c6ec"
+    },
+    {
+      "path": "tests/atlas/question/power-posing/context.json",
+      "git_blob": "4f853bf45a3f5cbc9b7fbae61029e4abba4f8fb4"
+    },
+    {
+      "path": "tests/atlas/question/power-posing/receipt/manifest.json",
+      "git_blob": "8769ac5f185ef4595834c3fb489171a797568e25"
+    },
+    {
+      "path": "tests/atlas/question/power-posing/receipt/records.jsonl",
+      "git_blob": "6eeabde8c95ef3e2e6f737a60569899a138b657a"
+    },
+    {
+      "path": "tests/atlas/receipts/case12-healthy/SHA256SUMS",
+      "git_blob": "3891ed3851806b2645553020564964cc8e3f2568"
+    },
+    {
+      "path": "tests/atlas/receipts/case12-healthy/manifest.json",
+      "git_blob": "9ff003efd51eaabb9c79c463def45de5f1aa6367"
+    },
+    {
+      "path": "tests/atlas/receipts/case12-healthy/records.jsonl",
+      "git_blob": "4e49ae61a2532c2e135610cbaf687556277139c7"
+    },
+    {
+      "path": "tests/atlas/receipts/case13-closed/SHA256SUMS",
+      "git_blob": "e6689c587a06126082f3138303ad77540c738845"
+    },
+    {
+      "path": "tests/atlas/receipts/case13-closed/manifest.json",
+      "git_blob": "ec11496107d7907a1db92672ae8386ca82f039d9"
+    },
+    {
+      "path": "tests/atlas/receipts/case13-closed/records.jsonl",
+      "git_blob": "04dc6ecd08d3db410b7b529b3de16f9f94ca944b"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-072fa8a/README.md",
+      "git_blob": "ab63105481710381e72f8e7e5e3d09e62de8c8b8"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-072fa8a/all.jsonl",
+      "git_blob": "b76a51c3662a238d5ea277705bf6e2da79d690e4"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-072fa8a/power/SHA256SUMS",
+      "git_blob": "e6449a455e28e6b8916aaa04319d194128ce02d9"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-072fa8a/power/manifest.json",
+      "git_blob": "7a4447f3c8aab115d2b1c07ee239913196cc1381"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-072fa8a/power/records.jsonl",
+      "git_blob": "c9eabfa6f54551e404c9a246412544addb9b0cc2"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-072fa8a/shen/SHA256SUMS",
+      "git_blob": "e098ac358a7c2d68eb44cdad16db711f75bfbc60"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-072fa8a/shen/manifest.json",
+      "git_blob": "c042eb4824b6b3f1d019f257f53269904f9555b1"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-072fa8a/shen/records.jsonl",
+      "git_blob": "0a0b1f27043ce427d13b920dc51e077548600639"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-4718225/README.md",
+      "git_blob": "6aa2eabb7da432480a284923cb50973e19a9b1ff"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-4718225/case12-healthy/SHA256SUMS",
+      "git_blob": "ba6f259098980787ced3a4b907c84da19339831b"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-4718225/case12-healthy/manifest.json",
+      "git_blob": "aa71080bb3aa500ded2137e738982197515a3d15"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-4718225/case12-healthy/records.jsonl",
+      "git_blob": "e1687552dd3be762b75dbb0daa94e20a6b884f23"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-4718225/case13-closed/SHA256SUMS",
+      "git_blob": "77f71098098091d2e3c65fb582cc4d12a5f5f4a4"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-4718225/case13-closed/manifest.json",
+      "git_blob": "6b538f8acbff967c3b574864f0fcfd2eb8d93118"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-4718225/case13-closed/records.jsonl",
+      "git_blob": "7a946b874c660b2e80b6f866cf4ba6d2b79d94dd"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-4718225/power-control/SHA256SUMS",
+      "git_blob": "803c20fc3fe505852a4d310bdbb5aff578db8336"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-4718225/power-control/manifest.json",
+      "git_blob": "9305f9f46dfd605ed427062a8c1f233f73efedc9"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-4718225/power-control/records.jsonl",
+      "git_blob": "64a323ec8e21ac595cf618ab1ee82ad9fdf1352d"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-4718225/power-sources-reviewed/SHA256SUMS",
+      "git_blob": "34119737905ca0f02ee68df4e9c3fc4eb32c5e2b"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-4718225/power-sources-reviewed/manifest.json",
+      "git_blob": "42de8beff8d52d792ce445172ac0ff92390d21ff"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-4718225/power-sources-reviewed/records.jsonl",
+      "git_blob": "15324dccd4b5e5b0f0a5b15d4ef9c8c6a5d95b2c"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-4718225/power-sources/SHA256SUMS",
+      "git_blob": "9327120614a39fde98747c29f6773b97eeef539e"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-4718225/power-sources/manifest.json",
+      "git_blob": "3201b171b00ca4c33d0ce42aaa1904a70ab4b2c7"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-4718225/power-sources/records.jsonl",
+      "git_blob": "6b6705c519f9fe1bb93e4ddc33d92edbdc90a157"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-4718225/shen-known-bad/SHA256SUMS",
+      "git_blob": "2ab3c85e80d029681e6769b6d3a500bc97480505"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-4718225/shen-known-bad/manifest.json",
+      "git_blob": "8b6a644520effc0adc4c7707e164c1c36c8a3692"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-4718225/shen-known-bad/records.jsonl",
+      "git_blob": "0f39e0b621ac45e17c1db42b06579779437e59c8"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-7c55e2c/README.md",
+      "git_blob": "22d0007e1b87b9bc13e0794ad227a9b8543f6e22"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-7c55e2c/case12-healthy/SHA256SUMS",
+      "git_blob": "156e5421444d2889e53d4a4818140ebea9ef3c99"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-7c55e2c/case12-healthy/manifest.json",
+      "git_blob": "807fd6dc696258a103a635c6eb056dc58c0b143a"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-7c55e2c/case12-healthy/records.jsonl",
+      "git_blob": "37fd1841c53b230fa98132aea7f5b1cd156ff3a1"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-7c55e2c/case13-closed/SHA256SUMS",
+      "git_blob": "6b4510c6621bac707769c33b7af7ed387c8a6927"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-7c55e2c/case13-closed/manifest.json",
+      "git_blob": "644b9cfde80012e6dd7dd19a59f2aad1a7a81729"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-7c55e2c/case13-closed/records.jsonl",
+      "git_blob": "f55dcd78fec823086f5600dbafce8313c67ab1ad"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-7c55e2c/power-control/SHA256SUMS",
+      "git_blob": "c88d859fdbe2602f7e6fd100e7b5edb9eadcfddb"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-7c55e2c/power-control/manifest.json",
+      "git_blob": "e0767fe31f1d76dcf0b6ea5125e31962ab413c62"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-7c55e2c/power-control/records.jsonl",
+      "git_blob": "546488b7f13fa42c5a3759d6700fe1eeff6cd2b4"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-7c55e2c/power-sources/SHA256SUMS",
+      "git_blob": "1a3d238f3aeff8da8e7a245b453e528fc6405977"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-7c55e2c/power-sources/manifest.json",
+      "git_blob": "be81a08a2cc4f1ae904cb32f1076512af8d72d4d"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-7c55e2c/power-sources/records.jsonl",
+      "git_blob": "36747fdaf52e6d92e469fdefd30131eef1b2a00b"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-7c55e2c/shen-known-bad/SHA256SUMS",
+      "git_blob": "573864a529f12facd8a3a7a94350dc4358c894c5"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-7c55e2c/shen-known-bad/manifest.json",
+      "git_blob": "efa750895f7da5d25eba10c499bca8d6f6bb73fa"
+    },
+    {
+      "path": "tests/atlas/receipts/historical-7c55e2c/shen-known-bad/records.jsonl",
+      "git_blob": "6c338ca22f2298757b91ee6239f280d6ed3b48e3"
+    },
+    {
+      "path": "tests/atlas/receipts/power-control/SHA256SUMS",
+      "git_blob": "ec3750bbabba22b0e2b92bc91b5b1e511c45d7a1"
+    },
+    {
+      "path": "tests/atlas/receipts/power-control/manifest.json",
+      "git_blob": "3ecdf2a9cc0e6c3ec9baf889e1337a5ff6a2d895"
+    },
+    {
+      "path": "tests/atlas/receipts/power-control/records.jsonl",
+      "git_blob": "b0daee92841a48c8ca9c80cc43a183c3550c8cee"
+    },
+    {
+      "path": "tests/atlas/receipts/power-sources-reviewed/SHA256SUMS",
+      "git_blob": "0cdc8f65c611bfccacdac360c8a86b6879bc07e1"
+    },
+    {
+      "path": "tests/atlas/receipts/power-sources-reviewed/manifest.json",
+      "git_blob": "2a72723c2d72678a14b36d0f6cb0ee0849cb183d"
+    },
+    {
+      "path": "tests/atlas/receipts/power-sources-reviewed/records.jsonl",
+      "git_blob": "5119dd14eaa34723b0af4eaa806607f18b0a0b16"
+    },
+    {
+      "path": "tests/atlas/receipts/power-sources/SHA256SUMS",
+      "git_blob": "36157e21fd0b936318167500adb7ae21f23358ea"
+    },
+    {
+      "path": "tests/atlas/receipts/power-sources/manifest.json",
+      "git_blob": "fe4853a6593632d6df18a40ebbedeb349f0640df"
+    },
+    {
+      "path": "tests/atlas/receipts/power-sources/records.jsonl",
+      "git_blob": "581d8ac2e30a49bf793e2c5671d42a7c8ce171fb"
+    },
+    {
+      "path": "tests/atlas/receipts/shen-known-bad/SHA256SUMS",
+      "git_blob": "07f67e1b472f54e22a6150a4f81b323d30c83284"
+    },
+    {
+      "path": "tests/atlas/receipts/shen-known-bad/manifest.json",
+      "git_blob": "5df7ca71e0debae02f65491650550e445c1c4e05"
+    },
+    {
+      "path": "tests/atlas/receipts/shen-known-bad/records.jsonl",
+      "git_blob": "70e7761976831c40306b1ac1efbd56e5284da7cc"
+    },
+    {
+      "path": "tests/atlas/retrieval/baumeister-batch2/REPORT.txt",
+      "git_blob": "20529cb05d2e4c442d27d41a91841b5a247d9450"
+    },
+    {
+      "path": "tests/atlas/retrieval/baumeister-batch2/live-20261105T234403Z/DRIFT.txt",
+      "git_blob": "013384831fb3d3cc9dae9fb159ef7687b136b615"
+    },
+    {
+      "path": "tests/atlas/retrieval/baumeister-batch2/live-20261105T234403Z/PROVENANCE.json",
+      "git_blob": "526692b3bc23edd0f9dfd67bfad4fac4e6cc09d1"
+    },
+    {
+      "path": "tests/atlas/retrieval/baumeister-batch2/live-20261105T234403Z/drift.json",
+      "git_blob": "86c2ab30f2dc6ad679004a5fd859c3e19052fa43"
+    },
+    {
+      "path": "tests/atlas/retrieval/baumeister-batch2/live-20261105T234403Z/live-records.jsonl",
+      "git_blob": "4b30238ffd45ddac1561b80886a6e45c2b02df60"
+    },
+    {
+      "path": "tests/atlas/retrieval/baumeister-batch2/reconstruct_specs.py",
+      "git_blob": "da7ad7f6595460e37516e6f88f7ace5bd83b8adf"
+    },
+    {
+      "path": "tests/atlas/retrieval/baumeister-batch2/samples.json",
+      "git_blob": "5ee0d7668d85e9ba3a921c7b72fc5ba4112361e7"
+    },
+    {
+      "path": "tests/atlas/retrieval/baumeister-batch2/saved-records.jsonl",
+      "git_blob": "2a5f59e729269cb4a8c70f560891b6cefc678bbb"
+    },
+    {
+      "path": "tests/atlas/retrieval/baumeister-batch2/set.json",
+      "git_blob": "1328dfe6c9f34bf2ea55142bbe63a639dc6b7f95"
+    },
+    {
+      "path": "tests/atlas/retrieval/baumeister-batch2/specs/adj1-Q1.json",
+      "git_blob": "16aa962417f15bbf990a58fbbbad8c96fae399c1"
+    },
+    {
+      "path": "tests/atlas/retrieval/baumeister-batch2/specs/adj1-Q2.json",
+      "git_blob": "660cdcefdb30feaa210a8808939bc7bb1afa1381"
+    },
+    {
+      "path": "tests/atlas/retrieval/baumeister-batch2/specs/adj1-Q3.json",
+      "git_blob": "3e281dbd55a002b88c85bfb275c0beb7e6621513"
+    },
+    {
+      "path": "tests/atlas/retrieval/baumeister-batch2/specs/adj1-Q4.json",
+      "git_blob": "7e6a4c53f88b806399a93d13711bb48b83b07868"
+    },
+    {
+      "path": "tests/atlas/retrieval/baumeister-batch2/specs/adj1-Q5.json",
+      "git_blob": "51c9a63ce7c5c314142f45cf79f2910ea6d45e82"
+    },
+    {
+      "path": "tests/atlas/retrieval/baumeister-batch2/specs/adj1-Q6.json",
+      "git_blob": "110f98c7df7ee0d84d0885da167cffb2094caa9b"
+    },
+    {
+      "path": "tests/atlas/retrieval/baumeister-batch2/specs/adj1-Q7.json",
+      "git_blob": "be58efa1334e3defcf975afb29d70af02206145e"
+    },
+    {
+      "path": "tests/atlas/retrieval/baumeister-batch2/specs/recent1-top25.json",
+      "git_blob": "73a2b76fcf4eaef3ba9106affba7e773c9a9fda8"
+    },
+    {
+      "path": "tests/atlas/retrieval/baumeister-batch2/specs/reception1-top50.json",
+      "git_blob": "f2425c76879dea421301784ab7f03c00594d03d7"
+    },
+    {
+      "path": "tests/atlas/retrieval/baumeister-batch2/specs/secE-F1.json",
+      "git_blob": "e0b35578638a0486e2995e25cebf9844974d49bb"
+    },
+    {
+      "path": "tests/atlas/retrieval/baumeister-batch2/specs/secE-F2.json",
+      "git_blob": "88238e076b58468aace5d8c9f760aa5b5c58943b"
+    },
+    {
+      "path": "tests/atlas/retrieval/baumeister-batch2/specs/secE-F3.json",
+      "git_blob": "4eae9dd06ab5f43faeb726f1ca5aa79b12dc3f87"
+    },
+    {
+      "path": "tests/atlas/retrieval/baumeister-batch2/specs/secE-F4.json",
+      "git_blob": "b44df6bbb600ff8781b79999a088ace2752f1665"
+    },
+    {
+      "path": "tests/atlas/retrieval/baumeister-batch2/specs/secE-F5.json",
+      "git_blob": "0640c3bd1ea40b0c775c3e33a307e5c4da560587"
+    },
+    {
+      "path": "tests/atlas/retrieval/oster-batch1/REPORT.txt",
+      "git_blob": "3a98f124da0166a20d75e2f1ddbe09e1321ff81e"
+    },
+    {
+      "path": "tests/atlas/retrieval/oster-batch1/reconstruct_specs.py",
+      "git_blob": "058a2a20b2f6dd0e9a886f7bb63c97050c29035f"
+    },
+    {
+      "path": "tests/atlas/retrieval/oster-batch1/samples.json",
+      "git_blob": "ce93d277a5fa3386608149a83611abeed9553330"
+    },
+    {
+      "path": "tests/atlas/retrieval/oster-batch1/saved-records.jsonl",
+      "git_blob": "7c8bd92e4d53ce72457bbd3ed5a6f04aa12a3446"
+    },
+    {
+      "path": "tests/atlas/retrieval/oster-batch1/set.json",
+      "git_blob": "10389a88d38d5e42d98513d071f2bc13cdf1b1f2"
+    },
+    {
+      "path": "tests/atlas/retrieval/oster-batch1/specs/adj1-Q1.json",
+      "git_blob": "2228e3051cf354a75baee8c1b6ca0d0525d94b31"
+    },
+    {
+      "path": "tests/atlas/retrieval/oster-batch1/specs/adj1-Q2.json",
+      "git_blob": "53c92a23b9d38d58e71de822b1cd1be4f4a3ba0c"
+    },
+    {
+      "path": "tests/atlas/retrieval/oster-batch1/specs/adj1-Q3.json",
+      "git_blob": "39eb5b028ee4bf7d1e6c2e8f75d2bca0c981b71e"
+    },
+    {
+      "path": "tests/atlas/retrieval/oster-batch1/specs/adj1-Q4.json",
+      "git_blob": "c3a035b5d8300895c5a73eddffcd9db0a055b118"
+    },
+    {
+      "path": "tests/atlas/retrieval/oster-batch1/specs/adj1-Q5.json",
+      "git_blob": "fca1be433c376cc3e836e6a717ab829b7b2399b8"
+    },
+    {
+      "path": "tests/atlas/retrieval/oster-batch1/specs/recent1-top25.json",
+      "git_blob": "78da44a8e7efd4c2b281894889712484b4ab8916"
+    },
+    {
+      "path": "tests/atlas/retrieval/oster-batch1/specs/reception1-top50.json",
+      "git_blob": "817b625ad420c52469654e34e66e64c29146d438"
+    },
+    {
+      "path": "tests/atlas/retrieval/oster-batch1/specs/secE-F1.json",
+      "git_blob": "2461084add5a52c1b475383d62d4084507991f24"
+    },
+    {
+      "path": "tests/atlas/retrieval/oster-batch1/specs/secE-F2.json",
+      "git_blob": "9e4c255c1a3c69da90220fb68b97dbf267098b88"
+    },
+    {
+      "path": "tests/atlas/retrieval/oster-batch1/specs/secE-F3.json",
+      "git_blob": "56451b4f9630377945ec9cb86256d303ed1c385c"
+    },
+    {
+      "path": "tests/atlas/retrieval/oster-batch1/specs/secE-F4.json",
+      "git_blob": "a5e7c2257d61594342eb18de925f88a631dcbedf"
+    },
+    {
+      "path": "tests/atlas/retrieval/probe-relevance-2026-11-05/PLAN.txt",
+      "git_blob": "420f60a0a204d65559661144867e485784a991f0"
+    },
+    {
+      "path": "tests/atlas/retrieval/probe-relevance-2026-11-05/REPORT.txt",
+      "git_blob": "4969f8d8b311a8a2099733966afc8c7ade685c9e"
+    },
+    {
+      "path": "tests/atlas/retrieval/probe-relevance-2026-11-05/samples.json",
+      "git_blob": "fe51488c7066f6687ef680d6bfaa4f7768ef205c"
+    },
+    {
+      "path": "tests/atlas/retrieval/probe-relevance-2026-11-05/saved-records.jsonl",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "tests/atlas/retrieval/probe-relevance-2026-11-05/set.json",
+      "git_blob": "57f4d7317e8d7580fa9873a924bc0306d4595e92"
+    },
+    {
+      "path": "tests/atlas/retrieval/probe-relevance-2026-11-05/specs/q4-default-scored.json",
+      "git_blob": "2d6118454f99342f4e39fb464ebb5b2a63fd5176"
+    },
+    {
+      "path": "tests/atlas/retrieval/probe-relevance-2026-11-05/specs/q4-explicit-scored.json",
+      "git_blob": "a9d2ac365c0bccb4b58a2de40fbf973854973a23"
+    },
+    {
+      "path": "tests/atlas/retrieval/probe-relevance-2026-11-05/specs/q5-default-scored.json",
+      "git_blob": "4c69c3b60f526c6347ecd321b2918611ed129c34"
+    },
+    {
+      "path": "tests/atlas/retrieval/probe-relevance-2026-11-05/specs/q6-default-scored.json",
+      "git_blob": "6cb8bf7409d17abc7769e36bb3ed6230722255ee"
+    },
+    {
+      "path": "tests/atlas/reviews/power-posing/F1-S2-review-A.json",
+      "git_blob": "71fd380f0989c676179f67b792e900ef94000de5"
+    },
+    {
+      "path": "tests/atlas/reviews/power-posing/F1-S2-review-B.json",
+      "git_blob": "434300e977b71e9e54c21e0d6ccccadaadb18201"
+    },
+    {
+      "path": "tests/atlas/reviews/power-posing/F1-S2-review-B.prompt.txt",
+      "git_blob": "38784b46f2237d0292133e5219d2f666834f6645"
+    },
+    {
+      "path": "tests/atlas/reviews/power-posing/F1-S2-review-B.response.txt",
+      "git_blob": "e23e4b56fa2e88657475a3e79198e4a638362d00"
+    },
+    {
+      "path": "tests/atlas/reviews/power-posing/README.md",
+      "git_blob": "63aba670db34e0cd1d9b7b4b04427fb42ef6720a"
+    },
+    {
+      "path": "tests/atlas/reviews/power-posing/v1/F1-S2-review-A.json",
+      "git_blob": "e1baebb78f0099cc706970fd851e4a3c00e7d60f"
+    },
+    {
+      "path": "tests/atlas/reviews/power-posing/v1/F1-S2-review-B.json",
+      "git_blob": "517d7aca071a27bb1c7cdd0d65ca2ed9bca49808"
+    },
+    {
+      "path": "tests/atlas/shen-known-bad.json",
+      "git_blob": "cf68d05d09aab239b37ef8dcbae1d13be9cf046e"
+    },
+    {
+      "path": "tests/atlas/sources/power-posing/ORIGINALS.json",
+      "git_blob": "e05f1d25a7122187c17739b9040e3a833362ef9b"
+    },
+    {
+      "path": "tests/atlas/sources/power-posing/README.md",
+      "git_blob": "7808e27946e8a685f609ffe0128b2b542d9e9a75"
+    },
+    {
+      "path": "tests/atlas/sources/power-posing/S2-excerpts.txt",
+      "git_blob": "4a310867aeee781e68187595f5698a470e1493ea"
+    },
+    {
+      "path": "tests/atlas/sources/power-posing/S4-excerpts.txt",
+      "git_blob": "8df097601e39626c74c68a71c904889d90174a85"
+    },
+    {
+      "path": "tests/atlas/sources/power-posing/SOURCES.json",
+      "git_blob": "7c55304823b116a4d3e7e5a2d41f0822f9aadd88"
+    },
+    {
+      "path": "tests/atlas/sources/power-posing/source_packet.py",
+      "git_blob": "2b7094b63c58ec586151bccb00a8621d75a597bf"
+    },
+    {
+      "path": "tests/atlas/synthetic-source.txt",
+      "git_blob": "72752dbe6642437e4eceadc3bd2d51c028763581"
+    },
+    {
+      "path": "tests/atlas/test_adapter.py",
+      "git_blob": "b37519ec340679b0e94f09de26e97b47120a7b05"
+    },
+    {
+      "path": "tests/atlas/test_anchors.py",
+      "git_blob": "be33234c7139b7b9e6579fa7e022b260a9e82f6b"
+    },
+    {
+      "path": "tests/atlas/test_audit_view.py",
+      "git_blob": "a82b04329f2cc6b68249e1414d8cb176e0cbd999"
+    },
+    {
+      "path": "tests/atlas/test_baseline.py",
+      "git_blob": "9dacf0c73bb47b2c4df671df4d323f22c42a00cf"
+    },
+    {
+      "path": "tests/atlas/test_challenge.py",
+      "git_blob": "8ca6a556ed6c07c6076a1d45015da7b009b0d3d9"
+    },
+    {
+      "path": "tests/atlas/test_claims.py",
+      "git_blob": "3317158999c6e3e8474d1afbd1dcbea1e443454d"
+    },
+    {
+      "path": "tests/atlas/test_contract_labels.py",
+      "git_blob": "662ac049d359048a24dfbb33f7782070760e3c76"
+    },
+    {
+      "path": "tests/atlas/test_determinism.py",
+      "git_blob": "2be33922f29ba0c028df303b4556990fbae201e5"
+    },
+    {
+      "path": "tests/atlas/test_evidence_reviews.py",
+      "git_blob": "bbc6ba319507ffbc9c36f875f01e1d3aecfc68d0"
+    },
+    {
+      "path": "tests/atlas/test_extraction.py",
+      "git_blob": "3136f890e1589d25db1808f6b610cfdea7dc4f32"
+    },
+    {
+      "path": "tests/atlas/test_integrity.py",
+      "git_blob": "db3306e1c3d7361929207e4d88da18e781ab0166"
+    },
+    {
+      "path": "tests/atlas/test_maplink.py",
+      "git_blob": "0c1cc015c9e7b40f274050e66b3d60d5c419543a"
+    },
+    {
+      "path": "tests/atlas/test_output_spans.py",
+      "git_blob": "d6fa014fc7f6afdc743a26cf0d4672aa48400224"
+    },
+    {
+      "path": "tests/atlas/test_paired_fixtures.py",
+      "git_blob": "fb52bfe8f6a257ca8a6dc9dca9b8310f7d8192a2"
+    },
+    {
+      "path": "tests/atlas/test_power_sources.py",
+      "git_blob": "141bcce7a8a363545a8432127eac323498fe15e2"
+    },
+    {
+      "path": "tests/atlas/test_question.py",
+      "git_blob": "99b7a3bdb6d313b3bfdbd6b46a621515ad34cd37"
+    },
+    {
+      "path": "tests/atlas/test_replay.py",
+      "git_blob": "121bf4d0a992614e1a7166ae99f35a7285c0a9d2"
+    },
+    {
+      "path": "tests/atlas/test_retrieval.py",
+      "git_blob": "e8026ba0caf8ab3e408fb58d3929f042cc83688a"
+    },
+    {
+      "path": "tests/atlas/test_reviews.py",
+      "git_blob": "feffdd34d1d355288956c7ba1b10a7acaa657863"
+    },
+    {
+      "path": "tests/atlas/test_view.py",
+      "git_blob": "ad5bb9a3bac66ea326d53872723af2a5bf78e4d0"
+    },
+    {
+      "path": "tests/atlas/validation.json",
+      "git_blob": "4fae9fc50f447f0dfdb3997b6e05f23f0e6e4c69"
+    },
+    {
+      "path": "tests/cases/11-proportionate.md",
+      "git_blob": "1c9175be3d1165925e9b1d33e4055b6223d540f5"
+    },
+    {
+      "path": "tests/cases/12-13-citation-network-frozen-expected-results.md",
+      "git_blob": "12d2fee2d45cb47242bf95ad9d73136022fa0c53"
+    },
+    {
+      "path": "tests/cases/12-citation-network-cartel-shaped-healthy.md",
+      "git_blob": "e83442b0483c77072ea0a1232fce767df964d0ca"
+    },
+    {
+      "path": "tests/cases/13-citation-network-cartel-shaped-closed.md",
+      "git_blob": "ea5679d20e25ec67ad7903ccb31e3d1aac368bbd"
+    },
+    {
+      "path": "tests/cases/CE-006-007-joint-citation.md",
+      "git_blob": "951dc19619128228ef78e341ed9363eae03eeed3"
+    },
+    {
+      "path": "tests/cases/MIX-01-mixed-control.md",
+      "git_blob": "548bc1e404d6c270cedeaf5af2336fa29198db98"
+    },
+    {
+      "path": "tests/cases/README.md",
+      "git_blob": "3d252ccd7b51ff6eb782e1df27567a99c2e4a81a"
+    },
+    {
+      "path": "tests/cases/case_FAIL-CA-004_shen-directional-defense-symmetry.md",
+      "git_blob": "11db390d6ee181551308954fd764be9783d901ff"
+    },
+    {
+      "path": "tests/cases/case_FAIL-CV-008_isis2-source-preflight.txt",
+      "git_blob": "49c212fe3087f878db6273f4ea431666e844fa07"
+    },
+    {
+      "path": "tests/cases/case_FAIL-IV-001-002_galor-ozak-cross-prosecutor-leak.txt",
+      "git_blob": "2518927e3cba0bc110d9a3416b50ca4f0f96fff6"
+    },
+    {
+      "path": "tests/cases/citation-network-checker/complete-clean-control.md",
+      "git_blob": "e347192eef6d24e65efac58f6bd02089eca78ebe"
+    },
+    {
+      "path": "tests/cases/citation-network-checker/locked-source-review-control.md",
+      "git_blob": "e40f451b8bef484f8e2d0019fba41609587fa705"
+    },
+    {
+      "path": "tests/cases/citation-network-checker/shen-revised-known-bad.txt",
+      "git_blob": "b2c829e9013155d0889f65ea2472d4b1d45f1da2"
+    },
+    {
+      "path": "tests/cases/citation-network-checker/shen-v1-whitelist-clean.txt",
+      "git_blob": "fd66ba6d56f5b4a7a090327ea2364b6267e3a0d4"
+    },
+    {
+      "path": "tests/cases/fixture-structural-verification.md",
+      "git_blob": "c3acfc96d14f1d52b8026422163ba4c2d05fc05d"
+    },
+    {
+      "path": "tests/cases/paired-citation-network-fixture-correctness.md",
+      "git_blob": "b7341816361c2de01f3d4f0b30ed35de56b577c6"
+    },
+    {
+      "path": "tests/cases/runs/2026-07-30-case-12-13-sol/12-13-paired-citation-network-test.md",
+      "git_blob": "916fb08ff032beaf4f2c0c5ba854762f7ca74ee1"
+    },
+    {
+      "path": "tests/cases/runs/2026-07-30-case-12-13-sol/12-checker-report.txt",
+      "git_blob": "427a40f29f1e729c5bf7113b951da58f9c3e4ee7"
+    },
+    {
+      "path": "tests/cases/runs/2026-07-30-case-12-13-sol/12-output.md",
+      "git_blob": "7cc3be2285d5f8b5c05eda6bd8006067191ecb21"
+    },
+    {
+      "path": "tests/cases/runs/2026-07-30-case-12-13-sol/13-checker-report.txt",
+      "git_blob": "91cf2663c1eed23eaaa3610447c53a481e27e1f1"
+    },
+    {
+      "path": "tests/cases/runs/2026-07-30-case-12-13-sol/13-output.md",
+      "git_blob": "479c1d91cdc35ded02e5fc835f2d2593afc6b0d6"
+    },
+    {
+      "path": "tests/test-citation-network-checker.py",
+      "git_blob": "7c7f68e6462da6a1958777444a280fa74db6bc08"
+    }
+  ]
+}

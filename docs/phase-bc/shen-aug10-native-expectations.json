@@ -1,0 +1,285 @@
+{
+  "scope": "Frozen against Atlas main 11edede before BC-1 implementation; no historical grammar coercion",
+  "source_sha256": "e59149379c92a44d84720a2f28d1ab8e5a3cc719e07e07ba16b3305d6cb691bb",
+  "findings": 0,
+  "native_parse_issues": [
+    {
+      "code": "PARTIAL_OUTPUT",
+      "field": "no explicit finding or supported null assertion",
+      "line": null
+    },
+    {
+      "code": "MISSING",
+      "field": "SOURCE-LOCK METHOD",
+      "line": null
+    },
+    {
+      "code": "MISSING",
+      "field": "SOURCE-LOCK DATABASE",
+      "line": null
+    },
+    {
+      "code": "MISSING",
+      "field": "SOURCE-LOCK QUERY OR SOURCE LIST",
+      "line": null
+    },
+    {
+      "code": "MISSING",
+      "field": "SOURCE-LOCK DATE CUTOFF",
+      "line": null
+    },
+    {
+      "code": "MISSING",
+      "field": "SOURCE-LOCK RANKING RULE",
+      "line": null
+    },
+    {
+      "code": "MISSING",
+      "field": "SOURCE-LOCK N",
+      "line": null
+    },
+    {
+      "code": "MISSING",
+      "field": "SOURCE-LOCK DEDUPLICATION RULE",
+      "line": null
+    },
+    {
+      "code": "MISSING",
+      "field": "SOURCE-LOCK TIMESTAMP OR HASH",
+      "line": null
+    },
+    {
+      "code": "INVALID_LABEL",
+      "field": "Dimension disposition",
+      "line": 533
+    },
+    {
+      "code": "CURRENT_CONTRACT_MISMATCH",
+      "field": "unscored dimension has numeric score",
+      "line": 533
+    },
+    {
+      "code": "INVALID_LABEL",
+      "field": "Dimension disposition",
+      "line": 534
+    },
+    {
+      "code": "CURRENT_CONTRACT_MISMATCH",
+      "field": "unscored dimension has numeric score",
+      "line": 534
+    },
+    {
+      "code": "INVALID_LABEL",
+      "field": "Dimension disposition",
+      "line": 535
+    },
+    {
+      "code": "CURRENT_CONTRACT_MISMATCH",
+      "field": "unscored dimension has numeric score",
+      "line": 535
+    },
+    {
+      "code": "INVALID_LABEL",
+      "field": "Dimension disposition",
+      "line": 536
+    },
+    {
+      "code": "CURRENT_CONTRACT_MISMATCH",
+      "field": "unscored dimension has numeric score",
+      "line": 536
+    },
+    {
+      "code": "INVALID_LABEL",
+      "field": "Dimension disposition",
+      "line": 537
+    },
+    {
+      "code": "CURRENT_CONTRACT_MISMATCH",
+      "field": "unscored dimension has numeric score",
+      "line": 537
+    },
+    {
+      "code": "INVALID_LABEL",
+      "field": "Dimension disposition",
+      "line": 538
+    },
+    {
+      "code": "CURRENT_CONTRACT_MISMATCH",
+      "field": "unscored dimension has numeric score",
+      "line": 538
+    },
+    {
+      "code": "INVALID_LABEL",
+      "field": "Dimension disposition",
+      "line": 539
+    },
+    {
+      "code": "CURRENT_CONTRACT_MISMATCH",
+      "field": "unscored dimension has numeric score",
+      "line": 539
+    },
+    {
+      "code": "INVALID_LABEL",
+      "field": "Dimension disposition",
+      "line": 540
+    },
+    {
+      "code": "CURRENT_CONTRACT_MISMATCH",
+      "field": "unscored dimension has numeric score",
+      "line": 540
+    },
+    {
+      "code": "INVALID_LABEL",
+      "field": "Dimension disposition",
+      "line": 541
+    },
+    {
+      "code": "CURRENT_CONTRACT_MISMATCH",
+      "field": "unscored dimension has numeric score",
+      "line": 541
+    },
+    {
+      "code": "INVALID_LABEL",
+      "field": "Dimension disposition",
+      "line": 542
+    },
+    {
+      "code": "CURRENT_CONTRACT_MISMATCH",
+      "field": "unscored dimension has numeric score",
+      "line": 542
+    },
+    {
+      "code": "INVALID_LABEL",
+      "field": "Dimension disposition",
+      "line": 543
+    },
+    {
+      "code": "CURRENT_CONTRACT_MISMATCH",
+      "field": "unscored dimension has numeric score",
+      "line": 543
+    },
+    {
+      "code": "MISSING",
+      "field": "scorecard dimension: Intervention-evidence ratchet",
+      "line": null
+    },
+    {
+      "code": "MISSING",
+      "field": "scorecard dimension: Model non-updating",
+      "line": null
+    },
+    {
+      "code": "INVALID_LABEL",
+      "field": "scorecard dimension: Intervention ratchet",
+      "line": null
+    },
+    {
+      "code": "INVALID_LABEL",
+      "field": "scorecard dimension: TOTAL",
+      "line": null
+    }
+  ],
+  "native_scorecard": [
+    {
+      "fields": {
+        "Dimension": "Founding-cluster dominance",
+        "Score (0–3)": "1",
+        "Verification state / reason": "PROVISIONAL network share; recurrence confirmed"
+      },
+      "line": 533,
+      "raw": "| Founding-cluster dominance | 1 | PROVISIONAL network share; recurrence confirmed |"
+    },
+    {
+      "fields": {
+        "Dimension": "Internal citation density",
+        "Score (0–3)": "0",
+        "Verification state / reason": "UNKNOWN; no score inferred"
+      },
+      "line": 534,
+      "raw": "| Internal citation density | 0 | UNKNOWN; no score inferred |"
+    },
+    {
+      "fields": {
+        "Dimension": "Recent-paper dependence",
+        "Score (0–3)": "1",
+        "Verification state / reason": "RECEPTION-CONFIRMED selected packet shows both old citations and new evidence"
+      },
+      "line": 535,
+      "raw": "| Recent-paper dependence | 1 | RECEPTION-CONFIRMED selected packet shows both old citations and new evidence |"
+    },
+    {
+      "fields": {
+        "Dimension": "Review-hub laundering",
+        "Score (0–3)": "2",
+        "Verification state / reason": "RECEPTION-CONFIRMED Rogstad context; network dependency share unknown"
+      },
+      "line": 536,
+      "raw": "| Review-hub laundering | 2 | RECEPTION-CONFIRMED Rogstad context; network dependency share unknown |"
+    },
+    {
+      "fields": {
+        "Dimension": "Proxy mismatch",
+        "Score (0–3)": "2",
+        "Verification state / reason": "CROSS-SOURCE-CONFIRMED Dong/Rogstad uses"
+      },
+      "line": 537,
+      "raw": "| Proxy mismatch | 2 | CROSS-SOURCE-CONFIRMED Dong/Rogstad uses |"
+    },
+    {
+      "fields": {
+        "Dimension": "Claim mutation",
+        "Score (0–3)": "2",
+        "Verification state / reason": "CROSS-SOURCE-CONFIRMED multiple branches"
+      },
+      "line": 538,
+      "raw": "| Claim mutation | 2 | CROSS-SOURCE-CONFIRMED multiple branches |"
+    },
+    {
+      "fields": {
+        "Dimension": "Adjacent-field neglect",
+        "Score (0–3)": "0",
+        "Verification state / reason": "not established; selected packet engages adjacent work"
+      },
+      "line": 539,
+      "raw": "| Adjacent-field neglect | 0 | not established; selected packet engages adjacent work |"
+    },
+    {
+      "fields": {
+        "Dimension": "Lack of decisive tests",
+        "Score (0–3)": "2",
+        "Verification state / reason": "PROVISIONAL negative direct-replication search; no score of 3"
+      },
+      "line": 540,
+      "raw": "| Lack of decisive tests | 2 | PROVISIONAL negative direct-replication search; no score of 3 |"
+    },
+    {
+      "fields": {
+        "Dimension": "Poor critique uptake",
+        "Score (0–3)": "0",
+        "Verification state / reason": "no direct critique located; suppression not assumed"
+      },
+      "line": 541,
+      "raw": "| Poor critique uptake | 0 | no direct critique located; suppression not assumed |"
+    },
+    {
+      "fields": {
+        "Dimension": "Intervention ratchet",
+        "Score (0–3)": "0",
+        "Verification state / reason": "N/A / recent model updating visible"
+      },
+      "line": 542,
+      "raw": "| Intervention ratchet | 0 | N/A / recent model updating visible |"
+    },
+    {
+      "fields": {
+        "Dimension": "TOTAL",
+        "Score (0–3)": "10/30",
+        "Verification state / reason": "normal field clustering with some weaknesses"
+      },
+      "line": 543,
+      "raw": "| TOTAL | 10/30 | normal field clustering with some weaknesses |"
+    }
+  ],
+  "checker_structure": "PASS",
+  "checker_content": "FAIL"
+}

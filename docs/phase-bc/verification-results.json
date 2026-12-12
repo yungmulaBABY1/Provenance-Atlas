@@ -1,0 +1,433 @@
+{
+  "baseline": "11edede42be410e45cf033166c554670596b35b7",
+  "python": "3.11.18",
+  "interpreter": "/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+  "current_receipt_replays": [
+    {
+      "module": "atlas",
+      "manifest": "tests/atlas/receipts/case12-healthy/manifest.json"
+    },
+    {
+      "module": "atlas",
+      "manifest": "tests/atlas/receipts/case13-closed/manifest.json"
+    },
+    {
+      "module": "atlas",
+      "manifest": "tests/atlas/receipts/power-control/manifest.json"
+    },
+    {
+      "module": "atlas",
+      "manifest": "tests/atlas/receipts/power-sources/manifest.json"
+    },
+    {
+      "module": "atlas",
+      "manifest": "tests/atlas/receipts/power-sources-reviewed/manifest.json"
+    },
+    {
+      "module": "atlas",
+      "manifest": "tests/atlas/receipts/shen-aug10-legacy-raw/manifest.json"
+    },
+    {
+      "module": "atlas",
+      "manifest": "tests/atlas/receipts/shen-known-bad/manifest.json"
+    },
+    {
+      "module": "atlas.claims",
+      "manifest": "tests/atlas/claims/receipts/power-posing-reviewed/manifest.json"
+    },
+    {
+      "module": "atlas.extraction",
+      "manifest": "tests/atlas/extraction/s2-run1/receipt/manifest.json"
+    },
+    {
+      "module": "atlas.question",
+      "manifest": "tests/atlas/question/power-posing/receipt/manifest.json"
+    },
+    {
+      "module": "atlas",
+      "manifest": "examples/research/acemoglu-colonial-origins/citation-network/atlas-receipt/manifest.json"
+    },
+    {
+      "module": "atlas.claims",
+      "manifest": "examples/research/acemoglu-colonial-origins/citation-network/claims-receipt/manifest.json"
+    },
+    {
+      "module": "atlas.maplink",
+      "manifest": "tests/atlas/maplink/ajr2001/receipt/manifest.json"
+    },
+    {
+      "module": "atlas.challenge",
+      "manifest": "tests/atlas/challenge/ajr2001/receipt/manifest.json"
+    }
+  ],
+  "protected_preexisting_paths": 667,
+  "commands": [
+    {
+      "label": "unit-tests-python311",
+      "command": [
+        "/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/atlas",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "pass": true,
+      "log": "docs/phase-bc/logs/unit-tests-python311.txt"
+    },
+    {
+      "label": "checker-regression",
+      "command": [
+        "/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+        "tests/test-citation-network-checker.py"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "pass": true,
+      "log": "docs/phase-bc/logs/checker-regression.txt"
+    },
+    {
+      "label": "content-replay-00",
+      "command": [
+        "/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+        "-m",
+        "atlas",
+        "replay",
+        "tests/atlas/receipts/case12-healthy/manifest.json",
+        "tests/atlas/receipts/case12-healthy/records.jsonl",
+        "--level",
+        "content"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "pass": true,
+      "log": "docs/phase-bc/logs/content-replay-00.txt"
+    },
+    {
+      "label": "content-replay-01",
+      "command": [
+        "/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+        "-m",
+        "atlas",
+        "replay",
+        "tests/atlas/receipts/case13-closed/manifest.json",
+        "tests/atlas/receipts/case13-closed/records.jsonl",
+        "--level",
+        "content"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "pass": true,
+      "log": "docs/phase-bc/logs/content-replay-01.txt"
+    },
+    {
+      "label": "content-replay-02",
+      "command": [
+        "/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+        "-m",
+        "atlas",
+        "replay",
+        "tests/atlas/receipts/power-control/manifest.json",
+        "tests/atlas/receipts/power-control/records.jsonl",
+        "--level",
+        "content"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "pass": true,
+      "log": "docs/phase-bc/logs/content-replay-02.txt"
+    },
+    {
+      "label": "content-replay-03",
+      "command": [
+        "/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+        "-m",
+        "atlas",
+        "replay",
+        "tests/atlas/receipts/power-sources/manifest.json",
+        "tests/atlas/receipts/power-sources/records.jsonl",
+        "--level",
+        "content"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "pass": true,
+      "log": "docs/phase-bc/logs/content-replay-03.txt"
+    },
+    {
+      "label": "content-replay-04",
+      "command": [
+        "/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+        "-m",
+        "atlas",
+        "replay",
+        "tests/atlas/receipts/power-sources-reviewed/manifest.json",
+        "tests/atlas/receipts/power-sources-reviewed/records.jsonl",
+        "--level",
+        "content"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "pass": true,
+      "log": "docs/phase-bc/logs/content-replay-04.txt"
+    },
+    {
+      "label": "content-replay-05",
+      "command": [
+        "/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+        "-m",
+        "atlas",
+        "replay",
+        "tests/atlas/receipts/shen-aug10-legacy-raw/manifest.json",
+        "tests/atlas/receipts/shen-aug10-legacy-raw/records.jsonl",
+        "--level",
+        "content"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "pass": true,
+      "log": "docs/phase-bc/logs/content-replay-05.txt"
+    },
+    {
+      "label": "content-replay-06",
+      "command": [
+        "/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+        "-m",
+        "atlas",
+        "replay",
+        "tests/atlas/receipts/shen-known-bad/manifest.json",
+        "tests/atlas/receipts/shen-known-bad/records.jsonl",
+        "--level",
+        "content"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "pass": true,
+      "log": "docs/phase-bc/logs/content-replay-06.txt"
+    },
+    {
+      "label": "content-replay-07",
+      "command": [
+        "/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+        "-m",
+        "atlas.claims",
+        "replay",
+        "tests/atlas/claims/receipts/power-posing-reviewed/manifest.json",
+        "tests/atlas/claims/receipts/power-posing-reviewed/records.jsonl",
+        "--level",
+        "content"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "pass": true,
+      "log": "docs/phase-bc/logs/content-replay-07.txt"
+    },
+    {
+      "label": "content-replay-08",
+      "command": [
+        "/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+        "-m",
+        "atlas.extraction",
+        "replay",
+        "tests/atlas/extraction/s2-run1/receipt/manifest.json",
+        "tests/atlas/extraction/s2-run1/receipt/records.jsonl",
+        "--level",
+        "content"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "pass": true,
+      "log": "docs/phase-bc/logs/content-replay-08.txt"
+    },
+    {
+      "label": "content-replay-09",
+      "command": [
+        "/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+        "-m",
+        "atlas.question",
+        "replay",
+        "tests/atlas/question/power-posing/receipt/manifest.json",
+        "tests/atlas/question/power-posing/receipt/records.jsonl",
+        "--level",
+        "content"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "pass": true,
+      "log": "docs/phase-bc/logs/content-replay-09.txt"
+    },
+    {
+      "label": "content-replay-10",
+      "command": [
+        "/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+        "-m",
+        "atlas",
+        "replay",
+        "examples/research/acemoglu-colonial-origins/citation-network/atlas-receipt/manifest.json",
+        "examples/research/acemoglu-colonial-origins/citation-network/atlas-receipt/records.jsonl",
+        "--level",
+        "content"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "pass": true,
+      "log": "docs/phase-bc/logs/content-replay-10.txt"
+    },
+    {
+      "label": "content-replay-11",
+      "command": [
+        "/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+        "-m",
+        "atlas.claims",
+        "replay",
+        "examples/research/acemoglu-colonial-origins/citation-network/claims-receipt/manifest.json",
+        "examples/research/acemoglu-colonial-origins/citation-network/claims-receipt/records.jsonl",
+        "--level",
+        "content"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "pass": true,
+      "log": "docs/phase-bc/logs/content-replay-11.txt"
+    },
+    {
+      "label": "content-replay-12",
+      "command": [
+        "/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+        "-m",
+        "atlas.maplink",
+        "replay",
+        "tests/atlas/maplink/ajr2001/receipt/manifest.json",
+        "tests/atlas/maplink/ajr2001/receipt/records.jsonl",
+        "--level",
+        "content"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "pass": true,
+      "log": "docs/phase-bc/logs/content-replay-12.txt"
+    },
+    {
+      "label": "content-replay-13",
+      "command": [
+        "/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+        "-m",
+        "atlas.challenge",
+        "replay",
+        "tests/atlas/challenge/ajr2001/receipt/manifest.json",
+        "tests/atlas/challenge/ajr2001/receipt/records.jsonl",
+        "--level",
+        "content"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "pass": true,
+      "log": "docs/phase-bc/logs/content-replay-13.txt"
+    },
+    {
+      "label": "new-receipt-strict-python311",
+      "command": [
+        "/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+        "-m",
+        "atlas",
+        "replay",
+        "tests/atlas/receipts/shen-aug10-legacy-raw/manifest.json",
+        "tests/atlas/receipts/shen-aug10-legacy-raw/records.jsonl",
+        "--level",
+        "strict"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "pass": true,
+      "log": "docs/phase-bc/logs/new-receipt-strict-python311.txt"
+    },
+    {
+      "label": "retrieval-offline",
+      "command": [
+        "/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+        "-m",
+        "atlas.retrieval",
+        "check",
+        "tests/atlas/retrieval/baumeister-batch2/set.json",
+        "tests/atlas/retrieval/oster-batch1/set.json",
+        "tests/atlas/retrieval/probe-relevance-2026-11-05/set.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "pass": true,
+      "log": "docs/phase-bc/logs/retrieval-offline.txt"
+    },
+    {
+      "label": "reader-views",
+      "command": [
+        "/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+        "-m",
+        "atlas.view",
+        "check-all"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "pass": true,
+      "log": "docs/phase-bc/logs/reader-views.txt"
+    },
+    {
+      "label": "raw-cli-retention",
+      "command": [
+        "/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11",
+        "-m",
+        "atlas",
+        "import",
+        "tests/atlas/shen-aug10-legacy-raw.json",
+        "--out",
+        "/tmp/bc1-verification-pw39nn75/raw",
+        "--ledger",
+        "/tmp/bc1-verification-pw39nn75/ledger.sqlite"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "pass": true,
+      "log": "docs/phase-bc/logs/raw-cli-retention.txt"
+    },
+    {
+      "label": "new-receipt-content-cross",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-m",
+        "atlas",
+        "replay",
+        "tests/atlas/receipts/shen-aug10-legacy-raw/manifest.json",
+        "tests/atlas/receipts/shen-aug10-legacy-raw/records.jsonl",
+        "--level",
+        "content"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "pass": true,
+      "log": "docs/phase-bc/logs/new-receipt-content-cross.txt"
+    },
+    {
+      "label": "new-receipt-strict-cross-expected-mismatch",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-m",
+        "atlas",
+        "replay",
+        "tests/atlas/receipts/shen-aug10-legacy-raw/manifest.json",
+        "tests/atlas/receipts/shen-aug10-legacy-raw/records.jsonl",
+        "--level",
+        "strict"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "pass": true,
+      "log": "docs/phase-bc/logs/new-receipt-strict-cross-expected-mismatch.txt"
+    }
+  ],
+  "all_expected_exits": true,
+  "scope": "BC-1 deterministic software verification; scientific validation not performed"
+}

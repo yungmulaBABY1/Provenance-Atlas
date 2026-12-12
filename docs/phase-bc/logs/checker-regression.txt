@@ -1,0 +1,5 @@
+Command: ["/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11","tests/test-citation-network-checker.py"]
+Expected exit: 0
+Actual exit: 0
+
+PASS	dirty full fixture failed; Shen V1 whitelist control passed; clean fixture returned PASS; review fixture returned PASS-WITH-REVIEW.

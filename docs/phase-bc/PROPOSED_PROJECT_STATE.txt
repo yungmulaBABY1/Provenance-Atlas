@@ -1,0 +1,45 @@
+PROPOSED PROJECT-STATE UPDATE — BC-1 DRAFT REVIEW
+Canonical reviewed planning baseline: Phase A Review Packet v3, accepted by
+operator. This is a proposed implementation-state update, not a replacement
+master specification or a claim of merge/release.
+
+Authorization recorded
+Operator approved D1–D4/D6–D9 within BC-1; D5 deferred; D7 raw preservation only;
+U1 reviews=[]. WS-01 authorized through one draft PR; no merge/publication/core
+contract/parser/UI change. Separate WS-02/03/04 handoffs prepared, not dispatched.
+
+Repository baseline
+Atlas main 11edede42be410e45cf033166c554670596b35b7.
+Reference Provenance main a58d165d9a986edca220f8143fc0c0d9316c8a13.
+Both heads reverified before implementation. PR #20 open/draft/unmerged and
+excluded. Feature branch phase-bc/shen-aug10-raw; exact submitted head is the
+head commit of this draft PR, not a new main baseline.
+
+Implemented for review
+New August 10 raw-preserving context/receipt and 13 scoped tests. Six record
+bundle; +4 after shared-ID deduplication; zero findings or reviews; 11 native
+score rows and 35 modern-grammar diagnostics. Exact old zeros and raw output
+retained. Shared Work wording limitation documented without changing old ID.
+Modern structure PASS/content FAIL; producing compliance UNDETERMINED;
+scientific validation NOT_PERFORMED. Missing actors, source bytes, original
+execution/isolation and chronology stay unknown. Old August 16 quarantine and
+TARGET_MISMATCH review unchanged. All protected old paths/receipts/hashes intact.
+
+Verification
+Local Python 3.11.18: 378 tests OK (one private-input skip); all 14 current
+content replays; same-environment strict replay PASS. Content replay on 3.12.16
+PASS; strict mismatch expected and recorded. NI-01..NI-11c PASS; 22 commands
+returned expected statuses. Detailed logs/checksums/matrix in docs/phase-bc/.
+Remote CI is evaluated on the draft PR separately; local success is not silently
+reported as remote success. No inference of scientific validity or PG-VR closure.
+
+Known limitations / next action
+CLI file writes follow ledger append: later OSError can leave committed data
+and partial files even with exit 2. Specific pre-append refusal tests do not
+establish filesystem/database atomicity. No repair or fault-injection expansion.
+Independent WS-03 review must assess the draft; operator/maintainer owns the
+integration decision. Do not merge. WS-02 wrapper can be dispatched independently
+against main; final Shen freeze waits for reviewed BC-1; PG-VR reconstruction
+then precedes substantive interfaces. WS-04 source recovery remains separate.
+Exact original Workbench/protocol/feedback gaps and unverified original gate
+count remain unresolved. No further implementation authorized by this update.

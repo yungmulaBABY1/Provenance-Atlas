@@ -1,0 +1,114 @@
+BC-1 — ORIGINAL AUGUST 10 SHEN RAW HISTORY
+It points; you judge.
+
+Scope and approval
+The operator accepted Phase A Review Packet v3 and authorized WS-01 only:
+the bounded BC-1 context, raw receipt, NI-01..NI-11c tests, limitations memo,
+checksums/logs and one draft PR. D1–D4 and D6–D9 approved within that scope;
+D5 blob service deferred; D7 raw preservation only; U1 reviews=[]. PR #20 stays
+separate and unmerged. This is scope documentation, not a signed identity or a
+new human ReviewDecision record. No model, schema/parser change, interface,
+external integration, public product release or merge is authorized here.
+
+Baseline and inputs
+Provenance-Atlas main: 11edede42be410e45cf033166c554670596b35b7.
+Reference Provenance main: a58d165d9a986edca220f8143fc0c0d9316c8a13.
+Both live heads were reverified before the isolated implementation worktree.
+Planning: Provenance_Workbench_Phase_A_Review_Packet_2026-12-11_v3.zip,
+SHA256 9f364682b210b0ce017c4ee1ce848c074d58e39ae8ac4e5c3ce55c27ed8378cc.
+Approved criteria: its BC1_APPROVAL_BRIEF.txt and NEXT_INCREMENT.txt.
+These NI tests are explicit BC-1 criteria, not reconstructed original Workbench
+acceptance gates. The missing original spec/protocol remain missing.
+
+Raw source: examples/research/shen/04_citation_network.txt.
+SHA256 e59149379c92a44d84720a2f28d1ab8e5a3cc719e07e07ba16b3305d6cb691bb.
+Metadata: examples/research/shen/00_run_metadata_and_preregistration.txt.
+SHA256 f99b791dd9be1c009ef251dadfe4596da4d2a2e43ccbd7d74bd9a47597733fe9.
+Shared-payload source: tests/atlas/shen-known-bad.json.
+Existing receipt: tests/atlas/receipts/shen-known-bad/.
+Neither context, source, native output nor old receipt was rewritten.
+
+What this receipt preserves
+The new context tests/atlas/shen-aug10-legacy-raw.json imports the original
+August 10 raw output as urn:atlas:import:shen-aug10-legacy-raw:1. Its imported_at
+is the new deterministic-import creation time, not the original execution time.
+The new receipt contains six records: Work, SourceVersion, SourceReadReceipt,
+CorpusScope, AuditRun and RunManifest. Appending it after the 13-record August 16
+bundle adds four records (17 total), because the exact Work and SourceVersion
+payloads are shared. It creates zero AuditFinding and zero ReviewDecision.
+This is raw artifact retention, not successful structured historical parsing.
+
+Five distinct axes
+Artifact preservation: the CLI returns 1 but retains the raw output, manifest,
+records and SHA256SUMS. Exit 1 is retained output with native syntax FAIL.
+Grammar compatibility: the modern parser yields no findings, 11 native scorecard
+rows including the raw TOTAL, and 35 issues. The pinned checker reports
+STRUCTURAL_RESULT PASS and CONTENT_RESULT FAIL. The content requirements were
+introduced in a later grammar. Its PARTIAL_OUTPUT issue is retained unmodified;
+the explicit context caveat prevents interpreting it as proof that the historical
+archive was incomplete. A heading pass proves neither historical execution nor
+compliance with every producing-instrument obligation.
+Producing-instrument compliance: UNDETERMINED. The old prompt file's git identity
+resolves to ee06277c7bca60b3dd6982af897768080e1b3dc8 at
+a7ec6f2a4e93c3aed05f9fc6d2623ca629cf6467; actual delivery/execution is unverified.
+It is distinct from the adapter's later validation prompt blob 7ac79f0d....
+Replay: deterministic import reconstruction, not rerunning the historical model.
+Content replay is the Python 3.11 CI requirement. Strict replay additionally
+requires the recording environment; another interpreter may correctly fail strict.
+Scientific validity: NOT_PERFORMED in CLI output. The receipt does not assign a
+current network label, accepted aggregate score, clean/not-clean judgment or
+scientific acceptance. paper_clean=False remains a legacy constant in raw export.
+
+Historical limitations that remain
+Model, runner, actual prior context, original execution time and analytical
+isolation are not established. The exposure basis identifies the archived
+pre-leads branch, without asserting no unseen inputs reached the original model.
+Source reading is NOT_RETRIEVED in the present import. Raw paper/citation-context
+captures, search/tool logs and graph inputs were not recovered by this increment.
+An old assertion of source reading is not a new adapter-verified reading receipt.
+
+Shared Work wording: works[] and sources[] are copied verbatim from the existing
+August 16 context. Work.identity_basis mentions a revised-output mapping. That
+is inherited imprecise metadata, retained to preserve the immutable shared ID.
+BC-1 does not silently repair it or create a second identity for the same work.
+
+Reviews: four counter-audit documents reference the original raw output. A hash
+match could attach them, but does not establish independence or human adjudication.
+Operator-approved U1 attaches none. The existing August 16 ReviewDecision remains
+TARGET_MISMATCH and detached from that run's refs. Any later review attachment
+needs a balanced target/exposure decision, including the operator-informed runs.
+
+Historical scores: native 10/30 and old zeros survive as historical text. The
+original provisional 27/30, partial 10/18 correction and defective 13/27 belong
+to distinct episodes documented in Phase A; none is promoted here. The defensible
+scoped history disposition remains WITHHELD-INCOMPLETE per operator. This receipt
+does not add an investigation-status schema or a display that adjudicates it.
+Shen is development data, not held-out scientific validation.
+
+Failure and atomicity limits
+The three tested pre-append refusals (shared-ID conflict, wrong output hash,
+conflicting out-file) return 2 with unchanged ledger export and output-file
+contents. An empty output directory can remain. Do not generalize those cases
+to every exit 2. The CLI appends to the ledger before writing bundle files;
+a subsequent write OSError can return 2 with committed ledger records and partial
+files. No outbox, fault-injection repair or cross-resource atomicity is introduced.
+Inspect ledger and files after an I/O failure rather than infer rollback.
+
+Reproduction and review
+python3.11 -m unittest discover -s tests/atlas -p 'test_shen_history.py' -v
+python3.11 docs/phase-bc/verify_bc1.py --cross-python /path/to/another/python
+The latter writes logs/results only under docs/phase-bc/logs and temporary
+ledgers; it does not alter source inputs or old receipts. Omit --cross-python
+if unavailable and do not claim a cross-interpreter test in that case.
+NI_ACCEPTANCE_RESULTS.txt maps each approved criterion to the recorded checks.
+SHA256SUMS.txt covers the BC-1 review inputs/outputs; the receipt's existing
+SHA256SUMS convention separately covers records.jsonl.
+
+Family and future-work boundaries
+This Shen import uses atlas-adapter/0.2 only. No Shen claimlink, extraction,
+maplink, question, Challenge or retrieval typed bundle is created. Raw documents
+are not silently relabeled as those families. WS-02 must list INCLUDED versus
+NOT_INCLUDED families in its separate export; WS-03 supplies independent review,
+not an isolation claim for WS-01. Those assignments are prepared for separate
+dispatch, not executed here. PG-VR, substantive UI, prospective pilot, external
+interoperability, Media schemas and public release remain separate gates.

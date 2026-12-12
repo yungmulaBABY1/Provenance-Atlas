@@ -1,0 +1,5 @@
+Command: ["/workspace/scratch/4cc73e66c319/bc1-runtime/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11","-m","atlas.view","check-all"]
+Expected exit: 0
+Actual exit: 0
+
+{"check": "PASS", "pages": ["/workspace/scratch/4cc73e66c319/bc1-worktree/docs/atlas/views/ajr2001", "/workspace/scratch/4cc73e66c319/bc1-worktree/docs/atlas/views/power-posing", "/workspace/scratch/4cc73e66c319/bc1-worktree/docs/atlas/views/s2-run1"]}
