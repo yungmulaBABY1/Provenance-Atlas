@@ -103,3 +103,54 @@ shows the absence of an effect.
 - Runner identity and run conditions are the operator's statements.
 - The local stage needs poppler 24.02.0 to reproduce the extraction hash.
 - Field 4 (downstream uses) is provisional by design: the run had no retrieval.
+
+## Shen run (`tests/atlas/extraction/shen-run1/`): local stage only
+
+Second recorded run, on a different paper. Only the local stage is recorded:
+no receipt is built yet. The public build needs a change to
+`atlas/extraction/build.py` (optional links and evidence check). That change is
+held for one batched code change (handoff Amendment 1), because any edit to the
+extraction code changes the S2 manifest's recorded code hashes.
+
+| | |
+| --- | --- |
+| Paper | Shen, Ratan, Cai & Leavitt (2016), JCMC 21(4), 312–329, doi:10.1111/jcc4.12159 (the existing Shen Work record) |
+| Source bytes | Publisher PDF, sha256 `fe10e433…8b78`, 248,694 bytes, 18 pages. Fetched in a browser on 2026-12-12; a plain curl request got HTTP 403 (bot challenge). HTTP status and content type were not observable and are recorded as NOT_OBSERVED (`tests/atlas/sources/shen/SOURCES.json`). Not redistributed |
+| Extraction | `pdftotext -enc UTF-8` 25.03.0, output sha256 `e9a1a4b0…c20c225` (65,438 characters) |
+| Instrument | `prompts/1-claim-extraction.txt`, blob `894579a7`, unchanged (same as S2) |
+| Run prompt | `run-prompt-v3.txt` (sha256 `33cbc159…`) is v2 plus an OUTPUT FORMAT block that fixes the Markdown layout the parser reads. It does not change what the instrument asks for. `run-prompt.txt` (v2, sha256 `3391a6df…`) differs from S2's v1 in two lines only: the prompting claim is "none supplied to this run" and the reasons for selection are withheld, because the S2 wording ("chosen because its full text is accessible") would be false for Shen |
+| Runner | Claude Opus 5.5, Claude incognito chat, new chat. Memory and connectors were off. **Web search could not be disabled** and was available, a departure from the planned no-web condition; the run reports it used no web search. All of this is **operator-stated**, not verified |
+| Attempts | Run `:2` is a declared second attempt, made because the output contract was added. Run `:1` (prompt v2; output sha256 `b2df75a5…`, 39,396 bytes) followed the instrument's own plain-text style. The parser cannot read that style, so the run is recorded as FORMAT_NOT_MACHINE_READABLE_UNDER_PARSER_V1. That run is kept private and unedited, and run 2 was not shown it. See `context.json` `run.prior_attempts` |
+| Exposure | The run makes no general statement about prior exposure. Its Field 4 records one RECALLED item: a "non-specific recollection" of press coverage in 2016, with no wording. The item is not anchor-eligible. Independence not established |
+| Preflight | The run could not hash the instrument: `INSTRUMENT VERSION UNVERIFIED` |
+
+### Source-light publication
+
+- The full output (44,541 bytes, sha256 `d54e50bd…`) stays private. It has 77 block quotes, 9,814 characters in total, about 15% of the extracted text.
+- No excerpt of this paper is public yet, so `output-redacted.md` withholds all 77 block quotes, each replaced by its sha256 and length. No evidence excerpt is designated.
+- Short inline quotations inside the run's own analysis text are kept. The longest is 167 characters, a sentence from the paper.
+- `local-verify` reproduces both public files byte for byte.
+
+### Anchor results
+
+There are 106 SOURCE ANCHORS entries: 77 quotes, 22 cross-references, 3 absence
+findings and 4 reconstructions. The 77 quotes break down as follows:
+
+| State | n |
+| --- | --- |
+| `MATCH` | 10 |
+| `NORMALIZED_MATCH_ONLY` | 53 |
+| `MISMATCH` | 14 |
+
+All 63 located quotes are on the page the run stated. The 14 mismatches keep
+their heuristic diagnostic. In most of them the extraction has a space the
+quote lacks; several fall in table and statistics text. They are recorded,
+not classified or repaired.
+
+### Limits
+
+- One run, one model, one paper. This measures nothing about extraction accuracy and nothing about the paper's correctness.
+- No receipt yet: no links, no evidence check, nothing replayed in CI for this run.
+- Runner identity and run conditions are the operator's statements. Web search was available to the runner.
+- The local stage needs poppler 25.03.0 to reproduce this extraction hash.
+- Field 4 is provisional by design: the run had no retrieval.

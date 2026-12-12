@@ -1,0 +1,116 @@
+{
+  "schema_version": "atlas-extraction-context/0.1",
+  "run": {
+    "id": "urn:atlas:extraction:shen-claim-map:2",
+    "method": {
+      "name": "claim-extraction (Provenance instrument) under run prompt v3",
+      "instrument": {
+        "path": "prompts/1-claim-extraction.txt",
+        "commit": "12cb73fe0de8eca063661cf9d0c83d19bef9381a",
+        "git_blob_sha1": "894579a79e67508bdc4026b77c0a104681f903ad",
+        "sha256": "656b11c301931726a5435b231774f40797a10fd0cab950224616fc18951c035f"
+      },
+      "run_prompt": {
+        "path": "tests/atlas/extraction/shen-run1/run-prompt-v3.txt",
+        "sha256": "33cbc1599896ebcc886cfb5cbdc4b97cb39eb5402e5e892ebd9be8161e5f56eb"
+      },
+      "departures_from_instrument": [
+        "No retrieval: Field 4 provisional by the instrument's own rule (NO RETRIEVAL CAPABILITY).",
+        "Added sections after the required output: SOURCE ANCHORS and READ RECORD.",
+        "Run prompt v2 (tests/atlas/extraction/shen-run1/run-prompt.txt, sha256 3391a6dff5a1fa654395d91b8775955cd4d0ca5af8ed587568a7781cb76237f0) differs from the S2 run prompt v1 (182ffff4...) only in the two INSTRUMENT INPUTS lines on the prompting claim: 'none. This paper was chosen because its full text is accessible...' became 'none supplied to this run. The reasons this paper was selected are withheld from this run.'",
+        "Run prompt v3 (sha256 33cbc1599896ebcc886cfb5cbdc4b97cb39eb5402e5e892ebd9be8161e5f56eb) = v2 plus the HANDOFF Amendment 2 OUTPUT FORMAT block (and one blank line), inserted immediately before 'Produce the instrument's complete required output first'; nothing else changed. The block fixes Markdown layout for machine recording only and does not change what the instrument asks for.",
+        "Runner condition departure from the handoff: web search could not be disabled and was available to the runner (OPERATOR_STATED); the run self-reports no web search used (RUN_REPORTED). Not a departure from the instrument text."
+      ],
+      "scope": "Claim map of one paper (Stage 1 of the Provenance sequence). Not an audit: no prosecutor, counter-audit or citation-network stage was run."
+    },
+    "runner": {
+      "identity": "Claude Opus 5.5",
+      "interface": "Claude incognito chat",
+      "basis": "OPERATOR_STATED",
+      "verification": "NOT_ESTABLISHED"
+    },
+    "conditions": {
+      "chat": "OPERATOR_STATED (by reference: conditions unchanged from run 1 unless told): new Claude incognito chat; memory OFF; connectors OFF",
+      "attachments": "OPERATOR_STATED: the same two attachments as run 1 (instrument file, target PDF) with run prompt v3 as the message; run 1 not shown to run 2",
+      "attempt": "OPERATOR_STATED: declared second attempt for this paper (first attempt in its own chat); reason: output contract added (HANDOFF Amendment 2). RECORDER_OBSERVED: handed over complete, not truncated, no refusal",
+      "web_search": "AVAILABLE_NOT_DISABLED (OPERATOR_STATED by reference: web search could not be disabled and was available to the runner). RECORDER_OBSERVED: the output's Tools section self-reports 'No web search, memory, earlier conversations or other sources were used. The one RECALLED line in Field 4 is labeled as such.' Departure from the handoff's NO-web runner condition.",
+      "code_tool": "RUN_REPORTED: none available; instrument hash and counts not computed by the run (INSTRUMENT VERSION UNVERIFIED)"
+    },
+    "executed_at": {
+      "kind": "bounded",
+      "value": "2026-12-12T14:35-08:00/2026-12-12T14:46-08:00",
+      "basis": "RECORDER_OBSERVED bound: runner packet v3 delivered about 14:35 PST and output received about 14:46 PST (UTC-8), i.e. about 22:35-22:46Z"
+    },
+    "exposure": {
+      "run_context": "New Claude incognito chat (memory and connectors OFF; web search available, not disabled) given only run prompt v3 and two attachments (OPERATOR_STATED)",
+      "self_reported": "No general statement about prior exposure from training. Verbatim self-report (Field 4): 'RECALLED: I have a non-specific recollection that this paper received general-interest press coverage around its 2016 publication. I cannot recall any outlet, sentence, date, wording or citation with confidence. The item was not retrieved or quoted, is not anchor-eligible, and may not anchor Field 5.'",
+      "independence": "NOT_ESTABLISHED"
+    },
+    "operator": "repository owner (yungmulaBABY1)",
+    "recorded_by": "Grok Bot (recorder subagent with repo access), 2026-12-12; recording only, not the runner",
+    "prior_attempts": [
+      {
+        "run": "urn:atlas:extraction:shen-claim-map:1 (attempt 1; not recorded as an extraction receipt)",
+        "full_sha256": "b2df75a5fad8c4445acd451a046682696432ad3553f34664d71cd85ebcabbd93",
+        "full_bytes": 39396,
+        "run_prompt_sha256": "3391a6dff5a1fa654395d91b8775955cd4d0ca5af8ed587568a7781cb76237f0",
+        "conditions": "OPERATOR_STATED: Claude Opus 5.5, Claude incognito chat, about 2026-12-12T14:00-08:00 (approximate); memory OFF; connectors OFF; web search AVAILABLE_NOT_DISABLED; attempt 1; complete, no refusal",
+        "status": "FORMAT_NOT_MACHINE_READABLE_UNDER_PARSER_V1",
+        "cause": "Unspecified output contract: run prompt v2 did not specify the Markdown anchor layout atlas/extraction/output.py v1 reads; the run used the instrument's own plain-text style (0 anchors parsed). Not a runner error.",
+        "retention": "PRIVATE: not committed, not edited, not discarded; held by the operator."
+      }
+    ]
+  },
+  "source": {
+    "work_id": "doi:10.1111/jcc4.12159",
+    "packet_source_id": "SHEN",
+    "sources_json": {
+      "path": "tests/atlas/sources/shen/SOURCES.json",
+      "sha256": "058e2891239269d177488344cc627a7a6b4dad24bd37969012052cf37b3c31af"
+    },
+    "pdf": {
+      "sha256": "fe10e433b69314c92168653ae94cf8a8222d30bf37669037644d5f98640b8b78",
+      "bytes": 248694,
+      "basis": "Publisher PDF retrieved by browser 2026-12-12 (approximately 21:01Z), as recorded in SOURCES.json. Not redistributed."
+    },
+    "extraction": {
+      "tool": "pdftotext version 25.03.0",
+      "command": [
+        "pdftotext",
+        "-enc",
+        "UTF-8",
+        "<pdf>",
+        "<out>"
+      ],
+      "output_sha256": "e9a1a4b0dc8bd02a3414f4c9717665bd79f2dd240dec20a28b0b9368de20c225",
+      "output_characters": 65438
+    }
+  },
+  "output": {
+    "full_sha256": "d54e50bd047a662159da39b714d7e474975264cbda50613b4d51cdf22fb9ef5c",
+    "full_bytes": 44541,
+    "received_as": "NOT_STATED_BY_OPERATOR: how the output was copied out of the chat (verbatim file handed to the recorder; sha256 pinned)",
+    "retention": "PRIVATE: the full output is not committed (source-light). It is held by the operator."
+  },
+  "local": {
+    "full_output_sha256": "d54e50bd047a662159da39b714d7e474975264cbda50613b4d51cdf22fb9ef5c",
+    "pdf_sha256": "fe10e433b69314c92168653ae94cf8a8222d30bf37669037644d5f98640b8b78",
+    "evidence_anchor_ids": [],
+    "excerpt_dir": "tests/atlas/extraction/shen-run1",
+    "public_paths": {
+      "anchor_verification": "tests/atlas/extraction/shen-run1/anchor-verification.json",
+      "redacted_output": "tests/atlas/extraction/shen-run1/output-redacted.md"
+    }
+  },
+  "public": {
+    "anchor_verification": {
+      "path": "tests/atlas/extraction/shen-run1/anchor-verification.json",
+      "sha256": "157c2e810c3ecaa6a3a659e9304bc72b0d0eb4678efcc47ea9a6603c55962dfc"
+    },
+    "redacted_output": {
+      "path": "tests/atlas/extraction/shen-run1/output-redacted.md",
+      "sha256": "ef9b24f437dea03907cb2f866db5a885e667b8b11352dad3562b7c41b3f0db3e"
+    },
+    "evidence_excerpts": []
+  }
+}
