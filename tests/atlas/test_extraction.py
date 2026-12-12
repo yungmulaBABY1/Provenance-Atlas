@@ -378,5 +378,158 @@ class LocalStageTests(unittest.TestCase):
         self.assertEqual(result["local_verify"], "PASS")
 
 
+
+# ---------------------------------------------------------------------------
+# Optional links / evidence check (handoff section 6) and the local-stage gate
+# (handoff Amendment 2), with the S2 regeneration check (Amendment 1).
+
+SHEN = ROOT / "tests/atlas/extraction/shen-run1"
+SHEN_CONTEXT = json.loads((SHEN / "context.json").read_text(encoding="utf-8"))
+HISTORICAL_S2 = RUN / "historical-6c615bc"
+
+
+class OptionalLinksTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.bundle = build(copy.deepcopy(SHEN_CONTEXT), ROOT)
+
+    def test_shen_receipt_replays_at_content_level(self):
+        receipt = SHEN / "receipt"
+        result = replay((receipt / "manifest.json").read_bytes(), (receipt / "records.jsonl").read_bytes(),
+                        ROOT, "content")
+        self.assertEqual(result["replay"], "PASS")
+
+    def test_declared_absences_produce_no_link_or_check_records(self):
+        for kind in ("PassageLink", "CrossMapAlignment", "EvidenceCheck"):
+            self.assertEqual(of_type(self.bundle, kind), [], kind)
+        run = one(self.bundle, "ExtractionRun")
+        self.assertEqual(run["refs"], [f"{run['id']}/claim-map"])
+        self.assertEqual(run["counts"]["passage_links"], 0)
+        context = self.bundle["manifest"]["input_context"]
+        self.assertEqual({k: v["status"] for k, v in context["links"].items()},
+                         {"import_bundle": "NOT_LINKED", "provisional_map_bundle": "NOT_APPLICABLE"})
+        self.assertEqual(context["evidence_check"]["status"], "NOT_RUN")
+        declared = [r["path"] for r in self.bundle["manifest"]["declared_input_receipts"]]
+        self.assertFalse(any("receipts/" in p or "claims/" in p for p in declared), declared)
+        self.assertEqual(self.bundle["external_ids"], set())
+
+    def test_shen_field_6_has_no_statistic_the_check_can_use(self):
+        designated = next(r for r in of_type(self.bundle, "FieldStatement") if r["role"] == "FIELD_6_SECTION")
+        found = {k for k, v in stats.extract(designated["text"]).items() if v["status"] == "FOUND"}
+        self.assertNotIn("t", found)
+        self.assertNotIn("ci", found)
+
+    def bad(self, change, pattern, base=None):
+        ctx = copy.deepcopy(base or SHEN_CONTEXT)
+        change(ctx)
+        with self.assertRaisesRegex(ContractError, pattern):
+            build(ctx, ROOT)
+
+    def test_absence_must_be_declared_exactly(self):
+        self.bad(lambda c: c["links"].pop("import_bundle"), "INVALID_CONTRACT")
+        self.bad(lambda c: c["links"]["import_bundle"].update(status="NOT_APPLICABLE"), "INVALID_ABSENCE")
+        self.bad(lambda c: c["links"]["provisional_map_bundle"].update(status="NOT_LINKED"), "INVALID_ABSENCE")
+        self.bad(lambda c: c["links"]["import_bundle"].update(reason="  "), "INVALID_ABSENCE")
+        self.bad(lambda c: c["links"]["import_bundle"].update(extra="x"), "INVALID_ABSENCE")
+        self.bad(lambda c: c["evidence_check"].pop("reason"), "INVALID_ABSENCE")
+        self.bad(lambda c: c["evidence_check"].update(status="SKIPPED"), "INVALID_ABSENCE")
+
+    def test_provisional_map_without_its_import_is_rejected(self):
+        def change(c):
+            c["links"]["import_bundle"] = {"status": "NOT_LINKED", "reason": "test"}
+        self.bad(change, "needs the import bundle", base=CONTEXT)
+
+    def test_s2_check_declared_not_run_drops_only_the_check(self):
+        ctx = copy.deepcopy(CONTEXT)
+        ctx["evidence_check"] = {"status": "NOT_RUN", "reason": "test"}
+        bundle = build(ctx, ROOT)
+        self.assertEqual(of_type(bundle, "EvidenceCheck"), [])
+        self.assertEqual(len(of_type(bundle, "CrossMapAlignment")), 1)
+        self.assertEqual(len(of_type(bundle, "PassageLink")), len(of_type(self.s2, "PassageLink")))
+        self.assertGreater(len(of_type(bundle, "PassageLink")), 0)
+
+    @property
+    def s2(self):
+        return build(copy.deepcopy(CONTEXT), ROOT)
+
+
+class S2RegenerationTests(unittest.TestCase):
+    """Amendment 1: the S2 receipt was regenerated; only the manifest's code hashes may differ."""
+
+    def lines(self, directory):
+        return {load_json(l)["id"]: l for l in (directory / "records.jsonl").read_bytes().splitlines() if l.strip()}
+
+    def test_only_manifest_code_hashes_differ_from_the_historical_copy(self):
+        old, new = self.lines(HISTORICAL_S2), self.lines(RECEIPT)
+        self.assertEqual(old.keys(), new.keys())
+        manifest_id = f"{RID}/manifest"
+        self.assertEqual([i for i in old if old[i] != new[i]], [manifest_id])
+        for path in (None, "manifest.json"):
+            a = load_json(old[manifest_id]) if path is None else load_json((HISTORICAL_S2 / path).read_bytes())
+            b = load_json(new[manifest_id]) if path is None else load_json((RECEIPT / path).read_bytes())
+            self.assertNotEqual(a["executor"]["code_sha256"], b["executor"]["code_sha256"])
+            a["executor"].pop("code_sha256")
+            b["executor"].pop("code_sha256")
+            self.assertEqual(a, b)
+
+    def test_historical_copy_is_outside_the_ci_receipt_glob(self):
+        self.assertNotEqual(HISTORICAL_S2.name, "receipt")
+        self.assertTrue((HISTORICAL_S2 / "manifest.json").is_file())
+
+
+RUN1_STYLE = ("=================================================================\nSOURCE ANCHORS\n"
+              "=================================================================\n\n"
+              "1.  Data source: p.5, Data\n    \"A quoted passage of the paper.\"\n")
+MARKDOWN_STYLE = ("## SOURCE ANCHORS\n\n**A1.1** · A statement · p. 1, Intro\n"
+                  "> A quoted passage of the paper.\n\n## READ RECORD\n\nnone\n")
+
+
+def produced_for(text, redact=True):
+    parsed = output.parse(text)
+    anchors_ = [{"id": a["id"]} for a in parsed["anchors"]]
+    redacted = output.redact(text, set()) if redact else text
+    return {"anchor_verification": (canonical({"anchors": anchors_}) + "\n").encode("utf-8"),
+            "redacted_output": redacted.encode("utf-8"), "evidence_files": {}}
+
+
+class LocalGateTests(unittest.TestCase):
+    def setUp(self):
+        from atlas.extraction.__main__ import check_local_gate
+        self.gate = check_local_gate
+
+    def test_run_1_style_output_is_refused(self):
+        with self.assertRaisesRegex(ContractError, "SOURCE_ANCHORS_MISSING, ZERO_ANCHORS, REDACTED_EQUALS_FULL"):
+            self.gate(RUN1_STYLE.encode("utf-8"), produced_for(RUN1_STYLE))
+
+    def test_markdown_anchor_output_passes(self):
+        self.gate(MARKDOWN_STYLE.encode("utf-8"), produced_for(MARKDOWN_STYLE))
+
+    def test_unredacted_output_is_refused_even_with_anchors(self):
+        with self.assertRaisesRegex(ContractError, "REDACTED_EQUALS_FULL"):
+            self.gate(MARKDOWN_STYLE.encode("utf-8"), produced_for(MARKDOWN_STYLE, redact=False))
+
+    def test_zero_anchors_is_refused(self):
+        text = "## SOURCE ANCHORS\n\nNo entries.\n"
+        with self.assertRaisesRegex(ContractError, "ZERO_ANCHORS"):
+            self.gate(text.encode("utf-8"), produced_for(text))
+
+    def test_cli_refuses_run_1_style_before_writing_or_comparing(self):
+        from unittest import mock
+        from atlas.extraction import __main__ as cli
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            ctx_path, out_path = root / "context.json", root / "full-output.md"
+            ctx_path.write_text(json.dumps(SHEN_CONTEXT), encoding="utf-8")
+            out_path.write_text(RUN1_STYLE, encoding="utf-8")
+            for command in ("local", "local-verify"):
+                with mock.patch.object(local, "produce", return_value=produced_for(RUN1_STYLE)), \
+                        mock.patch.object(local, "write") as write, mock.patch.object(local, "verify") as verify:
+                    code = cli.main([command, str(ctx_path), "--output", str(out_path), "--pdf", str(out_path),
+                                     "--root", str(root)])
+                self.assertEqual(code, 2, command)
+                write.assert_not_called()
+                verify.assert_not_called()
+            self.assertEqual(sorted(p.name for p in root.iterdir()), ["context.json", "full-output.md"])
+
 if __name__ == "__main__":
     unittest.main()

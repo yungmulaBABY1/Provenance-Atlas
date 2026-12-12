@@ -1,5 +1,42 @@
 # Atlas adapter changelog
 
+## Unreleased — extraction: optional links, evidence check NOT_RUN, local-stage gate; Shen run `:2` receipt
+
+- `atlas/extraction/build.py`: `links.import_bundle` and `links.provisional_map_bundle`
+  may be declared absent, as exactly `{"status": "NOT_LINKED" | "NOT_APPLICABLE",
+  "reason": ...}`. Then no `PassageLink` or `CrossMapAlignment` record is produced, and
+  the declaration is kept in the manifest's `input_context`. `evidence_check` may be
+  `{"status": "NOT_RUN", "reason": ...}`: no `EvidenceCheck` record is produced, and
+  `ExtractionRun.refs` drops it. Anything else is rejected (`INVALID_ABSENCE` /
+  `INVALID_CONTRACT`). Record shapes, labels and schemas are unchanged; extraction
+  VERSION stays 0.1.0.
+- `atlas/extraction/__main__.py`: `local` and `local-verify` refuse
+  (`LOCAL_STAGE_REFUSED`) when the parser reports `SOURCE_ANCHORS_MISSING`, when zero
+  anchors are parsed, or when the redacted output equals the full output. The check
+  runs before anything is written or compared. Before this change, an output the
+  parser could not read was "redacted" to a byte-identical copy (Shen run 1, not
+  committed). `show` prints declared absences.
+- Receipts:
+  - the S2 extraction receipt current at 6c615bc copied unchanged to
+    `tests/atlas/extraction/s2-run1/historical-6c615bc/`; current receipt regenerated
+    (only the manifest's `executor.code_sha256` differs);
+  - the power-posing question context and receipt current at 6c615bc copied unchanged to
+    `tests/atlas/question/power-posing/historical-6c615bc/`; context re-pinned to the
+    regenerated S2 receipt and the receipt regenerated (only the pins and the manifest's
+    shared extraction code hash differ);
+  - the `s2-run1` and `power-posing` reader pages current at 6c615bc copied to
+    `docs/atlas/views/historical-6c615bc/`; current pages rebuilt (only receipt
+    fingerprints differ);
+  - new receipt `tests/atlas/extraction/shen-run1/receipt/` (Shen run `:2`: links
+    `NOT_LINKED` / `NOT_APPLICABLE`, evidence check `NOT_RUN`).
+- `docs/phase-bc/protected-baseline.json` is left as it was. Its blobs for
+  `atlas/extraction/build.py`, `atlas/extraction/__main__.py`,
+  `docs/atlas/extraction.md` and the two rebuilt pages are superseded by this change.
+- 13 new tests (391 total, one private-input skip): declared absences, exact-declaration
+  controls, S2 check-dropping, S2 regeneration diff against the historical copy, and the
+  local-stage gate (including run-1-style plain-text output refused by the CLI before
+  writing).
+
 ## Unreleased — BC-1: original Shen raw history (no runtime change)
 
 - Add `shen-aug10-legacy-raw` context/receipt beside the existing quarantined

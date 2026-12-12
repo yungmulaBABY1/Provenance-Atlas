@@ -14,7 +14,7 @@ import sys
 import textwrap
 
 from ..contract import ContractError, canonical, load_json
-from . import local
+from . import local, output
 from .build import build, replay
 
 WRAP = 88
@@ -95,6 +95,11 @@ def show(records: list[dict], redacted_text: str | None = None) -> str:
                 line += f"  implied t {sub['implied_t_interval']} vs reported {sub['reported_t_interval']}"
             out.append(line)
         out.append("  not checked: " + "; ".join(check["detail"]["not_checked"]))
+    manifest = next((r for r in records if r["type"] == "ExtractionManifest"), None)
+    declared = manifest["input_context"] if manifest else {}
+    for key, decl in [*sorted(declared.get("links", {}).items()), ("evidence_check", declared.get("evidence_check"))]:
+        if isinstance(decl, dict) and "status" in decl:
+            out += ["", f"{key.upper().replace('_', ' ')}  {decl['status']}", wrap(decl["reason"])]
     out += ["", "Matching a quote, checking arithmetic and judging support are different acts. "
             "Nothing here judges whether the paper or the claim is correct."]
     return "\n".join(out) + "\n"
@@ -106,6 +111,26 @@ def published_quote(redacted: str, anchor_id: str) -> str | None:
         if entry["id"] == anchor_id and entry["quote"]:
             return entry["quote"]["text"]
     return None
+
+
+def check_local_gate(full_output: bytes, produced: dict) -> None:
+    """Refuse a local stage that would publish the output unredacted (HANDOFF Amendment 2).
+
+    Raises when the parser finds no SOURCE ANCHORS section, when no anchor is parsed, or when
+    the redacted output is byte-identical to the full output. Checked before anything is
+    written (local) or compared (local-verify).
+    """
+    parsed = output.parse(full_output.decode("utf-8"))
+    problems = []
+    if any(issue["code"] == "SOURCE_ANCHORS_MISSING" for issue in parsed["issues"]):
+        problems.append("SOURCE_ANCHORS_MISSING")
+    if not load_json(produced["anchor_verification"])["anchors"]:
+        problems.append("ZERO_ANCHORS")
+    if produced["redacted_output"] == full_output:
+        problems.append("REDACTED_EQUALS_FULL")
+    if problems:
+        raise ContractError("LOCAL_STAGE_REFUSED: " + ", ".join(problems)
+                            + "; the output is not machine-readable under this parser; nothing was written or compared")
 
 
 def main(argv=None) -> int:
@@ -134,8 +159,10 @@ def main(argv=None) -> int:
     try:
         if args.command in ("local", "local-verify"):
             context = load_json(args.context.read_bytes())
+            full_output, pdf = args.output.read_bytes(), args.pdf.read_bytes()
+            check_local_gate(full_output, local.produce(context, args.root, full_output, pdf))
             fn = local.write if args.command == "local" else local.verify
-            result = fn(context, args.root, args.output.read_bytes(), args.pdf.read_bytes())
+            result = fn(context, args.root, full_output, pdf)
             print(json.dumps(result if args.command == "local-verify" else {"written": True}, sort_keys=True))
         elif args.command == "build":
             bundle = build(load_json(args.context.read_bytes()), args.root)

@@ -104,13 +104,13 @@ shows the absence of an effect.
 - The local stage needs poppler 24.02.0 to reproduce the extraction hash.
 - Field 4 (downstream uses) is provisional by design: the run had no retrieval.
 
-## Shen run (`tests/atlas/extraction/shen-run1/`): local stage only
+## Shen run (`tests/atlas/extraction/shen-run1/`)
 
-Second recorded run, on a different paper. Only the local stage is recorded:
-no receipt is built yet. The public build needs a change to
-`atlas/extraction/build.py` (optional links and evidence check). That change is
-held for one batched code change (handoff Amendment 1), because any edit to the
-extraction code changes the S2 manifest's recorded code hashes.
+Second recorded run, on a different paper. The receipt is in `receipt/`. CI
+content-replays it. It was built after the batched extraction code change of
+handoff Amendment 1: optional links, an evidence check that may be declared
+`NOT_RUN`, and the local-stage gate. The S2 receipt was regenerated for that
+change, and its pre-change copy is kept in `s2-run1/historical-6c615bc/`.
 
 | | |
 | --- | --- |
@@ -147,10 +147,19 @@ their heuristic diagnostic. In most of them the extraction has a space the
 quote lacks; several fall in table and statistics text. They are recorded,
 not classified or repaired.
 
+### Receipt, links and evidence check
+
+- Receipt `urn:atlas:extraction:shen-claim-map:2`: 114 records (106 source anchors, 3 Field 6 statements, 2 text comparisons, the claim map, the run and the manifest). Content and strict replay pass under CPython 3.11.18.
+- **Import link: `NOT_LINKED`.** The paper's only Atlas imports are the two citation-network runs (Aug 10 raw, Aug 16 quarantined). `claimlink.load_dependency` accepts the Aug 10 receipt unchanged, but it holds no passages, so no anchor can lie inside an imported passage. Linking it would assert a relation with no content.
+- **Provisional map: `NOT_APPLICABLE`.** No provisional claim map exists for this paper, so no `CrossMapAlignment` is produced.
+- **Evidence check: `NOT_RUN`.** The run's Field 6 states regression coefficients with p-values (−0.008, p < .001; −0.001, p = .059) and no t, df or confidence interval. `reported-statistics-consistency/1` cannot use them unchanged, and it is not adapted to this paper.
+- These three declarations are recorded in the manifest's `input_context` and shown by `python -m atlas.extraction show`.
+- `local` and `local-verify` now refuse an output the parser cannot read (no SOURCE ANCHORS section, zero anchors, or redacted == full). Run 1's plain-text output is refused this way. Run 2 passes, and `local-verify` still reproduces both public files.
+
 ### Limits
 
 - One run, one model, one paper. This measures nothing about extraction accuracy and nothing about the paper's correctness.
-- No receipt yet: no links, no evidence check, nothing replayed in CI for this run.
+- No link to earlier records and no evidence check (declared above, with reasons).
 - Runner identity and run conditions are the operator's statements. Web search was available to the runner.
 - The local stage needs poppler 25.03.0 to reproduce this extraction hash.
 - Field 4 is provisional by design: the run had no retrieval.

@@ -112,5 +112,19 @@
       "sha256": "ef9b24f437dea03907cb2f866db5a885e667b8b11352dad3562b7c41b3f0db3e"
     },
     "evidence_excerpts": []
+  },
+  "links": {
+    "import_bundle": {
+      "status": "NOT_LINKED",
+      "reason": "No reviewed import with passages exists for this paper. Its only Atlas imports are the two citation-network runs (Aug 10 raw, Aug 16 quarantined). claimlink.load_dependency accepts the Aug 10 raw receipt (tests/atlas/receipts/shen-aug10-legacy-raw/) unchanged, but that bundle holds no Passage records (Work, SourceVersion, AuditRun, CorpusScope, RunManifest, SourceReadReceipt only), so no source anchor can lie inside an imported passage; a link would assert a relation with no content."
+    },
+    "provisional_map_bundle": {
+      "status": "NOT_APPLICABLE",
+      "reason": "No provisional claim map exists for this paper, so there is nothing to align this run's Field 6 with."
+    }
+  },
+  "evidence_check": {
+    "status": "NOT_RUN",
+    "reason": "reported-statistics-consistency/1 needs a test statistic it can parse (t with df, or a mean difference with its CI). The run's Field 6 section states regression coefficients with p-values and Ns for two models (Coefficient = −0.008, p < .001, N = 1,759; Coefficient = −0.001, p = .059, N = 4,850) and no t, df or CI. Unchanged, the check's extractor finds only one p (.059) and none of the statistics its sub-checks use. The check is not adapted to this paper."
   }
 }
