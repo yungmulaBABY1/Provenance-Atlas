@@ -27,6 +27,14 @@ output and the PDF): checks both hashes, re-runs pdftotext and checks the
 extraction hash, matches every quoted anchor, and writes the public files.
 `local-verify` recomputes them and requires every byte to match.
 
+**The CLI is the supported entry point for the local stage.** `python -m atlas.extraction local|local-verify` runs two checks before it writes or compares anything: the parser gate (no SOURCE ANCHORS section, zero anchors, or redacted == full) and the source-overlap refusal below. The checks live in `atlas/extraction/__main__.py`. Calling `atlas.extraction.local` directly from Python is **not** gated.
+
+**Source-overlap refusal.** The output is refused if a block quote (a `> ` line) or any line in the `## SOURCE ANCHORS` section contains 60 or more consecutive characters that also occur in the pdftotext extraction. Both sides are compared after NFC normalization with every run of whitespace collapsed to one space. That is the stricter choice, because line breaks in the extraction cannot hide a copied passage. A run is excused only where it lies inside a declared public excerpt. Two things are excluded from the refusal and recorded as metrics instead:
+- the parsed **locator** of an anchor head line (the last ` · ` part when the parser's `PAGE` pattern matches it: `p. N, <section>`);
+- **inline** text elsewhere in the output (the run's own analysis), taken as stretches of consecutive lines.
+
+The statement part of a head line and every quote line stay under the refusal. The CLI prints the metrics (count, total characters, longest run) as `source_overlap_metrics_not_refused`. They are not stored in any record, so no committed file changed shape.
+
 **Public** (`build|replay|show`, committed files only; CI replays it): parses the
 redacted output, re-checks every published quote against a public excerpt and
 every withheld quote's placeholder against its recorded hash, links to earlier
@@ -155,6 +163,17 @@ not classified or repaired.
 - **Evidence check: `NOT_RUN`.** The run's Field 6 states regression coefficients with p-values (−0.008, p < .001; −0.001, p = .059) and no t, df or confidence interval. `reported-statistics-consistency/1` cannot use them unchanged, and it is not adapted to this paper.
 - These three declarations are recorded in the manifest's `input_context` and shown by `python -m atlas.extraction show`.
 - `local` and `local-verify` now refuse an output the parser cannot read (no SOURCE ANCHORS section, zero anchors, or redacted == full). Run 1's plain-text output is refused this way. Run 2 passes, and `local-verify` still reproduces both public files.
+
+### Source overlap (metrics, measured on the committed redacted outputs)
+
+Both runs pass the refusal: no block quote and no anchor statement or quote line holds 60+ source characters. The metrics are kept separate for inline text and locators. Nothing here was refused.
+
+| Run | Inline: count | total chars | longest | Locators: count | total chars | longest |
+| --- | --- | --- | --- | --- | --- | --- |
+| S2 | 6 | 452 | 85 | 0 | 0 | 0 |
+| Shen run 2 | 10 | 1,066 | 167 | 3 | 181 | 61 |
+
+The three Shen locator runs are in the anchor heads of A1.20, A1.21 and A1.23, whose quotes are `MISMATCH`. Measured line by line they are 60, 60 and 61 characters; a whole-document scan, which does not stop at line ends, gave 62, 61 and 61 for the same places. The locations are the same. The S2 figures were computed from its committed redacted output and the 25.03.0 extraction, which is byte-identical to the pinned 24.02.0 one. S2's `local-verify` was not run, and S2's local-stage files did not change.
 
 ### Limits
 

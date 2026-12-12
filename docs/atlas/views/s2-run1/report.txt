@@ -169,8 +169,8 @@ TECHNICAL RECORD
   instrument_sha256: 656b11c301931726a5435b231774f40797a10fd0cab950224616fc18951c035f
   run_prompt_sha256: 182ffff47e5cad9fdc7b9ed1a282d7bd0809d01c9730e31c8ba7846d5d8ae57d
   receipt path: tests/atlas/extraction/s2-run1/receipt
-  receipt manifest_sha256: 93eabebd263910ddfc2acfc9f1b4cc6e27fe02f25bc91fedb5a613b0690d81d7
-  receipt records_sha256: 55305fd785f30386a135f93168d55cf34f1558c44dfb40b62fc579d857b901ea
+  receipt manifest_sha256: 89f67491a023b9c1cb4994b0ddb01d238628136c1a574b64376194dfdc59b857
+  receipt records_sha256: 4f4c1363f12635606999918296f96837dc6c92545131868fb3111663e575713e
 
 Atlas does not paraphrase content. The paper's words are quoted; model-written text is
 quoted and labelled; plain-language labels come from a fixed table and sit beside the

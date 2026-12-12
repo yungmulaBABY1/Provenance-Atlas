@@ -531,5 +531,133 @@ class LocalGateTests(unittest.TestCase):
                 verify.assert_not_called()
             self.assertEqual(sorted(p.name for p in root.iterdir()), ["context.json", "full-output.md"])
 
+
+class SourceOverlapTests(unittest.TestCase):
+    """Scoped refusal: block quotes and SOURCE ANCHORS lines (locator excluded); the rest is metrics."""
+
+    SRC = ("Mu lambda sigma tau upsilon phi chi psi omega alpha beta gamma delta epsilon zeta eta theta iota kappa "
+           "nu xi omicron pi rho 0123456789 end of the invented source text.")
+    EXTRACTION = "Preamble that is not copied. " + SRC + "\n\fAnother page entirely different."
+
+    def overlap(self, redacted, excerpts=()):
+        from atlas.extraction.__main__ import source_overlap
+        return source_overlap(redacted, self.EXTRACTION, list(excerpts))
+
+    def section(self, *lines):
+        return "## ANALYSIS\n\nplain\n\n## SOURCE ANCHORS\n\n" + "\n".join(lines) + "\n\n## READ RECORD\n"
+
+    def test_block_quote_boundary_59_and_60(self):
+        for n, refused in ((59, False), (60, True)):
+            with self.subTest(n=n):
+                result = self.overlap(self.section("> Z" + self.SRC[:n] + "Y"))
+                self.assertEqual(len(result["in_scope"]), 1 if refused else 0)
+                if refused:
+                    self.assertEqual((result["in_scope"][0]["chars"], result["in_scope"][0]["where"]),
+                                     (60, "SOURCE_ANCHORS"))
+
+    def test_block_quote_outside_the_section_is_still_in_scope(self):
+        result = self.overlap("## ANALYSIS\n\n> Z" + self.SRC[:80] + "Y\n")
+        self.assertEqual([(s["where"], s["chars"]) for s in result["in_scope"]], [("BLOCK_QUOTE", 80)])
+
+    def test_marker_and_whitespace_normalisation(self):
+        wrapped = self.SRC[:70].replace(" ", "  \t ", 20)
+        self.assertEqual(self.overlap(self.section("> Z" + wrapped + "Y"))["in_scope"][0]["chars"], 70)
+        self.assertEqual(self.overlap(self.section("> " + self.SRC[:59]))["in_scope"], [])
+
+    def test_statement_part_of_a_head_line_is_refused(self):
+        result = self.overlap(self.section("**A1.1** · Z" + self.SRC[:60] + "Y · p. 3, Intro"))
+        self.assertEqual(len(result["in_scope"]), 1)
+        self.assertEqual(result["locators"]["count"], 0)
+
+    def test_locator_is_excluded_and_recorded_as_a_metric(self):
+        for n, count in ((59, 0), (60, 1), (75, 1)):
+            with self.subTest(n=n):
+                result = self.overlap(self.section(f"**A1.1** · short statement · p. 3, Z{self.SRC[:n]}Y"))
+                self.assertEqual(result["in_scope"], [])
+                self.assertEqual(result["locators"]["count"], count)
+                self.assertEqual(result["locators"]["longest"], n if count else 0)
+        self.assertEqual(self.overlap(self.section("**A1.1** · s · p. 3, " + self.SRC[:75]))["outside_scope"]["count"], 0)
+
+    def test_only_the_parsed_locator_is_excluded(self):
+        # the last part is not a page locator, so the parser has no locator and nothing is stripped
+        result = self.overlap(self.section("**A1.1** · short statement · Z" + self.SRC[:70] + "Y"))
+        self.assertEqual(len(result["in_scope"]), 1)
+        # a locator that is not last is not stripped either
+        result = self.overlap(self.section("**A1.1** · p. 3, Z" + self.SRC[:70] + "Y · see A1.2"))
+        self.assertEqual(len(result["in_scope"]), 1)
+
+    def test_public_excerpt_excuses_a_quote_but_not_other_text(self):
+        excerpt = self.SRC[:100]
+        self.assertEqual(self.overlap(self.section("> " + self.SRC[10:90]), [excerpt])["in_scope"], [])
+        self.assertEqual(len(self.overlap(self.section("> " + self.SRC[10:90]))["in_scope"]), 1)
+
+    def test_other_overlap_is_a_metric_not_a_refusal(self):
+        redacted = ("## ANALYSIS\n\nThe paper says: Z" + self.SRC[:70] + "Y and also\nW" + self.SRC[40:130] + "V.\n\n"
+                    "## SOURCE ANCHORS\n\n**A1.1** · fine · p. 1, Intro\n> [QUOTE WITHHELD: source-light; sha256 "
+                    + "0" * 64 + "; 10 chars]\n")
+        result = self.overlap(redacted)
+        self.assertEqual(result["in_scope"], [])
+        # the two lines are one stretch, joined by a space; the copied runs are 70 and 90 characters
+        self.assertEqual(result["outside_scope"], {"count": 2, "total_chars": 160, "longest": 90})
+        self.assertEqual(result["locators"], {"count": 0, "total_chars": 0, "longest": 0})
+
+    def run_cli(self, command, redacted):
+        from unittest import mock
+        from atlas.extraction import __main__ as cli
+        av = {"anchors": [{"id": "A1.1"}], "public_excerpts": []}
+        produced = {"anchor_verification": (canonical(av) + "\n").encode("utf-8"),
+                    "redacted_output": redacted.encode("utf-8"), "evidence_files": {}}
+        full = "## SOURCE ANCHORS\n\n**A1.1** · x · p. 1, y\n> full quote\n".encode("utf-8")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in ("context.json", "out.md", "doc.pdf"):
+                (root / name).write_bytes(json.dumps(SHEN_CONTEXT).encode() if name == "context.json" else full)
+            argv = [command, str(root / "context.json"), "--output", str(root / "out.md"),
+                    "--pdf", str(root / "doc.pdf"), "--root", str(root)]
+            with mock.patch.object(local, "produce", return_value=produced), \
+                    mock.patch.object(local, "run_pdftotext", return_value=self.EXTRACTION), \
+                    mock.patch.object(local, "write", return_value={}) as write, \
+                    mock.patch.object(local, "verify", return_value={"local_verify": "PASS"}) as verify:
+                code = cli.main(argv)
+        return code, write, verify
+
+    def test_cli_refuses_source_text_in_a_quote_before_writing(self):
+        for command in ("local", "local-verify"):
+            code, write, verify = self.run_cli(command, self.section("**A1.1** · x · p. 1, y", "> Z" + self.SRC[:60] + "Y"))
+            self.assertEqual(code, 2, command)
+            write.assert_not_called()
+            verify.assert_not_called()
+
+    def test_cli_reports_metrics_and_proceeds_when_only_out_of_scope_overlap(self):
+        import contextlib, io
+        redacted = ("## ANALYSIS\n\nZ" + self.SRC[:80] + "Y\n\n## SOURCE ANCHORS\n\n"
+                    "**A1.1** · x · p. 1, Z" + self.SRC[:70] + "Y\n")
+        for command, expect in (("local", write_called), ("local-verify", verify_called)):
+            buffer = io.StringIO()
+            with contextlib.redirect_stdout(buffer):
+                code, write, verify = self.run_cli(command, redacted)
+            self.assertEqual(code, 0, command)
+            expect(write, verify)
+            reported = json.loads(buffer.getvalue())["source_overlap_metrics_not_refused"]
+            self.assertEqual(reported["inline"], {"count": 1, "total_chars": 80, "longest": 80})
+            self.assertEqual(reported["locators"], {"count": 1, "total_chars": 70, "longest": 70})
+
+
+def write_called(write, verify):
+    write.assert_called_once()
+    verify.assert_not_called()
+
+
+def verify_called(write, verify):
+    verify.assert_called_once()
+    write.assert_not_called()
+
+
+class CommittedOverlapMetricsTests(unittest.TestCase):
+    def test_gate_is_in_the_cli_not_in_local(self):
+        import inspect
+        self.assertNotIn("check_local_gate", inspect.getsource(local))
+        self.assertNotIn("source_overlap", inspect.getsource(local))
+
 if __name__ == "__main__":
     unittest.main()

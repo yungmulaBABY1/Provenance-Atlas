@@ -1,6 +1,9 @@
 """python -m atlas.extraction local|local-verify|build|replay|show — recorded claim extraction.
 
-local / local-verify need the private full output and the source PDF.
+local / local-verify need the private full output and the source PDF. This CLI is the
+supported entry point for them: it refuses unreadable output (check_local_gate) and source
+text kept in block quotes or SOURCE ANCHORS lines (check_source_overlap). Direct calls to
+atlas.extraction.local are not gated.
 build / replay / show use committed files only. show verifies by content replay
 before rendering; --unverified renders stored assertions under a banner.
 """
@@ -12,9 +15,11 @@ import json
 from pathlib import Path
 import sys
 import textwrap
+import unicodedata
 
 from ..contract import ContractError, canonical, load_json
 from . import local, output
+from .output import ANCHOR_HEAD, PAGE
 from .build import build, replay
 
 WRAP = 88
@@ -133,6 +138,89 @@ def check_local_gate(full_output: bytes, produced: dict) -> None:
                             + "; the output is not machine-readable under this parser; nothing was written or compared")
 
 
+OVERLAP_MIN = 60
+
+
+def overlap_norm(text: str) -> str:
+    """NFC, then every run of whitespace collapsed to one space (the stricter of raw/normalized:
+    line breaks in the extraction cannot hide a copied passage)."""
+    return " ".join(unicodedata.normalize("NFC", text).split())
+
+
+def metrics(lengths: list[int]) -> dict:
+    return {"count": len(lengths), "total_chars": sum(lengths), "longest": max(lengths, default=0)}
+
+
+def source_overlap(redacted: str, extraction: str, public_excerpts: list[str], n: int = OVERLAP_MIN) -> dict:
+    """Runs of >= n characters of the redacted output that also occur in the extraction text.
+
+    Comparison: both sides normalized by overlap_norm. A run is a maximal stretch whose every
+    n-character window occurs in the normalized extraction and in no declared public excerpt
+    (normalized the same way). In scope: each block-quote line ("> ") and each line of the
+    "## SOURCE ANCHORS" section, compared line by line, except that the parsed locator of an
+    anchor head line is taken out first: the last " · " part of the head's metadata when
+    output.PAGE matches it (the parser's own split, as in output.parse). The statement part
+    and the quote line stay in scope. Out of scope, reported as metrics only: the locators
+    (separately) and every other stretch of consecutive lines, joined by single spaces.
+    Returns span lengths only, never text.
+    """
+    windows = lambda t: {t[i:i + n] for i in range(len(t) - n + 1)}
+    source, excused = windows(overlap_norm(extraction)), set()
+    for excerpt in public_excerpts:
+        excused |= windows(overlap_norm(excerpt))
+
+    def spans(text: str) -> list[int]:
+        found = []
+        for i in range(len(text) - n + 1):
+            window = text[i:i + n]
+            if window in source and window not in excused:
+                if found and i <= found[-1][1]:
+                    found[-1][1] = i + n
+                else:
+                    found.append([i, i + n])
+        return [end - start for start, end in found]
+
+    in_scope, other, locators, segment, section = [], [], [], [], False
+    for number, line in enumerate(redacted.split("\n"), 1):
+        if line.startswith("## "):
+            section = line.strip() == "## SOURCE ANCHORS"
+        if section or line.startswith("> "):
+            if segment:
+                other += spans(overlap_norm(" ".join(segment)))
+                segment = []
+            text = line[2:] if line.startswith("> ") else line  # the quote marker is not output text
+            head = ANCHOR_HEAD.fullmatch(line.rstrip()) if section else None
+            if head:
+                parts = [p.strip() for p in head.group(2).split(" · ")]
+                if len(parts) > 1 and PAGE.search(parts[-1]):
+                    locators += spans(overlap_norm(parts[-1]))
+                    text = f"**{head.group(1)}** · " + " · ".join(parts[:-1])
+            in_scope += [{"line": number, "chars": length,
+                          "where": "SOURCE_ANCHORS" if section else "BLOCK_QUOTE"}
+                         for length in spans(overlap_norm(text))]
+        else:
+            segment.append(line)
+    if segment:
+        other += spans(overlap_norm(" ".join(segment)))
+    return {"rule": f"{n}+ chars, NFC + whitespace-collapsed, outside declared public excerpts",
+            "in_scope": in_scope,
+            "outside_scope": metrics(other), "locators": metrics(locators)}
+
+
+def check_source_overlap(context: dict, root: Path, full_output: bytes, pdf: bytes, produced: dict) -> dict:
+    """Refuse when a block quote or a SOURCE ANCHORS line keeps source text; report the rest as metrics."""
+    pin = context["source"]["extraction"]
+    extraction = local.run_pdftotext(pdf, pin["tool"], pin["command"])
+    av = load_json(produced["anchor_verification"])
+    excerpts = [extraction[e["start"]:e["end"]] for e in av["public_excerpts"]]
+    result = source_overlap(produced["redacted_output"].decode("utf-8"), extraction, excerpts)
+    if result["in_scope"]:
+        raise ContractError("LOCAL_STAGE_REFUSED: SOURCE_OVERLAP: "
+                            + ", ".join(f"line {s['line']} ({s['where']}, {s['chars']} chars)" for s in result["in_scope"])
+                            + "; nothing was written or compared")
+    return {"inline": result["outside_scope"], "locators": result["locators"]}
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -160,10 +248,13 @@ def main(argv=None) -> int:
         if args.command in ("local", "local-verify"):
             context = load_json(args.context.read_bytes())
             full_output, pdf = args.output.read_bytes(), args.pdf.read_bytes()
-            check_local_gate(full_output, local.produce(context, args.root, full_output, pdf))
+            produced = local.produce(context, args.root, full_output, pdf)
+            check_local_gate(full_output, produced)
+            overlap = check_source_overlap(context, args.root, full_output, pdf, produced)
             fn = local.write if args.command == "local" else local.verify
             result = fn(context, args.root, full_output, pdf)
-            print(json.dumps(result if args.command == "local-verify" else {"written": True}, sort_keys=True))
+            result = result if args.command == "local-verify" else {"written": True}
+            print(json.dumps({**result, "source_overlap_metrics_not_refused": overlap}, sort_keys=True))
         elif args.command == "build":
             bundle = build(load_json(args.context.read_bytes()), args.root)
             args.out.mkdir(parents=True, exist_ok=True)

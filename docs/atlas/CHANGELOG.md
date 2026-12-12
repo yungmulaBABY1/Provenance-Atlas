@@ -32,10 +32,24 @@
 - `docs/phase-bc/protected-baseline.json` is left as it was. Its blobs for
   `atlas/extraction/build.py`, `atlas/extraction/__main__.py`,
   `docs/atlas/extraction.md` and the two rebuilt pages are superseded by this change.
-- 13 new tests (391 total, one private-input skip): declared absences, exact-declaration
-  controls, S2 check-dropping, S2 regeneration diff against the historical copy, and the
+- Source-overlap refusal in the CLI (`__main__.py`; `local.py` unchanged, so S2's and Shen's
+  `anchor-verification.json` are unchanged): `local` / `local-verify` refuse when a block
+  quote or a SOURCE ANCHORS line holds 60+ characters of extraction text (NFC + whitespace-
+  collapsed) outside declared public excerpts. The parsed locator of an anchor head line is
+  excluded, and all other overlap is reported as metrics, not refused. Metrics:
+  S2 inline 6 / 452 chars / longest 85, locators 0; Shen run `:2` inline 10 / 1,066 / 167,
+  locators 3 / 181 / 61. The CLI is the supported entry point; direct `local.py` calls are
+  not gated.
+- Second regeneration for the `__main__.py` change: the receipts and pages current at 37b63cb
+  moved unchanged to `historical-37b63cb/` beside the `historical-6c615bc/` copies (S2
+  extraction, Shen extraction, power-posing question, `s2-run1` and `power-posing` pages);
+  current receipts regenerated. Only `executor.code_sha256["__main__.py"]` and the S2
+  receipt pins differ.
+- 24 new tests (402 total, one private-input skip): declared absences, exact-declaration
+  controls, S2 check-dropping, S2 regeneration diff against the historical copy, the
   local-stage gate (including run-1-style plain-text output refused by the CLI before
-  writing).
+  writing), and the overlap rule (59/60 boundary, locator excluded and counted, statement
+  part refused, out-of-scope overlap reported and not refused, public-excerpt exemption).
 
 ## Unreleased — BC-1: original Shen raw history (no runtime change)
 
