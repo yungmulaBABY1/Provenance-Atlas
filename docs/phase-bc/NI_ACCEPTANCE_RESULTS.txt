@@ -1,0 +1,61 @@
+BC-1 ACCEPTANCE RESULTS — NI-01 THROUGH NI-11c
+Operator-approved bounded scope. Phase A v3 remains the reviewed planning baseline.
+Python 3.11.18 recorded the receipt and executed the full local suite.
+378 tests OK, one existing private-source check skipped; 13 new BC-1 tests pass.
+22 verification commands returned their expected exit codes (one expected strict
+cross-interpreter mismatch and one expected retained-output import exit 1).
+No scientific validity claim or held-out validation is made.
+
+Criterion | Result | Evidence
+NI-01 | PASS | test_ni01; exact raw SHA256 e5914937...; four old zero rows/TOTAL retained.
+NI-02 | PASS | test_ni02; frozen 35 issues/11 rows; structure PASS/content FAIL;
+  historical-grammar caveat in context/RunManifest.input_context.
+NI-03 | PASS | test_ni03; works[]/sources[] identical; old 13 records unchanged;
+  +4 deduplicated records -> 17; two AuditRuns; six old findings remain quarantined.
+NI-04 a/c | PASS | test_ni04; bare old blob distinct from validation blob;
+  execution unverified; model/runner/exposure unknown; source NOT_RETRIEVED.
+NI-04 b | PASS | test_ni04b mutation VERIFIED + old blob -> UNDETERMINED.
+NI-05 | PASS | test_ni05; no new ReviewDecision; existing detached TARGET_MISMATCH unchanged.
+NI-06 | PASS | test_ni06; repeated append adds zero; changed shared ID conflicts
+  without changing the ledger export. No cross-resource atomicity claim.
+NI-07 | PASS | test_ni07 and content-replay-00..13 logs under Python 3.11.18;
+  7 import-loop bundles (was 6), 14 total current bundles (was 13).
+  Strict on recording 3.11.18 PASS; content on 3.12.16 PASS with reported delta;
+  strict on 3.12.16 expected exit 2. All previous receipt bytes remain unchanged.
+NI-08 | PASS | test_ni08; no new derived scientific score/network verdict;
+  native history stays attributed. Display assertions deferred to D/PG-VI.
+NI-09 | PASS | test_ni09; exact canonical round trip retains paper_clean=False.
+  No UI badge was implemented or claimed tested.
+NI-10 | PASS | protected-baseline.json verifies 667 pre-existing paths unchanged,
+  with README/CHANGELOG as the only permitted existing documentation changes.
+  New paths are restricted to the approved context, receipt, tests, docs/phase-bc.
+NI-11 A | PASS | test_ni11 and raw-cli-retention log; exit 1 with six bundle records,
+  files present, exact raw bytes; combined ledger +4. Preservation succeeded.
+NI-11 B | PASS | 0 findings/35 issues/modern syntax FAIL; not historical incompleteness.
+NI-11 C | PASS | producing-instrument compliance UNDETERMINED.
+NI-11 D | PASS | Python 3.11 content replay; same-environment strict replay.
+NI-11 E | PASS | CLI scientific_validation NOT_PERFORMED; no new scientific verdict.
+NI-11b | PASS | test_ni11b subcases: altered shared Work, wrong raw hash and output
+  collision each exit 2, same ledger export and output-file contents. Empty
+  directory can remain; later post-append I/O failure is a distinct documented risk.
+NI-11c | PASS | test_ni11c; repeated CLI import exit 1, zero ledger delta,
+  byte-identical manifest/records/output files.
+
+Logs and reconstruction
+Full test output: docs/phase-bc/logs/unit-tests-python311.txt.
+Command index/runtime: docs/phase-bc/verification-results.json.
+Observed five-axis report: docs/phase-bc/five-axes.json.
+Frozen diagnostics: docs/phase-bc/shen-aug10-native-expectations.json.
+All original protected Git blobs: docs/phase-bc/protected-baseline.json.
+Reproduce: python3.11 docs/phase-bc/verify_bc1.py --cross-python /path/to/python3.12
+A new interpreter version can produce a legitimate environment delta. The
+committed receipt records its exact environment; deterministic content replay is
+CI's cross-environment check. Neither level repeats the original model session.
+
+Enforcement scope
+New tests/atlas/test_shen_history.py and the non-historical-prefixed receipt are
+discovered by the existing, unchanged CI workflow. Actual remote CI status is
+reported with the draft PR, separately from these local logs. No CI steps were
+added for undispatched WS-02/WS-03 directories; those remain reviewer-run-only
+until a maintainer integrates their explicit commands. No claim that PG-VR or
+full Workbench acceptance is closed. Missing original specifications persist.

@@ -1,0 +1,28 @@
+{
+  "preservation": {
+    "exit": 1,
+    "records_in_bundle": 6,
+    "ledger_before": 13,
+    "ledger_after": 17,
+    "raw_sha256": "e59149379c92a44d84720a2f28d1ab8e5a3cc719e07e07ba16b3305d6cb691bb",
+    "files": [
+      "SHA256SUMS",
+      "manifest.json",
+      "records.jsonl"
+    ]
+  },
+  "grammar": {
+    "syntax": "FAIL",
+    "findings": 0,
+    "scorecard_rows": 11,
+    "issues": 35,
+    "checker_results": [
+      "STRUCTURAL_RESULT\tPASS",
+      "CONTENT_RESULT\tFAIL"
+    ]
+  },
+  "producing_instrument_compliance": "UNDETERMINED",
+  "replay": "new/current receipts content-replayed under recorded Python 3.11; strict checked separately",
+  "scientific_validation": "NOT_PERFORMED",
+  "review_count": 0
+}
