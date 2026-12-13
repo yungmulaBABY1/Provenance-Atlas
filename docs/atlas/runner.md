@@ -1,4 +1,4 @@
-# Plan-locked model runs (`atlas.runner`), stage 1
+# Plan-locked model runs (`atlas.runner`): plan, run, private anchor check
 
 The runner sends one declared packet to the Anthropic Messages API and records what came
 back. It replaces "open an incognito chat and paste the prompt" for stage-1 runs.
@@ -14,11 +14,26 @@ back. It replaces "open an incognito chat and paste the prompt" for stage-1 runs
    re-checks every input hash, sends one streamed request (no system prompt, no tools)
    and writes `output.md`, `thinking.txt` (if any) and `receipt.json` to `--out`.
    `--out` must be outside the repository, because the output quotes the source.
-4. **Record.** The output then goes through the existing extraction local and public
-   stages, like a chat run. Only the redacted output and the receipts are committed.
+4. **Check (automatic, private).** After a COMPLETE run, `run` performs the anchor check in
+   `--out` (skip with `--no-check`; rerun with `check-output <dir> --pdf <pdf>`). It reuses the
+   extraction local stage unchanged: the parser, the matcher against the PDF's `pdftotext`
+   extraction, the redaction, the readability gate and the source-overlap refusal. It writes
+   `check.json` always and, only on PASS, `anchor-verification.json` and `output-redacted.md`.
+   Every quote is withheld in the redacted copy. Nothing is written to the repository.
+   PASS means text matching only; it says nothing about whether any claim is correct.
+5. **Record.** A PASS output then goes through the extraction local and public stages in the
+   repository, like a chat run (still a manual step with a hand-written `context.json`). Only
+   the redacted output and the receipts are committed.
 
-Exit codes: `0` COMPLETE; `1` recorded but not complete (TRUNCATED, REFUSED,
-INCOMPLETE, HTTP_ERROR, NETWORK_ERROR); `2` refused before sending.
+Writing a plan for a new paper: `python -m atlas.runner plan --id <urn> --pdf <pdf>
+--run-prompt <repo path> --out <plan.json>`. Hashes come from the files; the instrument
+defaults to `prompts/1-claim-extraction.txt`; an existing plan file is never overwritten.
+
+Needs `pdftotext` (poppler-utils) for the check. The tool version is recorded in `check.json`.
+
+Exit codes: `0` COMPLETE (and check PASS when checked); `1` recorded but not complete
+(TRUNCATED, REFUSED, INCOMPLETE, HTTP_ERROR, NETWORK_ERROR) or the check refused the output;
+`2` refused before sending.
 
 ## What the receipt says, and what it does not
 
@@ -43,7 +58,9 @@ from the environment and never written; a receipt that would contain it is refus
 
 - `tests/atlas/runner/plans/s2-claim-map-api-1.json`: the S2 packet from chat run `:1`,
   for a chat-versus-API comparison on an identical packet. Not yet run.
-- Shen: to be added once run prompt v3 is on main.
+- `tests/atlas/runner/plans/shen-claim-map-api-1.json`: the Shen packet from chat run `:2`
+  (run prompt v3), for the same comparison and as the first end-to-end pipeline run.
+  Not yet run.
 
 ## Where runs happen
 
@@ -55,4 +72,6 @@ on a local machine and commit only the redacted files.
 
 One request per plan; stage 1 only; no parallel stages yet; Anthropic provider only.
 The fake-transport tests cover the request shape, streaming, retries, truncation and
-key handling; no live request has been made from this repository yet.
+key handling. The check is tested with a mocked extraction and, where `pdftotext` is
+installed, on a generated one-page PDF. No live request has been made from this
+repository yet. Recording a PASS run into the repository is not automated yet.

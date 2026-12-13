@@ -48,6 +48,32 @@ def validate(plan: dict) -> dict:
     return plan
 
 
+DEFAULT_INSTRUMENT = "prompts/1-claim-extraction.txt"
+
+
+def make_plan(root: Path, pdf_path: Path, *, plan_id: str, run_prompt: str, declared_at: str, declared_by: str,
+              instrument: str = DEFAULT_INSTRUMENT, purpose: str = "", model: str = "claude-opus-5-5",
+              max_tokens: int = 64000, effort: str | None = "medium") -> dict:
+    """Write down a claim-extraction plan for one PDF. Hashes come from the files, not from the caller."""
+    pdf = pdf_path.read_bytes()
+    if not pdf.startswith(b"%PDF-"):
+        raise ContractError("SOURCE_NOT_PDF")
+    inputs = {}
+    for key, rel in (("instrument", instrument), ("run_prompt", run_prompt)):
+        path = root / rel
+        if not path.resolve().is_relative_to(root.resolve()) or not path.is_file():
+            raise ContractError(f"INPUT_NOT_IN_REPOSITORY: {rel}")
+        inputs[key] = {"path": rel, "sha256": sha256(path.read_bytes()), "title": Path(rel).name}
+    inputs["source_pdf"] = {"sha256": sha256(pdf), "bytes": len(pdf), "title": pdf_path.name,
+                            "location": "PRIVATE: operator-held copy; not redistributed"}
+    plan = {"schema": PLAN_SCHEMA, "id": plan_id, "stage": "claim-extraction", "purpose": purpose,
+            "provider": "anthropic", "model": model, "anthropic_version": "2023-06-01",
+            "max_tokens": max_tokens, "effort": effort, "tools": [], "inputs": inputs,
+            "content_order": ["instrument", "source_pdf", "run_prompt"],
+            "declared_at": declared_at, "declared_by": declared_by}
+    return validate(plan)
+
+
 def load(path: Path) -> tuple[dict, bytes]:
     data = path.read_bytes()
     return validate(load_json(data)), data
