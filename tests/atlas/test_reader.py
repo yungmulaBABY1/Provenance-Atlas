@@ -1,0 +1,111 @@
+"""The reader must exercise real content replay, even during check."""
+import tempfile
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+from unittest.mock import patch
+
+from atlas.contract import ContractError, sha256
+from atlas.reader.__main__ import OUT, ROOT, render, run
+from atlas.reader.receipts import REVISION
+from atlas.reader.render import record_key
+from atlas.view.audit import load_bundle
+
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = []
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        fields = dict(attrs)
+        if "id" in fields:
+            self.ids.append(fields["id"])
+        if "href" in fields:
+            self.links.append(fields["href"])
+
+
+class ReaderTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pages = render(ROOT)
+
+    def test_deterministic(self):
+        self.assertEqual(self.pages, render(ROOT))
+        for page in self.pages.values():
+            self.assertNotIn(b"GENERATED - PROVISIONAL", page)
+            self.assertNotIn(b"/stoken/", page.lower())
+
+    def test_offline_navigation(self):
+        for name, page in self.pages.items():
+            parser = Links()
+            parser.feed(page.decode())
+            self.assertEqual(len(parser.ids), len(set(parser.ids)), name)
+            for href in parser.links:
+                if href.startswith("#"):
+                    self.assertIn(href[1:], parser.ids)
+                else:
+                    self.assertIn((Path(name).parent / href).as_posix(), self.pages)
+
+    def test_stale_missing_extra_output_and_no_repair(self):
+        with tempfile.TemporaryDirectory() as tmp, patch("atlas.reader.__main__.render", return_value=self.pages):
+            root = Path(tmp)
+            run("build", root)
+            run("check", root)
+            path = root / OUT / "power-posing/index.html"
+            old = path.read_bytes()
+            path.write_bytes(old + b" ")
+            with self.assertRaisesRegex(ContractError, "STALE_READER"):
+                run("check", root)
+            self.assertEqual(path.read_bytes(), old + b" ")
+            path.unlink()
+            with self.assertRaisesRegex(ContractError, "STALE_READER"):
+                run("check", root)
+            path.write_bytes(old)
+            (root / OUT / "old.html").touch()
+            with self.assertRaisesRegex(ContractError, "STALE_READER"):
+                run("check", root)
+
+    def refuse_changed_receipt(self, path):
+        read = Path.read_bytes
+        target = ROOT / path / "records.jsonl"
+
+        def corrupt(p):
+            data = read(p)
+            return data.replace(b'"id":"', b'"id":"changed-', 1) if p == target else data
+
+        with patch.object(Path, "read_bytes", corrupt):
+            with self.assertRaisesRegex(ContractError, "NOT_VERIFIED"):
+                render(ROOT)
+
+    def test_corrupt_question_and_ajr_refused(self):
+        for path in ("tests/atlas/question/power-posing/receipt", "tests/atlas/challenge/ajr2001/receipt"):
+            with self.subTest(path=path):
+                self.refuse_changed_receipt(path)
+
+    def test_power_traceability(self):
+        page = self.pages["power-posing/index.html"].decode()
+        self.assertIn(REVISION, page)
+        for path in ("tests/atlas/receipts/power-sources-reviewed",
+                     "tests/atlas/claims/receipts/power-posing-reviewed",
+                     "tests/atlas/extraction/s2-run1/receipt",
+                     "tests/atlas/question/power-posing/receipt"):
+            manifest, data, rows = load_bundle(ROOT / path)
+            self.assertIn(sha256(manifest), page)
+            self.assertIn(sha256(data), page)
+            for row, line in zip(rows, data.splitlines(), strict=True):
+                self.assertIn('id="' + record_key(row["id"]) + '"', page)
+                self.assertIn(sha256(line), page)
+        self.assertEqual(page.count('id="r-'), 139)
+        for state in ("QUARANTINED", "UNREVIEWED", "UNADJUDICATED", "NOT_CONFIRMED",
+                      "INELIGIBLE_MISSING_EVIDENCE", "NORMALIZED_MATCH_ONLY", "MISMATCH",
+                      "IMPORTED_UNVERIFIED", "NOT_ESTABLISHED_FOR_THIS_ARTIFACT"):
+            self.assertIn(state, page)
+
+    def test_ajr_dissent_and_withholding(self):
+        page = self.pages["ajr2001/index.html"].decode()
+        self.assertEqual(page.count('id="r-'), 145)
+        for state in ("CANNOT_DETERMINE", "CONDITION_MET_WITH_QUALIFICATION", "disputed",
+                      "SELF_REPORTED_NOT_INDEPENDENTLY_VERIFIED", "Withheld here", "PASS-WITH-REVIEW"):
+            self.assertIn(state, page)

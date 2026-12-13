@@ -116,3 +116,5 @@ jobs:
       # Every committed page (docs/atlas/views/views.json) must be a fresh render of verified records.
       - name: Reader views are current
         run: python -m atlas.view check-all
+      - name: Offline Research Atlas reader is current
+        run: python -m atlas.reader check
