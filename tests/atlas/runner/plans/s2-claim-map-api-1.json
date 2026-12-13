@@ -1,0 +1,42 @@
+{
+ "schema": "atlas-run-plan/0.1",
+ "id": "urn:atlas:runplan:s2-claim-map-api:1",
+ "stage": "claim-extraction",
+ "purpose": "API re-run of the S2 claim-extraction packet (same instrument, run prompt and PDF as chat run :1), for a chat-versus-API comparison on an identical packet.",
+ "provider": "anthropic",
+ "model": "claude-opus-5-5",
+ "anthropic_version": "2023-06-01",
+ "max_tokens": 64000,
+ "effort": "medium",
+ "tools": [],
+ "inputs": {
+  "instrument": {
+   "path": "prompts/1-claim-extraction.txt",
+   "sha256": "656b11c301931726a5435b231774f40797a10fd0cab950224616fc18951c035f",
+   "title": "1-claim-extraction.txt"
+  },
+  "run_prompt": {
+   "path": "tests/atlas/extraction/s2-run1/run-prompt.txt",
+   "sha256": "182ffff47e5cad9fdc7b9ed1a282d7bd0809d01c9730e31c8ba7846d5d8ae57d",
+   "title": "run prompt v1"
+  },
+  "source_pdf": {
+   "sha256": "4ae91126e56da19721f44c6942a536e3c2dcb22fe3a23de727f788afeb481369",
+   "bytes": 374723,
+   "title": "ranehill.pdf",
+   "location": "PRIVATE: operator-held copy recorded in tests/atlas/sources/power-posing/SOURCES.json (S2)"
+  }
+ },
+ "content_order": [
+  "instrument",
+  "source_pdf",
+  "run_prompt"
+ ],
+ "departures_from_chat_run": [
+  "No claude.ai system prompt (the chat run had one).",
+  "Model, max_tokens and effort fixed by this plan; the chat run used the app's defaults.",
+  "No web search is available to the model (tools: []); the chat run could not disable it."
+ ],
+ "declared_at": "2026-12-12T23:59:00Z",
+ "declared_by": "Claude (Anthropic), recording for the repository owner; not yet run"
+}

@@ -1,0 +1,42 @@
+{
+ "schema": "atlas-run-plan/0.1",
+ "id": "urn:atlas:runplan:shen-claim-map-api:1",
+ "stage": "claim-extraction",
+ "purpose": "API run of the Shen claim-extraction packet (same instrument, run prompt v3 and PDF as chat run :2), for a chat-versus-API comparison and as the first end-to-end pipeline run.",
+ "provider": "anthropic",
+ "model": "claude-opus-5-5",
+ "anthropic_version": "2023-06-01",
+ "max_tokens": 64000,
+ "effort": "medium",
+ "tools": [],
+ "inputs": {
+  "instrument": {
+   "path": "prompts/1-claim-extraction.txt",
+   "sha256": "656b11c301931726a5435b231774f40797a10fd0cab950224616fc18951c035f",
+   "title": "1-claim-extraction.txt"
+  },
+  "run_prompt": {
+   "path": "tests/atlas/extraction/shen-run1/run-prompt-v3.txt",
+   "sha256": "33cbc1599896ebcc886cfb5cbdc4b97cb39eb5402e5e892ebd9be8161e5f56eb",
+   "title": "run prompt v3"
+  },
+  "source_pdf": {
+   "sha256": "fe10e433b69314c92168653ae94cf8a8222d30bf37669037644d5f98640b8b78",
+   "bytes": 248694,
+   "title": "jjcmcom0312.pdf",
+   "location": "PRIVATE: operator-held copy recorded in tests/atlas/sources/shen/SOURCES.json (SHEN)"
+  }
+ },
+ "content_order": [
+  "instrument",
+  "source_pdf",
+  "run_prompt"
+ ],
+ "departures_from_chat_run": [
+  "No claude.ai system prompt (the chat run had one).",
+  "Model, max_tokens and effort fixed by this plan; the chat run used the app's defaults.",
+  "No web search is available to the model (tools: []); the chat run could not disable it."
+ ],
+ "declared_at": "2026-12-13T01:20:00Z",
+ "declared_by": "Claude (Anthropic), recording for the repository owner; not yet run"
+}
