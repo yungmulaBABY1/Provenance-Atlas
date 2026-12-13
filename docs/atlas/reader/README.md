@@ -45,3 +45,11 @@ retain their original scope. No ranking or vote aggregation is performed.
 Start at docs/atlas/reader/index.html. Keep the generated directories together
 to navigate between investigations. The Browse filter runs entirely locally.
 Individual pages also work alone apart from the return link to Browse.
+
+Shen uses the extraction verifier directly. The directory is shen-run1,
+but the operative record is run :2. The claim map retains the producer's
+native labels. Embedded quotations in its table are suppressed. The reader
+checks each withheld anchor against the hash in the pinned redaction and
+does not expose diagnostics. Non-quote anchors retain NOT_APPLICABLE.
+There is no evidence-check record in this run. No new audit, downstream
+coverage, or policy assessment is implied.

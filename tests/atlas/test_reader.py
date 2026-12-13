@@ -146,3 +146,43 @@ class BrowseTests(unittest.TestCase):
         self.assertIn("Power posing", index)
         for html in files.values():
             self.assertIn(b'href="../index.html"', html)
+
+
+class ShenTests(unittest.TestCase):
+    def test_every_anchor_state_and_withholding(self):
+        from collections import Counter
+        from atlas.reader.shen import DIRECTORY
+        data = render(ROOT)["shen/index.html"].decode()
+        _, _, rows = load_bundle(ROOT / DIRECTORY)
+        anchors = [a for a in rows if a["type"] == "SourceAnchor"]
+        self.assertEqual(len(anchors), 106)
+        quotes = Counter()
+        for a in anchors:
+            body = data.split(f'id="{a["anchor_id"]}"', 1)[1].split("</article>", 1)[0]
+            state = a["verification"]["state"]
+            self.assertIn(f'<span class="badge">{state}</span>', body)
+            if a["kind"] == "QUOTE":
+                quotes[state] += 1
+                self.assertIn("Quote withheld", body)
+                self.assertIn(a["verification"]["quote_sha256"], body)
+            else:
+                self.assertNotIn("Quote withheld", body)
+        self.assertEqual(quotes, {"MATCH": 10, "NORMALIZED_MATCH_ONLY": 53, "MISMATCH": 14})
+        self.assertEqual(data.count('id="field-'), 7)
+        self.assertNotIn("<blockquote", data)
+        self.assertNotIn("diagnostic", data.lower())
+        self.assertIn("INSTRUMENT VERSION UNVERIFIED", data)
+        self.assertIn("urn:atlas:extraction:shen-claim-map:2", data)
+        self.assertNotIn("urn:atlas:extraction:shen-claim-map:1", data)
+        self.assertIn("[quotation omitted]", data)
+
+    def test_modified_redaction_is_refused(self):
+        read = Path.read_bytes
+
+        def changed(p):
+            data = read(p)
+            return data + b" " if p.name == "output-redacted.md" and p.parent.name == "shen-run1" else data
+
+        with patch.object(Path, "read_bytes", changed):
+            with self.assertRaises(ContractError):
+                render(ROOT)

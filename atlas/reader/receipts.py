@@ -9,6 +9,7 @@ from ..view.pages import render_all
 # Bind it to the complete path/hash set. Never claim an old revision on new bytes.
 REVISION = "8ad5c125e2e83e1e93288d5960fc81b70726b228"
 PINS = {
+    "shen": "d8fb0d5902436affe6449713f4b10daf304cd11816f2edf99caefaaf1b648023",
     "power-posing": "9087270662e3b9d27d9353d9c6f229b5651d88015c470764f7f589e75101ce34",
     "ajr2001": "5f533e8c3d742bd8cb9c04d45c9bdc4d300b5e2ea3f6a2944be08ad8ab264f78",
 }
