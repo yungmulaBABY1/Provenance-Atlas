@@ -61,11 +61,11 @@
       {
         "manifest": {
           "path": "tests/atlas/extraction/s2-run1/receipt/manifest.json",
-          "sha256": "fa133a218f53e0c8d12bc8868173459626aa7401ac833a2e9a60560aa373dc4c"
+          "sha256": "89f67491a023b9c1cb4994b0ddb01d238628136c1a574b64376194dfdc59b857"
         },
         "records": {
           "path": "tests/atlas/extraction/s2-run1/receipt/records.jsonl",
-          "sha256": "2774dc55dbb73f0e6426418af5f3e27d471300940f37637bc280f9cb17aa802e"
+          "sha256": "4f4c1363f12635606999918296f96837dc6c92545131868fb3111663e575713e"
         }
       }
     ]
