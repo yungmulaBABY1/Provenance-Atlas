@@ -181,6 +181,21 @@ def comparison(rid: str, a: dict, b: dict, name: str) -> dict:
                   basis=f"DETERMINISTIC_TEXT_COMPARISON; {NORMALIZER}; no semantic judgment", refs=[rid, a["id"], b["id"]])
 
 
+ABSENT_LINKS = {"import_bundle": "NOT_LINKED", "provisional_map_bundle": "NOT_APPLICABLE"}
+
+
+def declared_absent(decl, status: str, where: str) -> bool:
+    """True when a link or check is declared absent as exactly {"status": <status>, "reason": <text>}."""
+    if not isinstance(decl, dict):
+        raise ContractError(f"INVALID_CONTRACT: {where}: declare the bundle or {{'status': '{status}', 'reason': ...}}")
+    if "status" not in decl:
+        return False
+    if set(decl) != {"status", "reason"} or decl["status"] != status \
+            or not isinstance(decl["reason"], str) or not decl["reason"].strip():
+        raise ContractError(f"INVALID_ABSENCE: {where}: only {{'status': '{status}', 'reason': <non-empty text>}} is accepted")
+    return True
+
+
 def build(context: dict, root: Path) -> dict:
     require(context, {"schema_version": str, "run": dict, "source": dict, "output": dict, "local": dict,
                       "public": dict, "links": dict, "evidence_check": dict}, "context")
@@ -196,15 +211,23 @@ def build(context: dict, root: Path) -> dict:
     redacted_sha = context["public"]["redacted_output"]["sha256"]
 
     # Linked bundles: the reviewed import (passages, reviews) and the provisional map.
+    # A run may declare either link absent ({"status": "NOT_LINKED" | "NOT_APPLICABLE", "reason": ...});
+    # the declaration is kept in the manifest's input_context and no link record is produced.
     links = context["links"]
-    dep = claimlink.load_dependency({"dependency": links["import_bundle"]}, root)
-    prov_bytes = read_artifact(root, links["provisional_map_bundle"]["records"])
-    read_artifact(root, links["provisional_map_bundle"]["manifest"])
-    prov = [load_json(line) for line in prov_bytes.splitlines() if line.strip()]
-    try:
-        claimlink.validate(prov, set(dep["by_id"]))
-    except ContractError as exc:
-        raise ContractError(f"PROVISIONAL_MAP_BUNDLE_INVALID: {exc}") from exc
+    absent = {key: declared_absent(links.get(key), status, f"links.{key}") for key, status in ABSENT_LINKS.items()}
+    if absent["import_bundle"] and not absent["provisional_map_bundle"]:
+        raise ContractError("INVALID_CONTRACT: a provisional map bundle needs the import bundle it pins")
+    dep = ({"records": [], "by_id": {}, "run": None, "inputs": []} if absent["import_bundle"]
+           else claimlink.load_dependency({"dependency": links["import_bundle"]}, root))
+    prov_bytes, prov = b"", []
+    if not absent["provisional_map_bundle"]:
+        prov_bytes = read_artifact(root, links["provisional_map_bundle"]["records"])
+        read_artifact(root, links["provisional_map_bundle"]["manifest"])
+        prov = [load_json(line) for line in prov_bytes.splitlines() if line.strip()]
+        try:
+            claimlink.validate(prov, set(dep["by_id"]))
+        except ContractError as exc:
+            raise ContractError(f"PROVISIONAL_MAP_BUNDLE_INVALID: {exc}") from exc
     prov_by_id = {r["id"]: r for r in prov}
     external = set(dep["by_id"]) | set(prov_by_id)
 
@@ -259,11 +282,11 @@ def build(context: dict, root: Path) -> dict:
             refs=[rid]))
 
     # Passage links: anchors inside packet excerpts that imported passages and reviews are bound to.
-    imported_run = links["import_bundle"]["audit_run_id"]
+    imported_run = None if absent["import_bundle"] else links["import_bundle"]["audit_run_id"]
     reviews = [r for r in dep["records"] if r["type"] == "ReviewDecision" and r.get("target_binding") == "MATCH"
                and r["id"].startswith(f"{imported_run}/review/")]
     link_count = 0
-    for entry in av["anchors"]:
+    for entry in (av["anchors"] if imported_run else []):
         for excerpt_id in entry["within_public_excerpts"]:
             passage_id = f"{imported_run}/passage/{excerpt_id}"
             if passage_id not in dep["by_id"]:
@@ -291,9 +314,9 @@ def build(context: dict, root: Path) -> dict:
     # The historical provisional map is kept as it is and compared, not merged.
     old_f6 = next((r for r in prov if r["type"] == "ClaimStatement" and r["role"] == "MAP_FIELD_6"
                    and r["field_status"] == "USABLE"), None)
-    old_run = next(r for r in prov if r["type"] == "ClaimLinkRun")
-    old_target = dep["run"]["target_work_id"]
     if designated and old_f6:
+        old_run = next(r for r in prov if r["type"] == "ClaimLinkRun")
+        old_target = dep["run"]["target_work_id"]
         text_cmp = claimlink.compare({"exact_text": designated["text"], "normalized_text": designated["normalized_text"]},
                                      old_f6)
         same_work = context["source"]["work_id"] == old_target
@@ -308,23 +331,25 @@ def build(context: dict, root: Path) -> dict:
                             "producer": "citation-network degraded standalone fallback"},
             refs=[rid, designated["id"], old_f6["id"], old_run["id"]]))
 
-    # The declared evidence check.
+    # The declared evidence check, or a declaration that it was not run: {"status": "NOT_RUN", "reason": ...}.
     check_decl = context["evidence_check"]
-    evidence = next(e for e in context["public"]["evidence_excerpts"] if e["anchor_id"] == check_decl["evidence_anchor_id"])
-    excerpt_text = public["excerpt_texts"][f"evidence:{check_decl['evidence_anchor_id']}"][1]
-    clause_at = normalize(excerpt_text).find(check_decl["source_clause_from"])
-    if clause_at < 0 or not designated:
-        raise ContractError("EVIDENCE_CHECK_INPUT_UNAVAILABLE")
-    clause = normalize(excerpt_text)[clause_at:]
-    result = stats.check(designated["text"], clause)
-    records.append(record(
-        "EvidenceCheck", f"{rid}/evidence-check/1", extraction_run_id=rid, check=result["check"],
-        target_statement_id=designated["id"],
-        evidence={"anchor": anchor_ids[check_decl["evidence_anchor_id"]], "excerpt": evidence,
-                  "source_clause": clause, "clause_rule": f"normalized excerpt from {check_decl['source_clause_from']!r} to its end"},
-        result=result["result"], detail={k: v for k, v in result.items() if k not in ("check", "result", "scope")},
-        scope=result["scope"], declared_reason=check_decl["why_this_check"],
-        refs=[rid, designated["id"], anchor_ids[check_decl["evidence_anchor_id"]]]))
+    check_run = not declared_absent(check_decl, "NOT_RUN", "evidence_check")
+    if check_run:
+        evidence = next(e for e in context["public"]["evidence_excerpts"] if e["anchor_id"] == check_decl["evidence_anchor_id"])
+        excerpt_text = public["excerpt_texts"][f"evidence:{check_decl['evidence_anchor_id']}"][1]
+        clause_at = normalize(excerpt_text).find(check_decl["source_clause_from"])
+        if clause_at < 0 or not designated:
+            raise ContractError("EVIDENCE_CHECK_INPUT_UNAVAILABLE")
+        clause = normalize(excerpt_text)[clause_at:]
+        result = stats.check(designated["text"], clause)
+        records.append(record(
+            "EvidenceCheck", f"{rid}/evidence-check/1", extraction_run_id=rid, check=result["check"],
+            target_statement_id=designated["id"],
+            evidence={"anchor": anchor_ids[check_decl["evidence_anchor_id"]], "excerpt": evidence,
+                      "source_clause": clause, "clause_rule": f"normalized excerpt from {check_decl['source_clause_from']!r} to its end"},
+            result=result["result"], detail={k: v for k, v in result.items() if k not in ("check", "result", "scope")},
+            scope=result["scope"], declared_reason=check_decl["why_this_check"],
+            refs=[rid, designated["id"], anchor_ids[check_decl["evidence_anchor_id"]]]))
 
     states = {}
     for entry in av["anchors"]:
@@ -344,7 +369,7 @@ def build(context: dict, root: Path) -> dict:
                 "published_verbatim": sum(1 for e in av["anchors"] if e["published_verbatim"]),
                 "published_quotes_rechecked_in_build": public["published_quotes_rechecked"],
                 "passage_links": link_count},
-        refs=[f"{rid}/claim-map", f"{rid}/evidence-check/1"]))
+        refs=[f"{rid}/claim-map", *([f"{rid}/evidence-check/1"] if check_run else [])]))
 
     shared = {name: sha256((PACKAGE.parent / name).read_bytes()) for name in SHARED_MODULES}
     own = {p.name: sha256(p.read_bytes()) for p in sorted(PACKAGE.glob("*.py"))}
@@ -355,7 +380,8 @@ def build(context: dict, root: Path) -> dict:
                   "parser": parsed["parser"]},
         input_context=context,
         declared_input_receipts=[*method_inputs, *public["inputs"], *dep["inputs"],
-                                 {**links["provisional_map_bundle"]["records"], "bytes": len(prov_bytes)}],
+                                 *([] if absent["provisional_map_bundle"]
+                                   else [{**links["provisional_map_bundle"]["records"], "bytes": len(prov_bytes)}])],
         environment={"implementation": platform.python_implementation(), "python": platform.python_version(),
                      "unicode": unicodedata.unidata_version},
         execution={"models_invoked": [], "network": "NOT_USED", "source_pdf": "NOT_READ_IN_THIS_STAGE",
