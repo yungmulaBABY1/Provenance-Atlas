@@ -378,5 +378,286 @@ class LocalStageTests(unittest.TestCase):
         self.assertEqual(result["local_verify"], "PASS")
 
 
+
+# ---------------------------------------------------------------------------
+# Optional links / evidence check (handoff section 6) and the local-stage gate
+# (handoff Amendment 2), with the S2 regeneration check (Amendment 1).
+
+SHEN = ROOT / "tests/atlas/extraction/shen-run1"
+SHEN_CONTEXT = json.loads((SHEN / "context.json").read_text(encoding="utf-8"))
+HISTORICAL_S2 = RUN / "historical-6c615bc"
+
+
+class OptionalLinksTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.bundle = build(copy.deepcopy(SHEN_CONTEXT), ROOT)
+
+    def test_shen_receipt_replays_at_content_level(self):
+        receipt = SHEN / "receipt"
+        result = replay((receipt / "manifest.json").read_bytes(), (receipt / "records.jsonl").read_bytes(),
+                        ROOT, "content")
+        self.assertEqual(result["replay"], "PASS")
+
+    def test_declared_absences_produce_no_link_or_check_records(self):
+        for kind in ("PassageLink", "CrossMapAlignment", "EvidenceCheck"):
+            self.assertEqual(of_type(self.bundle, kind), [], kind)
+        run = one(self.bundle, "ExtractionRun")
+        self.assertEqual(run["refs"], [f"{run['id']}/claim-map"])
+        self.assertEqual(run["counts"]["passage_links"], 0)
+        context = self.bundle["manifest"]["input_context"]
+        self.assertEqual({k: v["status"] for k, v in context["links"].items()},
+                         {"import_bundle": "NOT_LINKED", "provisional_map_bundle": "NOT_APPLICABLE"})
+        self.assertEqual(context["evidence_check"]["status"], "NOT_RUN")
+        declared = [r["path"] for r in self.bundle["manifest"]["declared_input_receipts"]]
+        self.assertFalse(any("receipts/" in p or "claims/" in p for p in declared), declared)
+        self.assertEqual(self.bundle["external_ids"], set())
+
+    def test_shen_field_6_has_no_statistic_the_check_can_use(self):
+        designated = next(r for r in of_type(self.bundle, "FieldStatement") if r["role"] == "FIELD_6_SECTION")
+        found = {k for k, v in stats.extract(designated["text"]).items() if v["status"] == "FOUND"}
+        self.assertNotIn("t", found)
+        self.assertNotIn("ci", found)
+
+    def bad(self, change, pattern, base=None):
+        ctx = copy.deepcopy(base or SHEN_CONTEXT)
+        change(ctx)
+        with self.assertRaisesRegex(ContractError, pattern):
+            build(ctx, ROOT)
+
+    def test_absence_must_be_declared_exactly(self):
+        self.bad(lambda c: c["links"].pop("import_bundle"), "INVALID_CONTRACT")
+        self.bad(lambda c: c["links"]["import_bundle"].update(status="NOT_APPLICABLE"), "INVALID_ABSENCE")
+        self.bad(lambda c: c["links"]["provisional_map_bundle"].update(status="NOT_LINKED"), "INVALID_ABSENCE")
+        self.bad(lambda c: c["links"]["import_bundle"].update(reason="  "), "INVALID_ABSENCE")
+        self.bad(lambda c: c["links"]["import_bundle"].update(extra="x"), "INVALID_ABSENCE")
+        self.bad(lambda c: c["evidence_check"].pop("reason"), "INVALID_ABSENCE")
+        self.bad(lambda c: c["evidence_check"].update(status="SKIPPED"), "INVALID_ABSENCE")
+
+    def test_provisional_map_without_its_import_is_rejected(self):
+        def change(c):
+            c["links"]["import_bundle"] = {"status": "NOT_LINKED", "reason": "test"}
+        self.bad(change, "needs the import bundle", base=CONTEXT)
+
+    def test_s2_check_declared_not_run_drops_only_the_check(self):
+        ctx = copy.deepcopy(CONTEXT)
+        ctx["evidence_check"] = {"status": "NOT_RUN", "reason": "test"}
+        bundle = build(ctx, ROOT)
+        self.assertEqual(of_type(bundle, "EvidenceCheck"), [])
+        self.assertEqual(len(of_type(bundle, "CrossMapAlignment")), 1)
+        self.assertEqual(len(of_type(bundle, "PassageLink")), len(of_type(self.s2, "PassageLink")))
+        self.assertGreater(len(of_type(bundle, "PassageLink")), 0)
+
+    @property
+    def s2(self):
+        return build(copy.deepcopy(CONTEXT), ROOT)
+
+
+class S2RegenerationTests(unittest.TestCase):
+    """Amendment 1: the S2 receipt was regenerated; only the manifest's code hashes may differ."""
+
+    def lines(self, directory):
+        return {load_json(l)["id"]: l for l in (directory / "records.jsonl").read_bytes().splitlines() if l.strip()}
+
+    def test_only_manifest_code_hashes_differ_from_the_historical_copy(self):
+        old, new = self.lines(HISTORICAL_S2), self.lines(RECEIPT)
+        self.assertEqual(old.keys(), new.keys())
+        manifest_id = f"{RID}/manifest"
+        self.assertEqual([i for i in old if old[i] != new[i]], [manifest_id])
+        for path in (None, "manifest.json"):
+            a = load_json(old[manifest_id]) if path is None else load_json((HISTORICAL_S2 / path).read_bytes())
+            b = load_json(new[manifest_id]) if path is None else load_json((RECEIPT / path).read_bytes())
+            self.assertNotEqual(a["executor"]["code_sha256"], b["executor"]["code_sha256"])
+            a["executor"].pop("code_sha256")
+            b["executor"].pop("code_sha256")
+            self.assertEqual(a, b)
+
+    def test_historical_copy_is_outside_the_ci_receipt_glob(self):
+        self.assertNotEqual(HISTORICAL_S2.name, "receipt")
+        self.assertTrue((HISTORICAL_S2 / "manifest.json").is_file())
+
+
+RUN1_STYLE = ("=================================================================\nSOURCE ANCHORS\n"
+              "=================================================================\n\n"
+              "1.  Data source: p.5, Data\n    \"A quoted passage of the paper.\"\n")
+MARKDOWN_STYLE = ("## SOURCE ANCHORS\n\n**A1.1** · A statement · p. 1, Intro\n"
+                  "> A quoted passage of the paper.\n\n## READ RECORD\n\nnone\n")
+
+
+def produced_for(text, redact=True):
+    parsed = output.parse(text)
+    anchors_ = [{"id": a["id"]} for a in parsed["anchors"]]
+    redacted = output.redact(text, set()) if redact else text
+    return {"anchor_verification": (canonical({"anchors": anchors_}) + "\n").encode("utf-8"),
+            "redacted_output": redacted.encode("utf-8"), "evidence_files": {}}
+
+
+class LocalGateTests(unittest.TestCase):
+    def setUp(self):
+        from atlas.extraction.__main__ import check_local_gate
+        self.gate = check_local_gate
+
+    def test_run_1_style_output_is_refused(self):
+        with self.assertRaisesRegex(ContractError, "SOURCE_ANCHORS_MISSING, ZERO_ANCHORS, REDACTED_EQUALS_FULL"):
+            self.gate(RUN1_STYLE.encode("utf-8"), produced_for(RUN1_STYLE))
+
+    def test_markdown_anchor_output_passes(self):
+        self.gate(MARKDOWN_STYLE.encode("utf-8"), produced_for(MARKDOWN_STYLE))
+
+    def test_unredacted_output_is_refused_even_with_anchors(self):
+        with self.assertRaisesRegex(ContractError, "REDACTED_EQUALS_FULL"):
+            self.gate(MARKDOWN_STYLE.encode("utf-8"), produced_for(MARKDOWN_STYLE, redact=False))
+
+    def test_zero_anchors_is_refused(self):
+        text = "## SOURCE ANCHORS\n\nNo entries.\n"
+        with self.assertRaisesRegex(ContractError, "ZERO_ANCHORS"):
+            self.gate(text.encode("utf-8"), produced_for(text))
+
+    def test_cli_refuses_run_1_style_before_writing_or_comparing(self):
+        from unittest import mock
+        from atlas.extraction import __main__ as cli
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            ctx_path, out_path = root / "context.json", root / "full-output.md"
+            ctx_path.write_text(json.dumps(SHEN_CONTEXT), encoding="utf-8")
+            out_path.write_text(RUN1_STYLE, encoding="utf-8")
+            for command in ("local", "local-verify"):
+                with mock.patch.object(local, "produce", return_value=produced_for(RUN1_STYLE)), \
+                        mock.patch.object(local, "write") as write, mock.patch.object(local, "verify") as verify:
+                    code = cli.main([command, str(ctx_path), "--output", str(out_path), "--pdf", str(out_path),
+                                     "--root", str(root)])
+                self.assertEqual(code, 2, command)
+                write.assert_not_called()
+                verify.assert_not_called()
+            self.assertEqual(sorted(p.name for p in root.iterdir()), ["context.json", "full-output.md"])
+
+
+class SourceOverlapTests(unittest.TestCase):
+    """Scoped refusal: block quotes and SOURCE ANCHORS lines (locator excluded); the rest is metrics."""
+
+    SRC = ("Mu lambda sigma tau upsilon phi chi psi omega alpha beta gamma delta epsilon zeta eta theta iota kappa "
+           "nu xi omicron pi rho 0123456789 end of the invented source text.")
+    EXTRACTION = "Preamble that is not copied. " + SRC + "\n\fAnother page entirely different."
+
+    def overlap(self, redacted, excerpts=()):
+        from atlas.extraction.__main__ import source_overlap
+        return source_overlap(redacted, self.EXTRACTION, list(excerpts))
+
+    def section(self, *lines):
+        return "## ANALYSIS\n\nplain\n\n## SOURCE ANCHORS\n\n" + "\n".join(lines) + "\n\n## READ RECORD\n"
+
+    def test_block_quote_boundary_59_and_60(self):
+        for n, refused in ((59, False), (60, True)):
+            with self.subTest(n=n):
+                result = self.overlap(self.section("> Z" + self.SRC[:n] + "Y"))
+                self.assertEqual(len(result["in_scope"]), 1 if refused else 0)
+                if refused:
+                    self.assertEqual((result["in_scope"][0]["chars"], result["in_scope"][0]["where"]),
+                                     (60, "SOURCE_ANCHORS"))
+
+    def test_block_quote_outside_the_section_is_still_in_scope(self):
+        result = self.overlap("## ANALYSIS\n\n> Z" + self.SRC[:80] + "Y\n")
+        self.assertEqual([(s["where"], s["chars"]) for s in result["in_scope"]], [("BLOCK_QUOTE", 80)])
+
+    def test_marker_and_whitespace_normalisation(self):
+        wrapped = self.SRC[:70].replace(" ", "  \t ", 20)
+        self.assertEqual(self.overlap(self.section("> Z" + wrapped + "Y"))["in_scope"][0]["chars"], 70)
+        self.assertEqual(self.overlap(self.section("> " + self.SRC[:59]))["in_scope"], [])
+
+    def test_statement_part_of_a_head_line_is_refused(self):
+        result = self.overlap(self.section("**A1.1** · Z" + self.SRC[:60] + "Y · p. 3, Intro"))
+        self.assertEqual(len(result["in_scope"]), 1)
+        self.assertEqual(result["locators"]["count"], 0)
+
+    def test_locator_is_excluded_and_recorded_as_a_metric(self):
+        for n, count in ((59, 0), (60, 1), (75, 1)):
+            with self.subTest(n=n):
+                result = self.overlap(self.section(f"**A1.1** · short statement · p. 3, Z{self.SRC[:n]}Y"))
+                self.assertEqual(result["in_scope"], [])
+                self.assertEqual(result["locators"]["count"], count)
+                self.assertEqual(result["locators"]["longest"], n if count else 0)
+        self.assertEqual(self.overlap(self.section("**A1.1** · s · p. 3, " + self.SRC[:75]))["outside_scope"]["count"], 0)
+
+    def test_only_the_parsed_locator_is_excluded(self):
+        # the last part is not a page locator, so the parser has no locator and nothing is stripped
+        result = self.overlap(self.section("**A1.1** · short statement · Z" + self.SRC[:70] + "Y"))
+        self.assertEqual(len(result["in_scope"]), 1)
+        # a locator that is not last is not stripped either
+        result = self.overlap(self.section("**A1.1** · p. 3, Z" + self.SRC[:70] + "Y · see A1.2"))
+        self.assertEqual(len(result["in_scope"]), 1)
+
+    def test_public_excerpt_excuses_a_quote_but_not_other_text(self):
+        excerpt = self.SRC[:100]
+        self.assertEqual(self.overlap(self.section("> " + self.SRC[10:90]), [excerpt])["in_scope"], [])
+        self.assertEqual(len(self.overlap(self.section("> " + self.SRC[10:90]))["in_scope"]), 1)
+
+    def test_other_overlap_is_a_metric_not_a_refusal(self):
+        redacted = ("## ANALYSIS\n\nThe paper says: Z" + self.SRC[:70] + "Y and also\nW" + self.SRC[40:130] + "V.\n\n"
+                    "## SOURCE ANCHORS\n\n**A1.1** · fine · p. 1, Intro\n> [QUOTE WITHHELD: source-light; sha256 "
+                    + "0" * 64 + "; 10 chars]\n")
+        result = self.overlap(redacted)
+        self.assertEqual(result["in_scope"], [])
+        # the two lines are one stretch, joined by a space; the copied runs are 70 and 90 characters
+        self.assertEqual(result["outside_scope"], {"count": 2, "total_chars": 160, "longest": 90})
+        self.assertEqual(result["locators"], {"count": 0, "total_chars": 0, "longest": 0})
+
+    def run_cli(self, command, redacted):
+        from unittest import mock
+        from atlas.extraction import __main__ as cli
+        av = {"anchors": [{"id": "A1.1"}], "public_excerpts": []}
+        produced = {"anchor_verification": (canonical(av) + "\n").encode("utf-8"),
+                    "redacted_output": redacted.encode("utf-8"), "evidence_files": {}}
+        full = "## SOURCE ANCHORS\n\n**A1.1** · x · p. 1, y\n> full quote\n".encode("utf-8")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in ("context.json", "out.md", "doc.pdf"):
+                (root / name).write_bytes(json.dumps(SHEN_CONTEXT).encode() if name == "context.json" else full)
+            argv = [command, str(root / "context.json"), "--output", str(root / "out.md"),
+                    "--pdf", str(root / "doc.pdf"), "--root", str(root)]
+            with mock.patch.object(local, "produce", return_value=produced), \
+                    mock.patch.object(local, "run_pdftotext", return_value=self.EXTRACTION), \
+                    mock.patch.object(local, "write", return_value={}) as write, \
+                    mock.patch.object(local, "verify", return_value={"local_verify": "PASS"}) as verify:
+                code = cli.main(argv)
+        return code, write, verify
+
+    def test_cli_refuses_source_text_in_a_quote_before_writing(self):
+        for command in ("local", "local-verify"):
+            code, write, verify = self.run_cli(command, self.section("**A1.1** · x · p. 1, y", "> Z" + self.SRC[:60] + "Y"))
+            self.assertEqual(code, 2, command)
+            write.assert_not_called()
+            verify.assert_not_called()
+
+    def test_cli_reports_metrics_and_proceeds_when_only_out_of_scope_overlap(self):
+        import contextlib, io
+        redacted = ("## ANALYSIS\n\nZ" + self.SRC[:80] + "Y\n\n## SOURCE ANCHORS\n\n"
+                    "**A1.1** · x · p. 1, Z" + self.SRC[:70] + "Y\n")
+        for command, expect in (("local", write_called), ("local-verify", verify_called)):
+            buffer = io.StringIO()
+            with contextlib.redirect_stdout(buffer):
+                code, write, verify = self.run_cli(command, redacted)
+            self.assertEqual(code, 0, command)
+            expect(write, verify)
+            reported = json.loads(buffer.getvalue())["source_overlap_metrics_not_refused"]
+            self.assertEqual(reported["inline"], {"count": 1, "total_chars": 80, "longest": 80})
+            self.assertEqual(reported["locators"], {"count": 1, "total_chars": 70, "longest": 70})
+
+
+def write_called(write, verify):
+    write.assert_called_once()
+    verify.assert_not_called()
+
+
+def verify_called(write, verify):
+    verify.assert_called_once()
+    write.assert_not_called()
+
+
+class CommittedOverlapMetricsTests(unittest.TestCase):
+    def test_gate_is_in_the_cli_not_in_local(self):
+        import inspect
+        self.assertNotIn("check_local_gate", inspect.getsource(local))
+        self.assertNotIn("source_overlap", inspect.getsource(local))
+
 if __name__ == "__main__":
     unittest.main()
