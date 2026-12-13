@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>{title} · Research Atlas</title>
+<style>{css}</style>
+</head>
+<body id="top">
+<header><nav><b>Provenance <em>Atlas</em></b>
+<a href="../index.html">Browse</a><a href="#catalog">Entries</a><a href="#records">Records</a><a href="#receipt">Receipts</a>
+<button hidden id="export">Export view</button></nav></header>
+<main>
+<div class="kicker">Research Atlas &nbsp; / &nbsp; Read only</div>
+<h1>{title}</h1>{intro}
+<div class="layout">
+<div id="catalog">
+<div class="filter" hidden><input type="search" aria-label="Filter entries" placeholder="Filter entries by title, ID or state"><output></output></div>
+{overview}
+</div>
+<aside data-focus="{focus}"><div class="bar"><b>Inspector</b><button id="back" hidden>Back</button></div>
+{panels}</aside>
+</div>
+<footer id="receipt"><h2>Build provenance</h2><p>Receipt source commit</p><code>{revision}</code>
+{hashes}
+<p>Content replay checks the committed records. It cannot verify historical execution, reproduce the private source read or establish a claim. MATCH describes a comparison within its recorded scope.</p>
+<p>It points. You judge.</p></footer>
+</main>
+<script>{js}</script>
+</body></html>
