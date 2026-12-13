@@ -53,7 +53,7 @@ def summarize(av: dict, overlap: dict) -> dict:
     }
 
 
-def check_run(run_dir: Path, pdf_path: Path, *, tool=tool_version) -> dict:
+def check_run(run_dir: Path, pdf_path: Path, *, tool=None) -> dict:
     """Run the anchor check for one run directory. Returns check.json's content."""
     receipt = load_json((run_dir / "receipt.json").read_bytes())
     if receipt["status"] != "COMPLETE":
@@ -68,7 +68,7 @@ def check_run(run_dir: Path, pdf_path: Path, *, tool=tool_version) -> dict:
     if sha256(pdf) != receipt["inputs"]["source_pdf"]["sha256"]:
         raise ContractError("SOURCE_PDF_HASH_MISMATCH: not the PDF this run was sent")
 
-    version = tool()
+    version = (tool or tool_version)()
     text = local.run_pdftotext(pdf, version, COMMAND)
     extraction = {"tool": version, "command": COMMAND, "output_sha256": sha256(text.encode("utf-8")),
                   "output_characters": len(text)}
