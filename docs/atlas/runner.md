@@ -21,9 +21,18 @@ back. It replaces "open an incognito chat and paste the prompt" for stage-1 runs
    `check.json` always and, only on PASS, `anchor-verification.json` and `output-redacted.md`.
    Every quote is withheld in the redacted copy. Nothing is written to the repository.
    PASS means text matching only; it says nothing about whether any claim is correct.
-5. **Record.** A PASS output then goes through the extraction local and public stages in the
-   repository, like a chat run (still a manual step with a hand-written `context.json`). Only
-   the redacted output and the receipts are committed.
+5. **Record.** `python -m atlas.runner record <run dir> --pdf <pdf> --dir tests/atlas/extraction/<name>
+   --run-id <urn> --work-id <doi:...> --sources-json <packet> --source-id <ID> --recorded-by <who>`
+   drafts the repository record of a PASS run. It needs a source packet that already pins the PDF.
+   It writes `context.json` and runs the extraction local stage unchanged against the real packet,
+   producing `anchor-verification.json` and `output-redacted.md`. Then it builds the draft in
+   memory to prove it builds. Everything the plan, the receipt and the check establish is filled
+   in and labelled with its basis: REQUEST_VERIFIED, RUNNER_RECORDED or API_RESPONSE. Fields that
+   need a recorder's judgment are marked `DRAFT_RECORDER_TO_COMPLETE`: added departures, the
+   run's own exposure statement, link and evidence-check reasons. No receipt is written. The
+   recorder completes those fields, `record-check` refuses while any remain, and then
+   `python -m atlas.extraction build` writes the receipt as for any run. If anything fails,
+   nothing is left behind.
 
 Writing a plan for a new paper: `python -m atlas.runner plan --id <urn> --pdf <pdf>
 --run-prompt <repo path> --out <plan.json>`. Hashes come from the files; the instrument
@@ -74,4 +83,4 @@ One request per plan; stage 1 only; no parallel stages yet; Anthropic provider o
 The fake-transport tests cover the request shape, streaming, retries, truncation and
 key handling. The check is tested with a mocked extraction and, where `pdftotext` is
 installed, on a generated one-page PDF. No live request has been made from this
-repository yet. Recording a PASS run into the repository is not automated yet.
+repository yet. Recording is drafted (`record`), not automatic: a recorder completes the judgment fields.
