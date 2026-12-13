@@ -1,11 +1,14 @@
 """Small source-light selections from the replayed question, extraction and audit."""
 from ..contract import ContractError
 from ..view.model import first
+from .network import mapping_state, network
 from .render import badge, detail, document, esc, group, link, native, p, panel
 
 
 def role(source):
-    return ", ".join(dict.fromkeys(a["labels"][0]["native"] for a in source["audit"]))
+    roles = [a["labels"][0]["native"] for a in source["audit"]]
+    roles.extend("Secondary description in " + d["native_id"] for d in source["described_in"])
+    return ", ".join(dict.fromkeys(roles))
 
 
 def power_page(ev, q, x):
@@ -42,7 +45,8 @@ def power_page(ev, q, x):
                 passages[row["id"]] = pid
                 body += link(pid, pid + " · " + passage["label"])
                 text = (p(passage["label"]) + p("Passage text withheld.") + link(key, "Source · " + key)
-                        + p(row["version_confidence"]))
+                        + p(row["version_confidence"])
+                        + p("documented · Passage.source_version_id → SourceVersion.work_id"))
                 for rel in ev.of("PassageLink"):
                     if rel["passage_id"] == row["id"]:
                         aid = ev.rows[rel["source_anchor_id"]]["anchor_id"]
@@ -74,7 +78,7 @@ def power_page(ev, q, x):
             + link(anchor, "Read source · " + anchor) + link("claim", "Compare extracted claim")
             + detail("Recorded subchecks", check["sub_checks"]))
     panels.append(panel("check", check["name"], body, check["result"]["native"], check["refs"]))
-    overview = group("Papers", papers)
+    overview = network(ev, panels) + group("Papers", papers)
     overview += group("Claim and source", [
         ("claim", focus + " · " + x["claim"]["text"], extraction["runner"]["verification"]),
         (anchor, "Source · " + anchor, first(ev.of("SourceAnchor"), "SourceAnchor", anchor_id=anchor)["verification"]["state"]),
@@ -87,7 +91,7 @@ def power_page(ev, q, x):
         findings.append((fid, f"{fid} · {target}", status))
         body = (p("Archived model output · " + target, "warn") + p(f["native"]["fields"]["Finding"])
                 + badge(f["source_eligibility"]) + detail("Native labels", f["native"]["labels"])
-                + link(target, "Audit target · " + target))
+                + link(fid + "-target", "Audit target · " + target + " · documented"))
         for rel in ev.of("Relationship"):
             if rel["subject_id"] != f["id"]:
                 continue
@@ -95,7 +99,7 @@ def power_page(ev, q, x):
                 raise ContractError("READER_RELATION")
             pid = passages[rel["object_id"]]
             k = fid + "-" + pid
-            label = "documented" if rel["relation_basis"] == "DOCUMENTED_IMPORT_MAPPING" else "unresolved"
+            label = mapping_state(rel)
             edges.append((k, f'{fid} → {pid} · {rel["kind"]}', label))
             body += link(k, f'{label} · {rel["kind"]} → {pid}')
             text = (p(rel["relation_basis"]) + badge(rel["epistemic_status"])

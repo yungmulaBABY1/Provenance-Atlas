@@ -109,3 +109,26 @@ class ReaderTests(unittest.TestCase):
         for state in ("CANNOT_DETERMINE", "CONDITION_MET_WITH_QUALIFICATION", "disputed",
                       "SELF_REPORTED_NOT_INDEPENDENTLY_VERIFIED", "Withheld here", "PASS-WITH-REVIEW"):
             self.assertIn(state, page)
+
+
+class GraphTests(unittest.TestCase):
+    def test_targets_preserve_quarantine_and_unresolved_identity(self):
+        page = render(ROOT)["power-posing/index.html"].decode()
+        for k in ("F1", "F2"):
+            self.assertIn(f'href="#{k}-target">audit target · documented</a><a href="#S1">S1', page)
+            item = page.split(f'id="{k}-target"', 1)[1].split("</article>", 1)[0]
+            self.assertIn("UNRESOLVED_REQUIRES_REVIEW", item)
+            self.assertIn("QUARANTINED", item)
+        self.assertEqual(page.count('>cites as evidence · documented</a>'), 7)
+        self.assertEqual(page.count('>from paper · documented</a>'), 7)
+        self.assertIn('href="#S4-E2-about-S3">describes · documented</a>', page)
+        for k in ("S1", "S3"):
+            node = page.split(f'id="{k}"', 1)[1].split("</article>", 1)[0]
+            self.assertIn("METADATA_ONLY", node)
+            self.assertIn("doi:10.", node)
+            self.assertNotIn("<blockquote>", node)
+            self.assertNotIn('href="#claim"', node)
+
+    def test_unknown_basis_is_not_documented(self):
+        from atlas.reader.network import mapping_state
+        self.assertEqual(mapping_state({"relation_basis": None}), "unresolved")
