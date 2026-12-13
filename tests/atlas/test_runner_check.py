@@ -168,3 +168,80 @@ class MakePlan(CheckFixture):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Record(CheckFixture):
+    def setUp(self):
+        super().setUp()
+        from atlas.contract import canonical
+        packet = {"packet": None, "sources": {"SRC": {"doi": "10.0/x", "excerpts": [],
+                                                      "retrieval": {"sha256": sha256(self.pdf.read_bytes())}}}}
+        (self.root / "sources").mkdir()
+        (self.root / "sources" / "SOURCES.json").write_text(canonical(packet) + "\n", encoding="utf-8")
+
+    def record(self, **kw):
+        from atlas.runner.record import draft_context
+        args = dict(dir_rel="rec/run", run_id="urn:atlas:extraction:x:1", work_id="doi:10.0/x",
+                    sources_json="sources/SOURCES.json", source_id="SRC", operator="op", recorded_by="test")
+        args.update(kw)
+        with mock.patch.object(local, "run_pdftotext", return_value=EXTRACTION):
+            return draft_context(self.root, self.out, self.pdf, **args)
+
+    def checked_run(self, text=GOOD):
+        self.complete_run(text)
+        self.assertEqual(self.check()["status"], "PASS")
+
+    def test_draft_builds_and_marks_judgment_fields(self):
+        from atlas.extraction.build import build
+        self.checked_run()
+        result = self.record()
+        rec = self.root / "rec" / "run"
+        self.assertEqual(sorted(p.name for p in rec.iterdir()),
+                         ["anchor-verification.json", "context.json", "output-redacted.md"])
+        self.assertNotIn(QUOTE, (rec / "output-redacted.md").read_text(encoding="utf-8"))
+        context = json.loads((rec / "context.json").read_text())
+        self.assertTrue(context["run"]["runner"]["identity"].startswith("claude-opus-5-5"))
+        self.assertIn("tools []", context["run"]["conditions"]["web_search"])
+        self.assertEqual(len(result["draft_fields"]), 5)
+        with mock.patch.object(local, "run_pdftotext", return_value=EXTRACTION):
+            bundle = build(context, self.root)
+        self.assertGreater(len(bundle["records"]), 2)
+        self.assertEqual(main(["record-check", str(rec / "context.json")]), 1)
+
+    def test_completed_draft_passes_record_check(self):
+        from atlas.runner.record import DRAFT
+        self.checked_run()
+        self.record()
+        path = self.root / "rec" / "run" / "context.json"
+        path.write_text(path.read_text().replace(DRAFT, "completed by recorder"))
+        self.assertEqual(main(["record-check", str(path)]), 0)
+
+    def test_requires_a_passing_check(self):
+        self.complete_run(GOOD)
+        with self.assertRaisesRegex(ContractError, "RUN_NOT_CHECKED"):
+            self.record()
+
+    def test_packet_must_pin_the_pdf(self):
+        self.checked_run()
+        with self.assertRaisesRegex(ContractError, "SOURCE_NOT_IN_PACKET"):
+            self.record(source_id="OTHER")
+        packet = self.root / "sources" / "SOURCES.json"
+        packet.write_text(packet.read_text().replace(sha256(self.pdf.read_bytes()), "0" * 64))
+        with self.assertRaisesRegex(ContractError, "SOURCE_PDF_NOT_PINNED_BY_PACKET"):
+            self.record()
+
+    def test_refuses_non_empty_dir_and_paths_outside(self):
+        self.checked_run()
+        (self.root / "rec" / "run").mkdir(parents=True)
+        (self.root / "rec" / "run" / "x").write_text("x")
+        with self.assertRaisesRegex(ContractError, "RECORD_DIR_NOT_EMPTY"):
+            self.record()
+        with self.assertRaisesRegex(ContractError, "RECORD_DIR_OUTSIDE_REPOSITORY"):
+            self.record(dir_rel="../elsewhere")
+
+    def test_failed_build_leaves_nothing_behind(self):
+        self.checked_run()
+        with mock.patch("atlas.runner.record.build", side_effect=ContractError("BOOM")):
+            with self.assertRaisesRegex(ContractError, "BOOM"):
+                self.record()
+        self.assertFalse((self.root / "rec" / "run").exists())

@@ -8,6 +8,11 @@ run           send the plan once, then run the private anchor check on the resul
               any), receipt.json; then check.json and, if it passes, anchor-verification.json and
               output-redacted.md.
 check-output  run the private anchor check on an existing run directory.
+record        draft the repository record of a checked run: context.json, anchor-verification.json
+              and output-redacted.md in --dir (the extraction local stage, unchanged), then prove
+              the draft builds. Fields needing a recorder's judgment are marked
+              DRAFT_RECORDER_TO_COMPLETE. No receipt is written.
+record-check  refuse a context.json that still contains DRAFT_RECORDER_TO_COMPLETE.
 verify        recheck the private files in a run directory against its receipt.
 
 Exit codes: 0 COMPLETE (and check PASS when checked); 1 run recorded but not COMPLETE, or the
@@ -26,6 +31,7 @@ import sys
 from ..contract import ContractError, load_json, read_artifact, sha256
 from . import plan as planmod
 from .check import check_run
+from .record import draft_context, find_drafts
 from .run import execute, verify
 
 
@@ -65,6 +71,19 @@ def main(argv=None) -> int:
     k = sub.add_parser("check-output")
     k.add_argument("run_dir", type=Path)
     k.add_argument("--pdf", type=Path, required=True)
+    d = sub.add_parser("record")
+    d.add_argument("run_dir", type=Path)
+    d.add_argument("--pdf", type=Path, required=True)
+    d.add_argument("--dir", required=True, help="repository directory for the record, e.g. tests/atlas/extraction/x")
+    d.add_argument("--run-id", required=True, help="e.g. urn:atlas:extraction:shen-claim-map:3")
+    d.add_argument("--work-id", required=True, help="e.g. doi:10.1111/jcc4.12159")
+    d.add_argument("--sources-json", required=True, help="repository path of the source packet")
+    d.add_argument("--source-id", required=True)
+    d.add_argument("--operator", default="repository owner (yungmulaBABY1)")
+    d.add_argument("--recorded-by", required=True)
+    d.add_argument("--root", type=Path, default=Path("."))
+    q = sub.add_parser("record-check")
+    q.add_argument("context", type=Path)
     v = sub.add_parser("verify")
     v.add_argument("run_dir", type=Path)
     args = parser.parse_args(argv)
@@ -110,6 +129,16 @@ def main(argv=None) -> int:
             result = check_run(args.run_dir, args.pdf)
             print(json.dumps(report_check(result), sort_keys=True))
             return 0 if result["status"] == "PASS" else 1
+        if args.command == "record":
+            result = draft_context(args.root, args.run_dir, args.pdf, dir_rel=args.dir, run_id=args.run_id,
+                                   work_id=args.work_id, sources_json=args.sources_json, source_id=args.source_id,
+                                   operator=args.operator, recorded_by=args.recorded_by)
+            print(json.dumps(result, sort_keys=True))
+            return 0
+        if args.command == "record-check":
+            drafts = find_drafts(load_json(args.context.read_bytes()))
+            print(json.dumps({"status": "INCOMPLETE" if drafts else "COMPLETE", "draft_fields": drafts}, sort_keys=True))
+            return 1 if drafts else 0
         receipt = load_json((args.run_dir / "receipt.json").read_bytes())
         result = verify(receipt, args.run_dir)
         print(json.dumps(result, sort_keys=True))
