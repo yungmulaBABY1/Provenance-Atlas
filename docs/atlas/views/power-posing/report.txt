@@ -150,8 +150,8 @@ NOT ESTABLISHED
 TECHNICAL RECORD
   replay: PASS (content)
   receipt path: tests/atlas/question/power-posing/receipt
-  receipt manifest_sha256: 1e2f370f524808c86b8c4061fe6d7de03e68371f239c9f14547b129b7ffdf1ac
-  receipt records_sha256: b2e9a8ea50a92f2257fa32cc7a6706c4f5dd51e3dd49ea2c030902cd7ab807eb
+  receipt manifest_sha256: 9f9c7898f2d1c1955803f26dd8ead183b3334fa243867eb938a28e623e49053d
+  receipt records_sha256: 8e7ea4e5e6c1883f610c18e4abed90915094283aa0973032cbf1397ee9382e2b
 
 Atlas adds no judgment here: no source is given a position, no claims are merged, and
 every count is recomputed from the records with its denominator.
