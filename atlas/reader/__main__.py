@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 
 from ..contract import ContractError
+from .browse import browse
 from .pages import audit_page, power_page
 from .receipts import verified
 
@@ -12,7 +13,16 @@ OUT = Path("docs/atlas/reader")
 
 def render(root):
     power, audit = verified(root)
+    ev, q, x = power
+    other, a = audit
+    abbreviation = a["audit"]["run_id"].split(":")[3].split("-")[0]
+    items = [
+        ("power-posing", q["question"]["short_title"],
+         q["question"]["as_of"] + " · " + x["paper"]["citation"] + " · " + x["paper"]["work_id"], ev),
+        ("ajr2001", abbreviation[:-4].upper() + " " + abbreviation[-4:] + " · " + a["paper"]["title"], a["paper"]["work_id"] + " · " + a["audit"]["run_id"], other),
+    ]
     return {
+        "index.html": browse(items),
         "power-posing/index.html": power_page(*power),
         "ajr2001/index.html": audit_page(*audit),
     }

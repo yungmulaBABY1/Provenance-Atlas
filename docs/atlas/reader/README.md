@@ -41,3 +41,7 @@ support are distinct. A reference in a native record is a locator. A
 documented evidence mapping establishes which passage was cited. Its
 substantive interpretation can remain unresolved. Model review labels
 retain their original scope. No ranking or vote aggregation is performed.
+
+Start at docs/atlas/reader/index.html. Keep the generated directories together
+to navigate between investigations. The Browse filter runs entirely locally.
+Individual pages also work alone apart from the return link to Browse.

@@ -1,4 +1,5 @@
 """The reader must exercise real content replay, even during check."""
+import posixpath
 import tempfile
 import unittest
 from html.parser import HTMLParser
@@ -46,7 +47,7 @@ class ReaderTests(unittest.TestCase):
                 if href.startswith("#"):
                     self.assertIn(href[1:], parser.ids)
                 else:
-                    self.assertIn((Path(name).parent / href).as_posix(), self.pages)
+                    self.assertIn(posixpath.normpath((Path(name).parent / href).as_posix()), self.pages)
 
     def test_stale_missing_extra_output_and_no_repair(self):
         with tempfile.TemporaryDirectory() as tmp, patch("atlas.reader.__main__.render", return_value=self.pages):
@@ -132,3 +133,16 @@ class GraphTests(unittest.TestCase):
     def test_unknown_basis_is_not_documented(self):
         from atlas.reader.network import mapping_state
         self.assertEqual(mapping_state({"relation_basis": None}), "unresolved")
+
+
+class BrowseTests(unittest.TestCase):
+    def test_browse_links_to_every_verified_page(self):
+        files = render(ROOT)
+        index = files.pop("index.html").decode()
+        links = Links()
+        links.feed(index)
+        self.assertCountEqual(links.links, files)
+        self.assertIn("AJR 2001", index)
+        self.assertIn("Power posing", index)
+        for html in files.values():
+            self.assertIn(b'href="../index.html"', html)
