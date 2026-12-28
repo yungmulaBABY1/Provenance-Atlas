@@ -40,7 +40,7 @@ def stored() -> list[dict]:
 
 
 def content(records: list[dict]) -> dict:
-    return {r["id"]: challenge.without_environment(r) for r in records}
+    return {r["id"]: challenge.without_environment(r, "content") for r in records}
 
 
 def rehash(records: list[dict]) -> list[dict]:

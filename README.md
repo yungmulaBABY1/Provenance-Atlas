@@ -92,8 +92,9 @@ python -m atlas.view check-all
 
 Expected: checker regression `PASS`, 378 tests `OK` (one skipped: it needs
 the private source PDF), every content replay passes, the locked-query records are
-current, and the view is current. `historical-*` receipts were produced by earlier code and are not
-replayable. CI runs the same steps (`.github/workflows/atlas-adapter.yml`).
+current, and the view is current. `historical-*` receipts were produced by earlier code. Those at an
+older declared version or record schema do not replay; those regenerated only because
+source-file bytes changed (the extraction ones) content-replay again. CI runs the same steps (`.github/workflows/atlas-adapter.yml`).
 
 The BC-1 [Shen history receipt](docs/phase-bc/shen-aug10-raw.txt) retains the
 original August 10 output despite incompatibility with the modern grammar. Its

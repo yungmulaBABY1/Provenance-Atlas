@@ -294,6 +294,35 @@ def validate_records(records: list[dict]) -> None:
                 raise ContractError(f"UNRESOLVED_REFERENCE: {item['id']} -> {ref}")
 
 
+CODE_IDENTITY_KEYS = ("code_sha256", "shared_code_sha256")
+
+
+def without_code_identity(item: dict) -> dict:
+    """A manifest without the source-file hashes it records.
+
+    Content replay compares this. The hashes stay in every manifest as
+    provenance (exact execution identity) and strict replay still compares them.
+    """
+    return {k: ({kk: vv for kk, vv in v.items() if kk not in CODE_IDENTITY_KEYS} if isinstance(v, dict) else v)
+            for k, v in item.items()}
+
+
+def code_identity_delta(recorded: dict, replayed: dict) -> list[str]:
+    """Which recorded source-file hashes differ from the replaying code's, by block and file."""
+    def flat(manifest):
+        out = {}
+        for block, value in manifest.items():
+            if isinstance(value, dict):
+                for key in CODE_IDENTITY_KEYS:
+                    if key in value:
+                        hashes = value[key] if isinstance(value[key], dict) else {"": value[key]}
+                        for name, digest_ in hashes.items():
+                            out[f"{block}.{key}" + (f":{name}" if name else "")] = digest_
+        return out
+    a, b = flat(recorded), flat(replayed)
+    return sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k))
+
+
 def jsonl(records: list[dict]) -> bytes:
     validate_records(records)
     return ("\n".join(canonical(r) for r in sorted(records, key=lambda r: r["id"])) + "\n").encode("utf-8")

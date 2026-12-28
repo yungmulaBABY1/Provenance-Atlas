@@ -38,8 +38,9 @@ def main(argv=None):
     replay.add_argument("manifest", type=Path)
     replay.add_argument("jsonl", type=Path)
     replay.add_argument("--root", type=Path, default=Path.cwd())
-    replay.add_argument("--level", choices=LEVELS, default="strict",
-                        help="strict: byte-identical (default); content: all but environment")
+    replay.add_argument("--level", choices=LEVELS, default="content",
+                        help="content (default): all but environment and source-file hashes; "
+                             "strict: byte-identical, for use at the commit that made the receipt")
     args = parser.parse_args(argv)
     try:
         if args.command == "import":

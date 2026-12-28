@@ -10,6 +10,7 @@ from . import ANCHOR_SCHEMA, CONTEXT_SCHEMA, SCHEMA, VERSION
 from . import output, stats
 from ..claims import link as claimlink
 from ..contract import NORMALIZER, ContractError, canonical, digest, load_json, normalize, read_artifact, require, sha256
+from ..contract import code_identity_delta, without_code_identity
 
 PACKAGE = Path(__file__).parent
 TYPES = {"ExtractionRun", "ExtractedClaimMap", "FieldStatement", "TextComparison", "SourceAnchor",
@@ -394,8 +395,12 @@ def build(context: dict, root: Path) -> dict:
             "jsonl_sha256": sha256(payload)}
 
 
-def without_environment(item: dict) -> dict:
-    return {k: v for k, v in item.items() if not (item["type"] == "ExtractionManifest" and k == "environment")}
+def without_environment(item: dict, level: str = "strict") -> dict:
+    """What replay compares. Content level also leaves out the recorded source-file hashes."""
+    if item["type"] != "ExtractionManifest":
+        return item
+    kept = {k: v for k, v in item.items() if k != "environment"}
+    return without_code_identity(kept) if level == "content" else kept
 
 
 def replay(manifest_bytes: bytes, jsonl_bytes: bytes, root: Path, level: str = "strict") -> dict:
@@ -411,13 +416,13 @@ def replay(manifest_bytes: bytes, jsonl_bytes: bytes, root: Path, level: str = "
         validate(stored, bundle["external_ids"])
     except ContractError as exc:
         raise ContractError(f"REPLAY_MISMATCH: records: {exc}") from exc
-    old = {r["id"]: without_environment(r) for r in stored}
-    new = {r["id"]: without_environment(r) for r in bundle["records"]}
+    old = {r["id"]: without_environment(r, level) for r in stored}
+    new = {r["id"]: without_environment(r, level) for r in bundle["records"]}
     differing = []
     changed = sorted(i for i in old.keys() | new.keys() if old.get(i) != new.get(i))
     if changed:
         differing.append("records: " + ", ".join(changed))
-    if without_environment(manifest) != without_environment(bundle["manifest"]):
+    if without_environment(manifest, level) != without_environment(bundle["manifest"], level):
         differing.append("manifest")
     delta = {k: {"recorded": manifest.get("environment", {}).get(k), "replayed": bundle["manifest"]["environment"].get(k)}
              for k in sorted(manifest.get("environment", {}).keys() | bundle["manifest"]["environment"].keys())
@@ -429,4 +434,5 @@ def replay(manifest_bytes: bytes, jsonl_bytes: bytes, root: Path, level: str = "
     if differing:
         raise ContractError(f"REPLAY_MISMATCH ({level}): " + "; ".join(differing))
     return {"replay": "PASS", "level": level, "environment_delta": delta,
+            "code_identity_delta": code_identity_delta(manifest, bundle["manifest"]),
             "scope": "deterministic extraction-bundle replay; the model run and the PDF are not reproduced"}
