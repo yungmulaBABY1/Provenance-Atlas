@@ -1,5 +1,25 @@
 # Atlas adapter changelog
 
+## Unreleased — content replay no longer compares source-file hashes (F9, F14)
+
+- Every bundle type: content replay leaves out the source-file hashes a manifest
+  records (`code_sha256`, `shared_code_sha256`), as it already left out the
+  environment, and reports them as `code_identity_delta`. It still compares
+  declared versions and every record, so the committed receipts act as golden
+  outputs. Strict replay is unchanged and still compares those hashes.
+- `atlas/contract.py`: `without_code_identity`, `code_identity_delta`.
+- Every replay CLI defaults to `--level content` (was `strict`).
+- Record shapes, labels, schemas and versions are unchanged. No receipt is
+  regenerated: every committed receipt content-replays at this commit.
+- Effect: a comment-only edit to `atlas/contract.py` used to fail 58 tests,
+  every content replay, `atlas.view check-all` and `atlas.reader check`. It now
+  fails none. The S2 and Shen extraction receipts under `historical-*` content-replay
+  again (they had been regenerated only for code hashes); the import and question
+  ones still do not, because their adapter version or input pins differ.
+- Tests: four that compared code hashes now compare content; new tests cover a
+  code-bytes change (content passes and reports it, strict fails) and a declared
+  adapter version change (content fails).
+
 ## Unreleased — extraction: optional links, evidence check NOT_RUN, local-stage gate; Shen run `:2` receipt
 
 - `atlas/extraction/build.py`: `links.import_bundle` and `links.provisional_map_bundle`

@@ -1,4 +1,4 @@
-"""Replay levels (F4): strict is byte-exact; content ignores only environment."""
+"""Replay levels (F4, F9): strict is byte-exact; content ignores environment and source-file hashes."""
 
 import copy
 import json
@@ -69,6 +69,32 @@ class ReplayTests(unittest.TestCase):
                         ContractError, f"REPLAY_MISMATCH: input: INPUT_HASH_MISMATCH: {POWER['output']['path']}"):
                     self.run_replay(level)
 
+    def simulate_code_change(self):
+        """Rewrite the receipt as if built by code whose bytes differ (a comment edit, say)."""
+        self.manifest["adapter"]["code_sha256"]["contract.py"] = "0" * 64
+        self.manifest["parser"]["code_sha256"] = "1" * 64
+        lines = [json.loads(line) for line in self.jsonl.decode().splitlines()]
+        lines = [self.manifest if r["type"] == "RunManifest" else r for r in lines]
+        self.jsonl = ("\n".join(canonical(r) for r in lines) + "\n").encode()
+
+    def test_content_replay_passes_across_code_bytes_and_reports_them(self):
+        self.assertEqual(self.run_replay("content")["code_identity_delta"], [])
+        self.simulate_code_change()
+        result = self.run_replay("content")
+        self.assertEqual(result["replay"], "PASS")
+        self.assertEqual(result["code_identity_delta"],
+                         ["adapter.code_sha256:contract.py", "parser.code_sha256"])
+
+    def test_strict_replay_fails_on_code_bytes(self):
+        self.simulate_code_change()
+        with self.assertRaisesRegex(ContractError, r"REPLAY_MISMATCH \(strict\): adapter_code; parser; records: "):
+            self.run_replay("strict")
+
+    def test_declared_adapter_version_still_gates_content_replay(self):
+        self.manifest["adapter"]["version"] = "0-other"
+        with self.assertRaisesRegex(ContractError, r"REPLAY_MISMATCH \(content\): adapter_code"):
+            self.run_replay("content")
+
     def test_changed_component_is_named(self):
         self.manifest["parser"]["version"] = "0-other"
         with self.assertRaisesRegex(ContractError, r"REPLAY_MISMATCH \(content\): parser"):
@@ -85,12 +111,14 @@ class ReplayTests(unittest.TestCase):
         jsonl_path.write_bytes(self.jsonl)
         command = [sys.executable, "-m", "atlas", "replay", str(manifest_path), str(jsonl_path),
                    "--root", str(self.root)]
-        strict = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
+        strict = subprocess.run([*command, "--level", "strict"], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(strict.returncode, 2)
         self.assertIn("environment", strict.stderr)
-        content = subprocess.run([*command, "--level", "content"], cwd=ROOT, capture_output=True, text=True)
-        self.assertEqual(content.returncode, 0, content.stderr)
-        self.assertIn("0.0.0-simulated", content.stdout)
+        for flags in ([], ["--level", "content"]):  # content is the default (F14)
+            with self.subTest(flags=flags):
+                content = subprocess.run([*command, *flags], cwd=ROOT, capture_output=True, text=True)
+                self.assertEqual(content.returncode, 0, content.stderr)
+                self.assertIn("0.0.0-simulated", content.stdout)
 
 
 if __name__ == "__main__":

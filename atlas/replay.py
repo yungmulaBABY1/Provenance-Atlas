@@ -1,16 +1,19 @@
 """Replay an import from its manifest and exact local inputs.
 
-strict:  byte-identical records and manifest, environment included.
-content: identical inputs, code, parser, normalizer, baseline and every record
-         except the manifest's environment block; the environment delta is
-         reported, not hidden.
+strict:  byte-identical records and manifest, environment and source-file
+         hashes included. Use it at the commit that made the receipt.
+content: identical inputs, declared versions (adapter, parser, normalizer),
+         baseline and every record, except the manifest's environment block
+         and the source-file hashes it records. Both deltas are reported, not
+         hidden. The committed receipts are the golden outputs: a code change
+         that alters any record fails content replay whatever its version.
 Neither level reproduces the historical model run.
 """
 
 from pathlib import Path
 
 from .adapter import build
-from .contract import ContractError, load_json
+from .contract import ContractError, code_identity_delta, load_json, without_code_identity
 from .ledger import read_export
 
 LEVELS = ("strict", "content")
@@ -29,8 +32,12 @@ def components(manifest: dict) -> dict:
     }
 
 
-def without_environment(item: dict) -> dict:
-    return {k: v for k, v in item.items() if not (item.get("type") == "RunManifest" and k == "environment")}
+def without_environment(item: dict, level: str = "strict") -> dict:
+    """What replay compares. Content level also leaves out the recorded source-file hashes."""
+    if item.get("type") != "RunManifest":
+        return item
+    kept = {k: v for k, v in item.items() if k != "environment"}
+    return without_code_identity(kept) if level == "content" else kept
 
 
 def replay(manifest_bytes: bytes, jsonl_bytes: bytes, root: Path, level: str = "strict") -> dict:
@@ -47,14 +54,15 @@ def replay(manifest_bytes: bytes, jsonl_bytes: bytes, root: Path, level: str = "
         raise ContractError(f"REPLAY_MISMATCH: input: {exc}") from exc
     fresh = bundle["manifest"]
 
-    recorded, current = components(manifest), components(fresh)
+    compare = without_code_identity if level == "content" else (lambda m: m)
+    recorded, current = components(compare(manifest)), components(compare(fresh))
     differing = [name for name in recorded if recorded[name] != current[name]]
-    old = {r["id"]: without_environment(r) for r in stored}
-    new = {r["id"]: without_environment(r) for r in bundle["records"]}
+    old = {r["id"]: without_environment(r, level) for r in stored}
+    new = {r["id"]: without_environment(r, level) for r in bundle["records"]}
     changed = sorted(id for id in old.keys() | new.keys() if old.get(id) != new.get(id))
     if changed:
         differing.append("records: " + ", ".join(changed))
-    if without_environment(manifest) != without_environment(fresh):
+    if without_environment(manifest, level) != without_environment(fresh, level):
         differing.append("manifest")
     old_env, new_env = manifest.get("environment", {}), fresh["environment"]
     delta = {key: {"recorded": old_env.get(key), "replayed": new_env.get(key)}
@@ -67,4 +75,5 @@ def replay(manifest_bytes: bytes, jsonl_bytes: bytes, root: Path, level: str = "
     if differing:
         raise ContractError(f"REPLAY_MISMATCH ({level}): " + "; ".join(differing))
     return {"replay": "PASS", "level": level, "environment_delta": delta,
+            "code_identity_delta": code_identity_delta(manifest, fresh),
             "scope": "deterministic import replay; historical model run not reproduced"}

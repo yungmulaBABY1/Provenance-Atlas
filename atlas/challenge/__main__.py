@@ -118,7 +118,9 @@ def main(argv=None) -> int:
     r.add_argument("manifest", type=Path)
     r.add_argument("jsonl", type=Path)
     r.add_argument("--root", type=Path, default=Path.cwd())
-    r.add_argument("--level", choices=("strict", "content"), default="strict")
+    r.add_argument("--level", choices=("strict", "content"), default="content",
+                   help="content (default): all but environment and source-file hashes; "
+                        "strict: byte-identical, for use at the commit that made the receipt")
     s = sub.add_parser("show")
     s.add_argument("jsonl", type=Path)
     s.add_argument("--root", type=Path, default=Path.cwd())

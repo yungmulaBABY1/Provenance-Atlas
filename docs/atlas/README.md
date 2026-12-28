@@ -239,16 +239,23 @@ JSONL records are sorted by ID. This is this profile's serializer, not an RFC 87
 implementation. Receipts pin the Python and Unicode versions. Replay reruns the
 deterministic import, not the historical model investigation, at one of two levels:
 
-- `--level strict` (default): records and manifest must be byte-identical,
-  environment included;
-- `--level content`: input context, declared input hashes, adapter code hashes,
-  parser identity, normalizer id, baseline hashes and every record except the
-  manifest's environment block must be identical; the environment delta is
-  printed.
+- `--level content` (default): input context, declared input hashes, declared
+  versions (adapter, parser, normalizer), baseline hashes and every record must
+  be identical, except two parts of the manifest: its environment block and
+  the source-file hashes it records (`code_sha256`, `shared_code_sha256`). Both
+  deltas are printed (`environment_delta`, `code_identity_delta`). The committed
+  receipts are the golden outputs: a code change that alters any record fails
+  content replay whatever its version, and a comment or refactor does not.
+- `--level strict`: records and manifest must be byte-identical, environment and
+  source-file hashes included. This is exact execution identity: run it at the
+  commit that made the receipt (`git log --diff-filter=A -- <manifest>`), under
+  the Python it records.
 
-`REPLAY_MISMATCH` names the differing component(s): `input`, `records` (with
-ids), `manifest`, `parser`, `normalizer`, `adapter_code`, `baseline`,
-`declared_inputs`, or `environment` (strict only). CI runs content replay on every
+The same two levels apply to every bundle type (`atlas.claims`, `atlas.extraction`,
+`atlas.question`, `atlas.maplink`, `atlas.challenge`). `REPLAY_MISMATCH` names the
+differing component(s): `input`, `records` (with ids), `manifest`, `parser`,
+`normalizer`, `adapter_code`, `baseline`, `declared_inputs`, or `environment`
+(strict only). CI runs content replay on every
 committed receipt under `tests/atlas/receipts/`, because setup-python's '3.11'
 moves between patch releases. The 072fa8a receipts in
 `tests/atlas/receipts/historical-072fa8a/` are kept as historical artifacts and

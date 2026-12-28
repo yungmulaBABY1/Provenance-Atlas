@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from atlas.contract import ContractError, load_json, normalize, sha256  # noqa: E402
-from atlas.question.build import build, jsonl, replay, validate  # noqa: E402
+from atlas.question.build import build, jsonl, replay, validate, without_environment  # noqa: E402
 from atlas.view.pages import render_all  # noqa: E402
 
 CONTEXT = ROOT / "tests/atlas/question/power-posing/context.json"
@@ -65,8 +65,7 @@ class BundleTests(unittest.TestCase):
         # than the one that built the receipt (CI pins 3.11; the receipt records its own interpreter).
         self.assertEqual(build(context(), ROOT)["jsonl"], self.bundle["jsonl"])
         def content(records):
-            return {r["id"]: {k: v for k, v in r.items()
-                              if not (r["type"] == "QuestionManifest" and k == "environment")} for r in records}
+            return {r["id"]: without_environment(r, "content") for r in records}
         self.assertEqual(content(stored()), content(self.bundle["records"]))
         self.assertEqual(not result["environment_delta"], (RECEIPT / "records.jsonl").read_bytes() == self.bundle["jsonl"])
 
